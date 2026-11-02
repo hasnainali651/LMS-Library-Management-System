@@ -1,10 +1,16 @@
-import React, { forwardRef } from 'react';
-import { Loader2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
-export { NeoButton } from './Neo';
+import React, { forwardRef } from "react";
+import { cn } from "@/lib/utils";
+import { Spinner } from "./Neo";
+export { NeoButton } from "./Neo";
 
-export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'default' | 'ghost' | 'danger';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonVariant =
+  | "primary"
+  | "accent"
+  | "secondary"
+  | "default"
+  | "ghost"
+  | "danger";
+export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -14,32 +20,28 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   rightIcon?: React.ReactNode;
 }
 
+/* Every variant maps to a DS recipe class, so hover / active / disabled / focus
+   are defined once in globals.css instead of being re-invented per usage. */
 const variantStyles: Record<ButtonVariant, string> = {
-  primary:
-    'neo-btn-accent text-white [box-shadow:var(--neo-accent-glow)] hover:brightness-105 active:translate-y-[1px] transition-[box-shadow,transform,background-color,color] duration-150',
-  accent:
-    'neo-btn-accent text-white [box-shadow:var(--neo-accent-glow)] hover:brightness-105 active:translate-y-[1px] transition-[box-shadow,transform,background-color,color] duration-150',
-  secondary:
-    'neo-btn text-[var(--neo-text)] [box-shadow:var(--neo-raised-sm)] hover:[box-shadow:var(--neo-raised)] active:[box-shadow:var(--neo-inset-sm)] active:translate-y-[1px] transition-[box-shadow,transform,background-color,color] duration-150',
-  default:
-    'neo-btn text-[var(--neo-text)] [box-shadow:var(--neo-raised-sm)] hover:[box-shadow:var(--neo-raised)] active:[box-shadow:var(--neo-inset-sm)] active:translate-y-[1px] transition-[box-shadow,transform,background-color,color] duration-150',
-  ghost:
-    'bg-transparent text-[var(--neo-text-2)] hover:text-[var(--neo-text)] hover:bg-[var(--neo-surface)] hover:[box-shadow:var(--neo-flat)] active:[box-shadow:var(--neo-inset-sm)] active:translate-y-[1px] transition-[box-shadow,transform,background-color,color] duration-150',
-  danger:
-    'bg-[var(--neo-danger)] text-white shadow-[0_2px_8px_rgba(220,38,38,0.22)] hover:brightness-105 active:translate-y-[1px] transition-[box-shadow,transform,background-color,color,filter] duration-150',
+  primary: "neo-btn-accent",
+  accent: "neo-btn-accent",
+  secondary: "neo-btn",
+  default: "neo-btn",
+  ghost: "neo-btn-ghost",
+  danger: "neo-btn-danger",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: 'text-xs h-8 px-3.5 gap-1.5 rounded-[var(--neo-r-sm)] font-semibold',
-  md: 'text-sm h-10 px-5 gap-2 rounded-[var(--neo-r-sm)] font-semibold',
-  lg: 'text-base h-12 px-6 gap-2.5 rounded-[var(--neo-r-md)] font-semibold',
+  sm: "h-9 px-3.5 gap-1.5 text-[13px] rounded-[var(--neo-r-sm)]",
+  md: "h-10 px-5 gap-2 text-[14px] rounded-[var(--neo-r-sm)]",
+  lg: "h-12 px-6 gap-2.5 text-[15px] rounded-[var(--neo-r-sm)]",
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
-      variant = 'primary',
-      size = 'md',
+      variant = "primary",
+      size = "md",
       isLoading = false,
       leftIcon,
       rightIcon,
@@ -48,7 +50,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       ...props
     },
-    ref
+    ref,
   ) => {
     const isDisabled = disabled || isLoading;
 
@@ -56,25 +58,31 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={isDisabled}
+        aria-busy={isLoading || undefined}
         className={cn(
-          'inline-flex items-center justify-center font-medium select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--neo-accent)] focus-visible:ring-offset-2',
-          'disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none transition-[box-shadow,transform,background-color,color] duration-150',
+          "inline-flex select-none items-center justify-center font-semibold outline-none",
+          "focus-visible:ring-2 focus-visible:ring-[var(--gold-500)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--neo-bg)]",
+          "transition-[box-shadow,transform,background-color,color] duration-150",
           variantStyles[variant] || variantStyles.secondary,
           sizeStyles[size],
-          className
+          className,
         )}
         {...props}
       >
         {isLoading ? (
-          <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+          <Spinner className="h-4 w-4 shrink-0" />
         ) : (
-          leftIcon && <span className="shrink-0 flex items-center">{leftIcon}</span>
+          leftIcon && (
+            <span className="flex shrink-0 items-center">{leftIcon}</span>
+          )
         )}
         {children && <span>{children}</span>}
-        {!isLoading && rightIcon && <span className="shrink-0 flex items-center">{rightIcon}</span>}
+        {!isLoading && rightIcon && (
+          <span className="flex shrink-0 items-center">{rightIcon}</span>
+        )}
       </button>
     );
-  }
+  },
 );
 
-Button.displayName = 'Button';
+Button.displayName = "Button";

@@ -168,7 +168,7 @@ export default function HomePage() {
                 e.preventDefault();
                 if (searchQuery.trim()) {
                   router.push(
-                    `/books?q=${encodeURIComponent(searchQuery.trim())}`,
+                    `/search?q=${encodeURIComponent(searchQuery.trim())}`,
                   );
                 }
               }}
@@ -210,7 +210,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => {
                     setSearchQuery(chip);
-                    router.push(`/books?q=${encodeURIComponent(chip)}`);
+                    router.push(`/search?q=${encodeURIComponent(chip)}`);
                   }}
                   className="px-2.5 py-1 rounded-[var(--neo-r-full)] text-xs font-medium text-[var(--neo-text-2)] bg-[var(--neo-surface)] hover:text-[var(--neo-accent)] hover:[box-shadow:var(--neo-raised-sm)] transition-all"
                 >
@@ -400,7 +400,7 @@ export default function HomePage() {
                   </div>
 
                   <Link
-                    href={`/books?q=${encodeURIComponent(selectedBook.title)}`}
+                    href={`/search?q=${encodeURIComponent(selectedBook.title)}`}
                     className="w-full sm:w-auto"
                   >
                     <Button
@@ -605,7 +605,7 @@ export default function HomePage() {
             dashboard.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Link href="/books">
+            <Link href="/search">
               <Button
                 variant="primary"
                 size="lg"

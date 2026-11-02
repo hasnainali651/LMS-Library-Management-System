@@ -272,7 +272,7 @@ export default function StudentDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
-            <Link href="/books" className="w-full sm:w-auto">
+            <Link href="/search" className="w-full sm:w-auto">
               <Button
                 variant="primary"
                 size="md"
@@ -441,7 +441,7 @@ export default function StudentDashboardPage() {
             title="No Books Currently Borrowed"
             description="You don't have any active loans right now. Discover your next read from the community library collection."
             action={
-              <Link href="/books">
+              <Link href="/search">
                 <Button variant="primary" size="sm">
                   Explore Catalog
                 </Button>
@@ -466,7 +466,7 @@ export default function StudentDashboardPage() {
             </p>
           </div>
           <Link
-            href="/books"
+            href="/search"
             className="text-xs font-semibold text-[var(--neo-accent)] hover:underline flex items-center gap-1"
           >
             <span>Full catalog</span>
@@ -488,7 +488,7 @@ export default function StudentDashboardPage() {
                 book={book}
                 index={idx}
                 actionButtons={
-                  <Link href={`/books`} className="w-full">
+                  <Link href="/search" className="w-full">
                     <Button variant="secondary" size="sm" className="w-full text-xs">
                       View Details
                     </Button>

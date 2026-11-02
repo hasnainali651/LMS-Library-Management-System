@@ -9,7 +9,6 @@ import { useSocketEvents } from "@/hooks/useSocketEvents";
 import { ToastProvider } from "@/components/providers/ToastProvider";
 import { QueryErrorBoundary } from "@/components/providers/QueryErrorBoundary";
 import { GlobalExperience } from "@/components/layout/GlobalExperience";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { NextAuthProvider } from "@/components/providers/NextAuthProvider";
 
 function AuthInitializer({ children }: { children: React.ReactNode }) {
@@ -92,16 +91,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <NextAuthProvider>
-      <ThemeProvider>
-        <QueryClientProvider client={queryClient}>
-          <AuthInitializer>
-            <SocketSubscriber />
-            <GlobalExperience />
-            <QueryErrorBoundary>{children}</QueryErrorBoundary>
-            <ToastProvider />
-          </AuthInitializer>
-        </QueryClientProvider>
-      </ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <AuthInitializer>
+          <SocketSubscriber />
+          <GlobalExperience />
+          <QueryErrorBoundary>{children}</QueryErrorBoundary>
+          <ToastProvider />
+        </AuthInitializer>
+      </QueryClientProvider>
     </NextAuthProvider>
   );
 }

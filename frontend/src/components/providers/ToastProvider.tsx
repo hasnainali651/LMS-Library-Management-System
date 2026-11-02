@@ -341,26 +341,27 @@ export function ToastProvider({ children }: { children?: React.ReactNode }) {
         toastOptions={{
           duration: 4000,
           style: {
-            background: 'rgba(15, 23, 42, 0.95)',
-            color: '#f8fafc',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(16px)',
-            borderRadius: '16px',
+            /* Soft-UI chrome, never dark glass — the frosted treatment is
+               reserved for elements overlaid on book covers. Separation comes
+               from the shadow pair on the one surface tone. */
+            background: 'var(--neo-bg)',
+            color: 'var(--ink-900)',
+            borderRadius: 'var(--radius-md)',
+            boxShadow: 'var(--neo-raised)',
             fontSize: '13px',
             fontWeight: 500,
-            boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.6)',
             padding: '12px 16px',
           },
           success: {
             iconTheme: {
-              primary: '#10b981',
-              secondary: '#ffffff',
+              primary: 'var(--forest-500)',
+              secondary: 'var(--paper-0)',
             },
           },
           error: {
             iconTheme: {
-              primary: '#ef4444',
-              secondary: '#ffffff',
+              primary: 'var(--rose-500)',
+              secondary: 'var(--paper-0)',
             },
           },
         }}

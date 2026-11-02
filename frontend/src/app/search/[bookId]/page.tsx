@@ -37,7 +37,6 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Modal } from '@/components/ui/Modal';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useAuthStore } from '@/store/authStore';
 import { cn } from '@/lib/utils';
 import { useStateDraft } from '@/hooks/useFormDraft';
@@ -191,10 +190,15 @@ function BookDetailContent({ bookId }: { bookId: string }) {
     api.get(`/books/${bookId}`)
       .then((res) => {
         const d = res.data?.data || res.data;
-        setBook({
-          _id: d._id,
-          title: d.title,
-          authors: Array.isArray(d.authors) ? d.authors : [d.authors],
+          const authors = Array.isArray(d.authors)
+            ? Array.from(new Set(d.authors.map((author: unknown) =>
+                typeof author === 'string' ? author.trim() : ''
+              ).filter(Boolean)))
+            : [typeof d.authors === 'string' ? d.authors.trim() : 'Unknown'].filter(Boolean);
+          setBook({
+            _id: d._id,
+            title: d.title,
+            authors,
           isbn: d.isbn,
           publisher: d.publisher,
           publishedYear: d.publishedYear,
@@ -340,7 +344,7 @@ function BookDetailContent({ bookId }: { bookId: string }) {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors">
       <div className="max-w-6xl mx-auto px-4 py-6">
 
-        {/* Top bar with Back and ThemeToggle */}
+        {/* Top bar with Back and Dashboard links */}
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200 dark:border-slate-800">
           <button
             onClick={() => router.back()}
@@ -350,7 +354,6 @@ function BookDetailContent({ bookId }: { bookId: string }) {
             Back to Search
           </button>
           <div className="flex items-center gap-3">
-            <ThemeToggle />
             <Link
               href="/dashboard"
               className="text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
@@ -435,7 +438,7 @@ function BookDetailContent({ bookId }: { bookId: string }) {
             <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
               by{' '}
               {book.authors.map((a, i) => (
-                <React.Fragment key={a}>
+                <React.Fragment key={`${a}-${i}`}>
                   <Link
                     href={`/search?q=${encodeURIComponent(a)}`}
                     className="text-primary-600 dark:text-primary-400 hover:underline font-medium"

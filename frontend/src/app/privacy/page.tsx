@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { ArrowLeft, Lock, Eye, Database, KeyRound, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { PublicFooter } from '@/components/layout/PublicFooter';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Privacy Policy | NextGen LMS',
     description: 'Understand how NextGen LMS protects patron identity, reading history, and digital library activity.',
-    images: ['/nextgen_lms.webp'],
+    images: ['/nextgen_lms.png'],
   },
 };
 
@@ -29,8 +28,6 @@ export default function PrivacyPolicyPage() {
           <span className="font-display font-bold text-base text-[var(--neo-text)] tracking-tight">
             NextGen LMS
           </span>
-          <div className="h-4 w-px bg-slate-300 dark:bg-slate-700" />
-          <ThemeToggle />
         </div>
       </header>
 

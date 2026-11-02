@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export default function AuthLayout({
   children,
@@ -12,12 +11,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen w-full flex flex-col justify-center items-center p-4 sm:p-6 md:p-8 bg-[var(--neo-bg)] text-[var(--neo-text)] relative select-none transition-colors">
-      {/* Theme Switcher in top right */}
-      <div className="absolute top-4 right-4 z-20">
-        <ThemeToggle />
-      </div>
-
+    <div className="min-h-screen w-full flex flex-col justify-center items-center p-4 sm:p-6 md:p-8 bg-[var(--neo-bg)] text-[var(--neo-text)] relative select-none">
       {/* Brand Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
@@ -31,11 +25,11 @@ export default function AuthLayout({
         >
           <div className="w-12 h-12 overflow-hidden shrink-0">
             <Image
-              src="/nextgen_lms.webp"
+              src="/nextgen_lms.png"
               alt="NextGen LMS Logo"
               width={48}
               height={48}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
               priority
             />
           </div>

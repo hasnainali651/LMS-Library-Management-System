@@ -310,7 +310,7 @@ export default function MyBooksPage() {
             View currently borrowed titles, renew loans before due dates, and view returned history.
           </p>
         </div>
-        <Link href="/books">
+        <Link href="/search">
           <Button variant="primary" size="sm" leftIcon={<Search className="w-4 h-4" />}>
             Borrow More Books
           </Button>
@@ -438,7 +438,7 @@ export default function MyBooksPage() {
           }
           action={
             activeTab === 'active' ? (
-              <Link href="/books">
+              <Link href="/search">
                 <Button variant="primary" size="sm">
                   Browse Catalog
                 </Button>

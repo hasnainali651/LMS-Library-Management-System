@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { Button } from './Button';
+import React from "react";
+import { cn } from "@/lib/utils";
+import { Button } from "./Button";
+import { Icon } from "./Icon";
 
 export interface PaginationProps {
   page: number;
@@ -34,7 +34,7 @@ export const Pagination: React.FC<PaginationProps> = ({
       for (let i = 1; i <= safeTotalPages; i++) pages.push(i);
     } else {
       pages.push(1);
-      if (page > 3) pages.push('ellipsis-start');
+      if (page > 3) pages.push("ellipsis-start");
 
       const start = Math.max(2, page - 1);
       const end = Math.min(safeTotalPages - 1, page + 1);
@@ -42,7 +42,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         pages.push(i);
       }
 
-      if (page < safeTotalPages - 2) pages.push('ellipsis-end');
+      if (page < safeTotalPages - 2) pages.push("ellipsis-end");
       pages.push(safeTotalPages);
     }
     return pages;
@@ -51,14 +51,18 @@ export const Pagination: React.FC<PaginationProps> = ({
   return (
     <div
       className={cn(
-        'flex flex-col sm:flex-row items-center justify-between gap-4 py-3 px-2 select-none',
-        className
+        "flex flex-col sm:flex-row items-center justify-between gap-4 py-3 px-2 select-none",
+        className,
       )}
     >
-      <div className="flex items-center gap-3 text-xs text-[var(--neo-text-3)] font-medium">
+      <div className="flex items-center gap-3 text-[12px] font-medium text-[var(--ink-500)]">
         {totalItems !== undefined && (
           <span>
-            Total <strong className="font-semibold text-[var(--neo-text)] tabular-nums">{totalItems}</strong> items
+            Total{" "}
+            <strong className="font-semibold text-[var(--ink-900)] tabular-nums">
+              {totalItems}
+            </strong>{" "}
+            items
           </span>
         )}
         {onPageSizeChange && (
@@ -68,10 +72,10 @@ export const Pagination: React.FC<PaginationProps> = ({
               aria-label="Select page size"
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="h-8 rounded-[var(--neo-r-sm)] bg-[var(--neo-inset-bg)] [box-shadow:var(--neo-inset-sm)] border border-[var(--neo-border-dark)] px-2 text-xs text-[var(--neo-text)] focus:outline-none focus:border-[var(--neo-accent)] cursor-pointer"
+              className="h-8 cursor-pointer rounded-[var(--neo-r-sm)] border-none bg-[var(--neo-bg)] px-2 text-[12px] text-[var(--ink-900)] [box-shadow:var(--neo-inset-sm)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold-500)]"
             >
               {pageSizeOptions.map((opt) => (
-                <option key={opt} value={opt} className="bg-[var(--neo-card)] text-[var(--neo-text)]">
+                <option key={opt} value={opt}>
                   {opt} / page
                 </option>
               ))}
@@ -89,33 +93,35 @@ export const Pagination: React.FC<PaginationProps> = ({
           aria-label="Previous page"
           className="h-8 px-2.5"
         >
-          <ChevronLeft className="w-4 h-4" />
+          <Icon name="chevron-left" className="h-4 w-4" />
         </Button>
 
         <div className="flex items-center gap-1.5">
           {getPageNumbers().map((p, idx) => {
-            if (typeof p === 'string') {
+            if (typeof p === "string") {
               return (
                 <span
                   key={`ellipsis-${idx}`}
-                  className="px-1 text-xs text-[var(--neo-text-3)] select-none"
+                  className="px-1 text-[12px] text-[var(--ink-500)] select-none"
                 >
                   …
                 </span>
               );
             }
 
+            /* The current page reads as pressed in, never as a colour fill. */
             const isActive = p === page;
             return (
               <button
                 key={p}
+                type="button"
                 onClick={() => onPageChange(p)}
-                aria-current={isActive ? 'page' : undefined}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  'h-8 min-w-[2rem] px-2 text-xs font-semibold rounded-[var(--neo-r-sm)] transition-all tabular-nums',
+                  "h-8 min-w-[2rem] rounded-[var(--neo-r-sm)] bg-[var(--neo-bg)] px-2 text-[12px] font-semibold tabular-nums transition-[box-shadow,color]",
                   isActive
-                    ? 'bg-[var(--neo-inset-bg)] text-[var(--neo-accent)] [box-shadow:var(--neo-inset-sm)] border border-[var(--neo-border-dark)]'
-                    : 'bg-[var(--neo-card)] text-[var(--neo-text-2)] hover:text-[var(--neo-text)] [box-shadow:var(--neo-raised-sm)] border border-[var(--neo-border-light)] active:[box-shadow:var(--neo-inset-sm)] active:translate-y-[1px]'
+                    ? "text-[var(--gold-600)] [box-shadow:var(--neo-inset-sm)]"
+                    : "text-[var(--ink-700)] [box-shadow:var(--neo-raised-sm)] hover:text-[var(--ink-900)] active:[box-shadow:var(--neo-inset-sm)]",
                 )}
               >
                 {p}
@@ -132,7 +138,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           aria-label="Next page"
           className="h-8 px-2.5"
         >
-          <ChevronRight className="w-4 h-4" />
+          <Icon name="chevron-right" className="h-4 w-4" />
         </Button>
       </div>
     </div>

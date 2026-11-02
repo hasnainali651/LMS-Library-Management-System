@@ -164,7 +164,7 @@ export default function ReservationsPage() {
             Track hold-shelf titles ready for circulation desk pickup and your live position in queue.
           </p>
         </div>
-        <Link href="/books">
+        <Link href="/search">
           <Button variant="primary" size="sm" leftIcon={<Plus className="w-4 h-4" />}>
             Reserve New Title
           </Button>
@@ -318,7 +318,7 @@ export default function ReservationsPage() {
             title="No Active Reservations"
             description="You don't have any books on hold or waiting in queue. Browse our catalog to reserve checked-out titles."
             action={
-              <Link href="/books">
+              <Link href="/search">
                 <Button variant="primary" size="sm">
                   Browse Library Catalog
                 </Button>

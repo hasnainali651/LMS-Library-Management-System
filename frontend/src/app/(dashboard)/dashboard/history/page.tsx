@@ -169,7 +169,7 @@ export default function LoanHistoryPage() {
             Complete archive of your past borrowed books, lending durations, and community book reviews.
           </p>
         </div>
-        <Link href="/books">
+        <Link href="/search">
           <Button variant="primary" size="sm" leftIcon={<Search className="w-4 h-4" />}>
             Explore More Titles
           </Button>

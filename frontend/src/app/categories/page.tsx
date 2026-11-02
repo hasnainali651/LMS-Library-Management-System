@@ -38,7 +38,6 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { ErrorState } from '@/components/ui/ErrorState';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 // ─── Category definition ──────────────────────────────────────────────────────
 interface CategoryTile {
@@ -185,13 +184,11 @@ export default function CategoriesPage() {
               Search Catalog
             </Link>
             <Link
-              href="/books"
+              href="/search"
               className="text-xs font-semibold text-slate-300 hover:text-white transition-colors"
             >
               All Books
             </Link>
-            <div className="h-4 w-px bg-white/20 mx-1" />
-            <ThemeToggle />
           </div>
         </div>
       </header>

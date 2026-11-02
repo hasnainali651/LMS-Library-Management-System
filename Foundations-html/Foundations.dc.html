@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foundations — LMS Design System</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.5 8.5 2.3 5 6 5c2.1 0 3.6 1.1 4.5 2.4C11.4 6.1 12.9 5 15 5c3.7 0 5.5 3.5 4 6.8C19.5 16.4 12 21 12 21z"></path></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0 0 4h14"></path></symbol>
+<symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4V3z"></path></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"></path></symbol>
+</defs>
+</svg>
+
+<div style="width:1440px;box-sizing:border-box;padding:80px;background:var(--neo-bg);display:flex;flex-direction:column;gap:56px;">
+
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <h1 style="font-size:36px;color:var(--ink-900);">Foundations</h1>
+    <p style="margin:0;font-size:15px;color:var(--ink-500);">Color, type, spacing and elevation for the library platform — a soft-UI, minimalist system built around the reading-room palette of the book card. No neon: every accent is a muted, printable tone.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Color</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;">
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:var(--radius-md);background:var(--ink-900);box-shadow:var(--shadow-sm);"></div>
+        <div><div style="font-size:13px;font-weight:600;">Ink</div><div style="font-size:12px;color:var(--ink-500);">#1C1912 — primary text</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:var(--radius-md);background:var(--ink-500);box-shadow:var(--shadow-sm);"></div>
+        <div><div style="font-size:13px;font-weight:600;">Ink, muted</div><div style="font-size:12px;color:var(--ink-500);">#6B6354 — secondary text</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:var(--radius-md);background:var(--neo-bg);box-shadow:var(--neo-flat);"></div>
+        <div><div style="font-size:13px;font-weight:600;">Surface</div><div style="font-size:12px;color:var(--ink-500);">#ECE6D6 — the one tone everything sits on</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:var(--radius-md);background:var(--gold-500);box-shadow:var(--shadow-sm);"></div>
+        <div><div style="font-size:13px;font-weight:600;">Gold</div><div style="font-size:12px;color:var(--ink-500);">#C9A227 — primary accent, ratings</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:var(--radius-md);background:var(--forest-500);box-shadow:var(--shadow-sm);"></div>
+        <div><div style="font-size:13px;font-weight:600;">Forest</div><div style="font-size:12px;color:var(--ink-500);">#3F6B52 — success, available</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:var(--radius-md);background:var(--amber-500);box-shadow:var(--shadow-sm);"></div>
+        <div><div style="font-size:13px;font-weight:600;">Amber</div><div style="font-size:12px;color:var(--ink-500);">#D98E2B — warning, due soon</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:var(--radius-md);background:var(--rose-500);box-shadow:var(--shadow-sm);"></div>
+        <div><div style="font-size:13px;font-weight:600;">Rose</div><div style="font-size:12px;color:var(--ink-500);">#B5485A — danger, overdue</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="height:88px;border-radius:var(--radius-md);background:var(--sky-500);box-shadow:var(--shadow-sm);"></div>
+        <div><div style="font-size:13px;font-weight:600;">Sky</div><div style="font-size:12px;color:var(--ink-500);">#3E6E8E — info, reserved</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Type</h2>
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--paper-200);padding-bottom:16px;">
+        <span style="font-size:13px;color:var(--ink-500);width:140px;flex-shrink:0;">Display / 36</span>
+        <span style="font-family:var(--font-serif);font-size:36px;font-weight:700;color:var(--ink-900);">The reading room</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--paper-200);padding-bottom:16px;">
+        <span style="font-size:13px;color:var(--ink-500);width:140px;flex-shrink:0;">Heading / 24</span>
+        <span style="font-family:var(--font-serif);font-size:24px;font-weight:700;color:var(--ink-900);">Current borrowings</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--paper-200);padding-bottom:16px;">
+        <span style="font-size:13px;color:var(--ink-500);width:140px;flex-shrink:0;">Subhead / 19</span>
+        <span style="font-family:var(--font-serif);font-size:19px;font-weight:600;color:var(--ink-900);">Picked for you</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--paper-200);padding-bottom:16px;">
+        <span style="font-size:13px;color:var(--ink-500);width:140px;flex-shrink:0;">Body / 15</span>
+        <span style="font-family:var(--font-sans);font-size:15px;color:var(--ink-900);">Saturday, 31 October — three books due this week.</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:24px;">
+        <span style="font-size:13px;color:var(--ink-500);width:140px;flex-shrink:0;">Caption / 12</span>
+        <span style="font-family:var(--font-sans);font-size:12px;color:var(--ink-500);">Member since March 2024</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Spacing &amp; radius</h2>
+    <div style="display:flex;gap:40px;flex-wrap:wrap;">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:flex-end;gap:10px;height:56px;">
+          <div style="width:4px;height:4px;background:var(--gold-500);border-radius:2px;"></div>
+          <div style="width:8px;height:8px;background:var(--gold-500);border-radius:2px;"></div>
+          <div style="width:12px;height:12px;background:var(--gold-500);border-radius:2px;"></div>
+          <div style="width:16px;height:16px;background:var(--gold-500);border-radius:2px;"></div>
+          <div style="width:24px;height:24px;background:var(--gold-500);border-radius:2px;"></div>
+          <div style="width:32px;height:32px;background:var(--gold-500);border-radius:2px;"></div>
+          <div style="width:48px;height:48px;background:var(--gold-500);border-radius:2px;"></div>
+        </div>
+        <span style="font-size:12px;color:var(--ink-500);">4 · 8 · 12 · 16 · 24 · 32 · 48 px</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div style="width:56px;height:56px;border-radius:var(--radius-sm);background:var(--gold-100);border:1px solid var(--gold-500);"></div>
+          <div style="width:56px;height:56px;border-radius:var(--radius-md);background:var(--gold-100);border:1px solid var(--gold-500);"></div>
+          <div style="width:56px;height:56px;border-radius:var(--radius-lg);background:var(--gold-100);border:1px solid var(--gold-500);"></div>
+          <div style="width:56px;height:56px;border-radius:var(--radius-full);background:var(--gold-100);border:1px solid var(--gold-500);"></div>
+        </div>
+        <span style="font-size:12px;color:var(--ink-500);">sm 10 · md 16 · lg 24 · full</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Elevation — soft UI, not drop shadows</h2>
+    <p style="margin:0;font-size:13px;color:var(--ink-500);max-width:640px;">Every surface stays the same tone as the page; depth comes only from a light/dark shadow pair. A control at rest is raised, a pressed or selected one reads as inset, and a quiet grouping sits flat.</p>
+    <div style="display:flex;gap:24px;">
+      <div style="width:200px;height:110px;border-radius:var(--radius-md);background:var(--neo-bg);box-shadow:var(--neo-raised);display:flex;align-items:flex-end;padding:14px;font-size:12px;color:var(--ink-500);">Raised — cards, buttons</div>
+      <div style="width:200px;height:110px;border-radius:var(--radius-md);background:var(--neo-bg);box-shadow:var(--neo-inset);display:flex;align-items:flex-end;padding:14px;font-size:12px;color:var(--ink-500);">Inset — inputs, active nav</div>
+      <div style="width:200px;height:110px;border-radius:var(--radius-md);background:var(--neo-bg);box-shadow:var(--neo-flat);display:flex;align-items:flex-end;padding:14px;font-size:12px;color:var(--ink-500);">Flat — quiet groupings</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Icon system — one path, drawn once</h2>
+    <p style="margin:0;font-size:13px;color:var(--ink-500);max-width:640px;">Every icon is a hand-drawn &lt;symbol&gt; at 24×24, 1.75px stroke, rounded joins — defined once per file and placed with &lt;use&gt;, so a page with twenty icon instances still ships one copy of each path. Color comes from currentColor, set by the chip around it, never a per-icon fill.</p>
+    <div style="display:flex;gap:28px;flex-wrap:wrap;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="icon-chip"><svg class="icon" style="width:20px;height:20px;stroke-width:1.75;" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-heart"></use></svg></div>
+        <span style="font-size:11px;color:var(--ink-500);">wishlist</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="icon-chip"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24" fill="var(--gold-500)" stroke="none"><use href="#ic-star"></use></svg></div>
+        <span style="font-size:11px;color:var(--ink-500);">rating</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="icon-chip"><svg class="icon" style="width:20px;height:20px;stroke-width:1.75;" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-search"></use></svg></div>
+        <span style="font-size:11px;color:var(--ink-500);">search</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="icon-chip"><svg class="icon" style="width:20px;height:20px;stroke-width:1.75;" viewBox="0 0 24 24" fill="none" stroke="var(--sky-500)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-bell"></use></svg></div>
+        <span style="font-size:11px;color:var(--ink-500);">notify</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="icon-chip"><svg class="icon" style="width:20px;height:20px;stroke-width:1.75;" viewBox="0 0 24 24" fill="none" stroke="var(--gold-600)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-book"></use></svg></div>
+        <span style="font-size:11px;color:var(--ink-500);">book</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="icon-chip"><svg class="icon" style="width:20px;height:20px;stroke-width:1.75;" viewBox="0 0 24 24" fill="none" stroke="var(--sky-500)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-bookmark"></use></svg></div>
+        <span style="font-size:11px;color:var(--ink-500);">reserve</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="icon-chip"><svg class="icon" style="width:20px;height:20px;stroke-width:1.75;" viewBox="0 0 24 24" fill="none" stroke="var(--forest-600)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-user"></use></svg></div>
+        <span style="font-size:11px;color:var(--ink-500);">member</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+        <div class="icon-chip"><svg class="icon" style="width:20px;height:20px;stroke-width:1.75;" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-chart"></use></svg></div>
+        <span style="font-size:11px;color:var(--ink-500);">reports</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1850}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -253,10 +253,6 @@ export default function RegisterPage() {
       setIsStaffPending(Boolean(resData.isStaffPending));
       setCompletedEmail(user?.email || 'your registered email');
 
-      // If user came via OAuth, their email is already verified; route to dashboard after brief toast
-      if (authSource === 'GOOGLE' || authSource === 'FACEBOOK') {
-        router.push('/dashboard');
-      }
     } catch (err: any) {
       const msg = err.response?.data?.message || err.message || 'Failed to complete registration.';
       setErrorMessage(msg);

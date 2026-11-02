@@ -12,6 +12,7 @@ const searchBooks = asyncHandler(async (req, res) => {
   const {
     q,
     category,
+    categories,
     language,
     yearFrom,
     yearTo,
@@ -37,8 +38,15 @@ const searchBooks = asyncHandler(async (req, res) => {
   }
 
   // 2. Additional Filters
-  if (category && category.trim()) {
-    query.categories = { $in: [category.trim()] };
+  const categoryFilter = category || categories;
+  if (typeof categoryFilter === 'string' && categoryFilter.trim()) {
+    const categoryList = categoryFilter
+      .split(',')
+      .map((value) => value.trim())
+      .filter(Boolean);
+    if (categoryList.length > 0) {
+      query.categories = { $in: categoryList };
+    }
   }
 
   if (language && language.trim()) {
@@ -49,7 +57,7 @@ const searchBooks = asyncHandler(async (req, res) => {
     query.authors = { $regex: author.trim(), $options: 'i' };
   }
 
-  if (available === 'true' || available === true) {
+  if (available === 'true' || available === true || available === '1') {
     query.availableCopies = { $gt: 0 };
   } else if (available === 'false' || available === false) {
     query.availableCopies = 0;

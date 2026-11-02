@@ -1,11 +1,10 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { cn } from '@/lib/utils';
-import { Skeleton } from './Skeleton';
-import { EmptyState } from './EmptyState';
+import React from "react";
+import { cn } from "@/lib/utils";
+import { Icon } from "./Icon";
+import { Skeleton } from "./Skeleton";
+import { EmptyState } from "./EmptyState";
 
 export interface Column<T> {
   key: string;
@@ -22,7 +21,7 @@ export interface TableProps<T> {
   isLoading?: boolean;
   skeletonRows?: number;
   sortKey?: string;
-  sortOrder?: 'asc' | 'desc';
+  sortOrder?: "asc" | "desc";
   onSort?: (key: string) => void;
   emptyTitle?: string;
   emptyDescription?: string;
@@ -39,14 +38,14 @@ export function Table<T extends Record<string, any>>({
   sortKey,
   sortOrder,
   onSort,
-  emptyTitle = 'No records found',
-  emptyDescription = 'There are no items matching your criteria at this moment.',
+  emptyTitle = "No records found",
+  emptyDescription = "There are no items matching your criteria at this moment.",
   emptyAction,
   className,
 }: TableProps<T>) {
   if (isLoading) {
     return (
-      <div className={cn('w-full rounded-[var(--neo-r-lg)] bg-[var(--neo-card)] overflow-hidden [box-shadow:var(--neo-raised)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)]', className)}>
+      <div className={cn("neo-card w-full overflow-hidden", className)}>
         <Skeleton variant="table" rows={skeletonRows} cols={columns.length} />
       </div>
     );
@@ -54,7 +53,7 @@ export function Table<T extends Record<string, any>>({
 
   if (!data || data.length === 0) {
     return (
-      <div className={cn('w-full rounded-[var(--neo-r-lg)] bg-[var(--neo-card)] p-8 [box-shadow:var(--neo-raised)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)]', className)}>
+      <div className={cn("w-full", className)}>
         <EmptyState
           title={emptyTitle}
           description={emptyDescription}
@@ -65,81 +64,80 @@ export function Table<T extends Record<string, any>>({
   }
 
   return (
-    <div
-      className={cn(
-        'w-full rounded-[var(--neo-r-lg)] bg-[var(--neo-card)] text-[var(--neo-text)] overflow-hidden [box-shadow:var(--neo-raised)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)]',
-        className
-      )}
-    >
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm border-collapse">
-          <thead>
-            <tr className="border-b border-[var(--neo-shadow-dark)]/25 bg-[var(--neo-surface)]">
-              {columns.map((col) => {
-                const isSorted = sortKey === col.key;
-                return (
-                  <th
-                    key={col.key}
-                    scope="col"
-                    className={cn(
-                      'px-4 py-3.5 text-xs font-bold uppercase tracking-wider text-[var(--neo-text-2)] select-none',
-                      col.sortable && 'cursor-pointer hover:text-[var(--neo-text)]',
-                      col.className
-                    )}
-                    onClick={() => col.sortable && onSort?.(col.key)}
-                  >
-                    <div className="flex items-center gap-1.5">
-                      <span>{col.header}</span>
-                      {col.sortable && (
-                        <span className="shrink-0 text-[var(--neo-text-3)]">
-                          {isSorted ? (
-                            sortOrder === 'asc' ? (
-                              <ArrowUp className="w-3.5 h-3.5 text-[var(--neo-accent)]" />
-                            ) : (
-                              <ArrowDown className="w-3.5 h-3.5 text-[var(--neo-accent)]" />
-                            )
-                          ) : (
-                            <ArrowUpDown className="w-3.5 h-3.5 opacity-60" />
-                          )}
-                        </span>
-                      )}
-                    </div>
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
+    <div className={cn("w-full overflow-x-auto", className)}>
+      <table className="data-table text-left">
+        <thead>
+          <tr>
+            {columns.map((col) => {
+              const isSorted = sortKey === col.key;
+              const sortIcon = isSorted
+                ? sortOrder === "asc"
+                  ? "arrow-up"
+                  : "arrow-down"
+                : "sort";
 
-          <tbody className="divide-y divide-[var(--neo-shadow-dark)]/15">
-            {data.map((row, index) => (
-              <motion.tr
-                key={String(keyExtractor(row, index))}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.2,
-                  delay: Math.min(index * 0.02, 0.25),
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="hover:bg-[var(--neo-surface)]/60 transition-colors"
-              >
-                {columns.map((col) => (
-                  <td
-                    key={`${String(keyExtractor(row, index))}-${col.key}`}
-                    className={cn(
-                      'px-4 py-3.5 text-[var(--neo-text)] align-middle tabular-nums',
-                      col.className
-                    )}
-                  >
-                    {col.render ? col.render(row, index) : row[col.key]}
-                  </td>
-                ))}
-              </motion.tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+              return (
+                <th
+                  key={col.key}
+                  scope="col"
+                  aria-sort={
+                    isSorted
+                      ? sortOrder === "asc"
+                        ? "ascending"
+                        : "descending"
+                      : undefined
+                  }
+                  className={cn(col.className)}
+                >
+                  {col.sortable ? (
+                    <button
+                      type="button"
+                      onClick={() => onSort?.(col.key)}
+                      className={cn(
+                        "flex w-full items-center gap-1.5 rounded-[var(--neo-r-sm)] text-left text-[12px] font-semibold text-inherit outline-none transition-colors",
+                        "hover:text-[var(--ink-900)]",
+                        "focus-visible:ring-2 focus-visible:ring-[var(--gold-500)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--neo-bg)]",
+                      )}
+                    >
+                      <span>{col.header}</span>
+                      <span
+                        className={cn(
+                          "shrink-0",
+                          isSorted
+                            ? "text-[var(--gold-600)]"
+                            : "text-[var(--ink-300)]",
+                        )}
+                      >
+                        <Icon name={sortIcon} className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+                  ) : (
+                    <span className="text-[12px] font-semibold">
+                      {col.header}
+                    </span>
+                  )}
+                </th>
+              );
+            })}
+          </tr>
+        </thead>
+
+        <tbody>
+          {data.map((row, index) => (
+            <tr key={String(keyExtractor(row, index))}>
+              {columns.map((col) => (
+                <td
+                  key={`${String(keyExtractor(row, index))}-${col.key}`}
+                  className={cn("align-middle tabular-nums", col.className)}
+                >
+                  {col.render ? col.render(row, index) : row[col.key]}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
-export { NeoTable } from './Neo';
+export { NeoTable } from "./Neo";

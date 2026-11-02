@@ -52,6 +52,13 @@ const bookSchema = new mongoose.Schema(
     },
     authors: {
       type: [String],
+      set: (authors) => [
+        ...new Set(
+          (Array.isArray(authors) ? authors : [])
+            .map((author) => (typeof author === 'string' ? author.trim() : ''))
+            .filter(Boolean)
+        ),
+      ],
       required: [true, 'At least one author is required'],
       validate: {
         validator: function (val) {

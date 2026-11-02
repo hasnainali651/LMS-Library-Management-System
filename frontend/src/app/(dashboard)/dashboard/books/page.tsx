@@ -18,6 +18,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import SearchPage from '@/app/search/page';
 import toast from 'react-hot-toast';
 import { api } from '@/lib/api';
 import { useStateDraft } from '@/hooks/useFormDraft';
@@ -48,9 +49,19 @@ export interface BookEntity {
   status?: string;
 }
 
-export default function LibrarianBooksPage() {
+function LibrarianBooksPage() {
   const userId = useAuthStore((state) => state.user?._id);
   return <BookForms key={userId ?? 'signed-out'} />;
+}
+
+export default function DashboardBooksPage() {
+  const role = useAuthStore((state) => state.user?.role);
+
+  if (role === 'student' || !role) {
+    return <SearchPage />;
+  }
+
+  return <LibrarianBooksPage />;
 }
 
 function BookForms() {

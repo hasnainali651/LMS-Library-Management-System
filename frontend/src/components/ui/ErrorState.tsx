@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { AlertCircle, RotateCcw } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { cn } from '@/lib/utils';
+import React from "react";
+import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/utils";
 
 export interface ErrorStateProps {
   title?: string;
@@ -13,28 +13,29 @@ export interface ErrorStateProps {
 }
 
 export const ErrorState: React.FC<ErrorStateProps> = ({
-  title = 'Something went wrong',
-  message = 'An unexpected error occurred while loading this section.',
+  title = "Something went wrong",
+  message = "An unexpected error occurred while loading this section.",
   onRetry,
   className,
 }) => {
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center text-center p-8 md:p-12 rounded-[var(--neo-r-lg)] bg-[var(--neo-card)] [box-shadow:var(--neo-raised-sm)] border border-[var(--neo-danger)]/30 max-w-lg mx-auto',
-        className
+        "neo-card mx-auto flex max-w-lg flex-col items-center justify-center p-8 text-center md:p-12",
+        className,
       )}
     >
-      <div className="w-12 h-12 rounded-[var(--neo-r-sm)] bg-[var(--neo-danger-surface)] text-[var(--neo-danger)] flex items-center justify-center mb-4 [box-shadow:var(--neo-flat)] border border-[var(--neo-danger)]/25">
-        <AlertCircle className="w-6 h-6 stroke-[2]" />
+      {/* Rose stroke inside a neutral chip — colour carries meaning, it doesn't decorate. */}
+      <div className="icon-chip mb-4 text-[var(--rose-500)]">
+        <Icon name="alert" />
       </div>
 
-      <h3 className="font-display text-base md:text-lg font-bold text-[var(--neo-text)] mb-1.5">
+      <h3 className="mb-1.5 font-serif text-[19px] font-semibold text-[var(--ink-900)]">
         {title}
       </h3>
 
       {message && (
-        <p className="text-sm text-[var(--neo-text-2)] max-w-sm mb-5 leading-relaxed">
+        <p className="mb-5 max-w-sm text-[13px] leading-relaxed text-[var(--ink-500)]">
           {message}
         </p>
       )}
@@ -44,7 +45,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
           variant="secondary"
           size="sm"
           onClick={onRetry}
-          leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+          leftIcon={<Icon name="refresh" className="h-3.5 w-3.5" />}
         >
           Try Again
         </Button>

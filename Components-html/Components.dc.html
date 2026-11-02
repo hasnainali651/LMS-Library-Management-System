@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components — LMS Design System</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.5 8.5 2.3 5 6 5c2.1 0 3.6 1.1 4.5 2.4C11.4 6.1 12.9 5 15 5c3.7 0 5.5 3.5 4 6.8C19.5 16.4 12 21 12 21z"></path></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"></path></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0 0 4h14"></path></symbol>
+<symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4V3z"></path></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"></path></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+<symbol id="ic-barcode" viewBox="0 0 24 24"><path d="M4 4v16M8 4v16M11 4v16M14 4v16M18 4v16M21 4v16"></path></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></symbol>
+<symbol id="ic-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></symbol>
+<symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></symbol>
+</defs>
+</svg>
+
+<div style="width:1440px;box-sizing:border-box;padding:80px;background:var(--neo-bg);display:flex;flex-direction:column;gap:56px;">
+
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <h1 style="font-size:36px;color:var(--ink-900);">Components</h1>
+    <p style="margin:0;font-size:15px;color:var(--ink-500);">The pieces every LMS screen is built from — hover the book card to see it expand.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Buttons</h2>
+    <div style="display:flex;gap:16px;align-items:center;">
+      <button class="btn btn-primary">Issue book</button>
+      <button class="btn btn-secondary">Cancel</button>
+      <button class="btn btn-ghost">Learn more</button>
+      <button class="btn btn-danger">Remove member</button>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Inputs</h2>
+    <div style="display:flex;gap:24px;">
+      <div class="field" style="width:260px;">
+        <label>Member name</label>
+        <input type="text" placeholder="Search members…">
+      </div>
+      <div class="field" style="width:260px;">
+        <label>Search catalog</label>
+        <div style="position:relative;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ink-500)" stroke-width="1.8" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+          <input type="text" placeholder="Title, author, ISBN…" style="padding-left:36px;width:100%;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Status badges</h2>
+    <div style="display:flex;gap:12px;">
+      <span class="badge badge-success">Available</span>
+      <span class="badge badge-warning">Due soon</span>
+      <span class="badge badge-danger">Overdue</span>
+      <span class="badge badge-info">Reserved</span>
+      <span class="badge badge-accent">Issued</span>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Stat card, nav link &amp; filter chip</h2>
+    <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+      <div class="stat-card" style="width:220px;">
+        <div class="stat-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--gold-600)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-book"></use></svg></div>
+        <div class="stat-value">128</div>
+        <div class="stat-label">Books issued today</div>
+      </div>
+      <div class="stat-card" style="width:220px;">
+        <div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-grid"></use></svg></div>
+        <div style="display:flex;flex-direction:column;gap:3px;margin-top:4px;">
+          <a href="#" class="nav-link active" style="padding:0;"><svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-grid"></use></svg> Dashboard</a>
+          <a href="#" class="nav-link" style="padding:0;"><svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-search"></use></svg> Catalog</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span class="text-caption" style="font-size:12px;color:var(--ink-500);">Filter chip — pressed when active</span>
+        <div style="display:flex;gap:8px;">
+          <span class="chip-toggle active">All genres</span>
+          <span class="chip-toggle">Available now</span>
+          <span class="chip-toggle">New arrivals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Custom icon library — LMS-specific, optimized with &lt;symbol&gt;/&lt;use&gt;</h2>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:24px;max-width:1000px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-grid"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">dashboard</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-search"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">search</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--gold-600)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-book"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">borrow</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--sky-500)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-bookmark"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">reserve</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--rose-500)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-clock"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">overdue</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-calendar"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">due date</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--sky-500)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-bell"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">notify</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-heart"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">wishlist</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="var(--gold-500)" stroke="none"><use href="#ic-star"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">rating</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--forest-600)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-user"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">member</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-chart"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">reports</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-plus"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">add book</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-barcode"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">scan ISBN</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div class="icon-chip"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--ink-700)" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-logout"></use></svg></div><span style="font-size:11px;color:var(--ink-500);">log out</span></div>
+    </div>
+    <p style="margin:0;font-size:13px;color:var(--ink-500);max-width:640px;">13 icons, 13 &lt;symbol&gt; definitions, zero duplicate paths — every instance above is a two-line &lt;svg&gt;&lt;use&gt; referencing this file's single &lt;defs&gt; block.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    <h2 style="font-size:19px;color:var(--ink-900);">Book card — hover to expand, click the heart to wishlist</h2>
+    <div style="display:flex;gap:28px;">
+      <sc-for list="{{books}}" as="book" hint-placeholder-count="3">
+        <div class="book-card">
+          <div class="book-cover" style="background:{{book.grad}}">
+            <div class="rating-wrap">
+              <div class="chip-glass rating-default">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#ic-star"></use></svg>
+                <span>{{book.ratingLabel}}</span>
+              </div>
+              <div class="chip-glass rating-hover">
+                <sc-for list="{{book.stars}}" as="s" hint-placeholder-count="5">
+                  <span class="star">
+                    <span class="bg"><svg class="icon" viewBox="0 0 24 24"><use href="#ic-star"></use></svg></span>
+                    <span class="fill-wrap" style="width:{{s.w}}"><svg class="icon" viewBox="0 0 24 24"><use href="#ic-star"></use></svg></span>
+                  </span>
+                </sc-for>
+              </div>
+            </div>
+            <div class="tag-single"><span class="chip-sm status"><span class="status-dot {{book.statusDot}}"></span>{{book.status}}</span></div>
+            <div class="tag-group">
+              <sc-for list="{{book.visibleGenres}}" as="g" hint-placeholder-count="2">
+                <span class="chip-sm">{{g}}</span>
+              </sc-for>
+              <sc-if value="{{book.hasMore}}" hint-placeholder-val="{{false}}">
+                <span class="chip-sm more">{{book.moreLabel}}</span>
+              </sc-if>
+            </div>
+            <button class="{{book.wishClass}}" onClick="{{book.toggle}}">
+              <svg class="icon" viewBox="0 0 24 24"><use href="#ic-heart"></use></svg>
+            </button>
+          </div>
+          <div class="title-zone"><h3>{{book.title}}</h3></div>
+          <div class="hover-title"><h3>{{book.title}}</h3></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { wishlist: { c2: true } };
+  }
+  toggle(id) {
+    this.setState({ wishlist: { ...this.state.wishlist, [id]: !this.state.wishlist[id] } });
+  }
+  starWidths(rating) {
+    const arr = [];
+    for (let i = 0; i < 5; i++) {
+      const f = Math.max(0, Math.min(1, rating - i));
+      arr.push({ w: (f * 100) + '%' });
+    }
+    return arr;
+  }
+  renderVals() {
+    const raw = [
+      { id: 'c1', title: 'The Last Lighthouse Keeper of Varro Bay', rating: 3.5, genres: ['Adventure', 'Fantasy'], grad: 'linear-gradient(145deg,#2b2320 0%,#4a3b2f 55%,#6b4a2f 100%)', status: 'Available', statusDot: 'success' },
+      { id: 'c2', title: 'Drift', rating: 4.3, genres: ['Sci-fi', 'Drama', 'Mystery'], grad: 'linear-gradient(145deg,#1a2e35 0%,#28464f 55%,#3d6b73 100%)', status: 'Issued', statusDot: 'accent' },
+      { id: 'c3', title: 'How to Lose a Duel in Ten Days', rating: 5.0, genres: ['Comedy'], grad: 'linear-gradient(145deg,#3a1f2b 0%,#5c2d3f 55%,#8a4259 100%)', status: 'Reserved', statusDot: 'info' },
+    ];
+    const books = raw.map((b) => {
+      const liked = !!this.state.wishlist[b.id];
+      const visible = b.genres.slice(0, 2);
+      const moreCount = b.genres.length > 2 ? b.genres.length - 2 : 0;
+      return {
+        ...b,
+        ratingLabel: b.rating.toFixed(1) + '/5',
+        stars: this.starWidths(b.rating),
+        primaryGenre: b.genres[0],
+        visibleGenres: visible,
+        hasMore: moreCount > 0,
+        moreLabel: '+' + moreCount + ' more',
+        liked,
+        wishClass: liked ? 'wishlist active' : 'wishlist',
+        toggle: () => this.toggle(b.id),
+      };
+    });
+    return { books };
+  }
+}
+</script>
+</body>
+</html>

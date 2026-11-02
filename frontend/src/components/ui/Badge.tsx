@@ -1,61 +1,38 @@
-import React from 'react';
-import { BookStatus, STATUS_STYLES } from '@/lib/tokens';
-import { cn } from '@/lib/utils';
-export { NeoBadge } from './Neo';
+import React from "react";
+import { BookStatus, STATUS_STYLES } from "@/lib/tokens";
+import { cn } from "@/lib/utils";
+export { NeoBadge } from "./Neo";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   status?: BookStatus | string;
-  color?: 'green' | 'blue' | 'amber' | 'red' | 'orange' | 'gray' | 'purple' | 'accent' | 'default';
+  color?:
+    | "green"
+    | "blue"
+    | "amber"
+    | "red"
+    | "orange"
+    | "gray"
+    | "purple"
+    | "accent"
+    | "default";
   showDot?: boolean;
   inset?: boolean;
 }
 
-const colorMap: Record<string, { bg: string; text: string; dot: string }> = {
-  green: {
-    bg: 'bg-[var(--neo-success-surface)]',
-    text: 'text-[var(--neo-success)]',
-    dot: 'bg-[var(--neo-success)]',
-  },
-  blue: {
-    bg: 'bg-[var(--neo-info-surface)]',
-    text: 'text-[var(--neo-info)]',
-    dot: 'bg-[var(--neo-info)]',
-  },
-  amber: {
-    bg: 'bg-[var(--neo-warning-surface)]',
-    text: 'text-[var(--neo-warning)]',
-    dot: 'bg-[var(--neo-warning)]',
-  },
-  red: {
-    bg: 'bg-[var(--neo-danger-surface)]',
-    text: 'text-[var(--neo-danger)]',
-    dot: 'bg-[var(--neo-danger)]',
-  },
-  orange: {
-    bg: 'bg-[var(--neo-warning-surface)]',
-    text: 'text-[var(--neo-warning)]',
-    dot: 'bg-[var(--neo-warning)]',
-  },
-  gray: {
-    bg: 'bg-[var(--neo-surface)]',
-    text: 'text-[var(--neo-text-2)]',
-    dot: 'bg-[var(--neo-text-3)]',
-  },
-  purple: {
-    bg: 'bg-[var(--neo-surface)]',
-    text: 'text-[var(--neo-accent)]',
-    dot: 'bg-[var(--neo-accent)]',
-  },
-  accent: {
-    bg: 'bg-[var(--neo-surface)]',
-    text: 'text-[var(--neo-accent)]',
-    dot: 'bg-[var(--neo-accent)]',
-  },
-  default: {
-    bg: 'bg-[var(--neo-surface)]',
-    text: 'text-[var(--neo-text-2)]',
-    dot: 'bg-[var(--neo-text-3)]',
-  },
+/**
+ * Legacy colour names → the design system's flat semantic pills. The tint is
+ * the one place a flat fill is correct: it carries meaning, it doesn't decorate.
+ */
+const COLOR_CLASSES: Record<NonNullable<BadgeProps["color"]>, string> = {
+  green: "badge-success",
+  blue: "badge-info",
+  amber: "badge-warning",
+  orange: "badge-warning",
+  red: "badge-danger",
+  purple: "badge-accent",
+  accent: "badge-accent",
+  gray: "bg-[var(--paper-200)] text-[var(--ink-700)]",
+  default: "bg-[var(--paper-200)] text-[var(--ink-700)]",
 };
 
 export const Badge: React.FC<BadgeProps> = ({
@@ -67,42 +44,34 @@ export const Badge: React.FC<BadgeProps> = ({
   className,
   ...props
 }) => {
-  let resolvedStyle = colorMap.gray;
-  let label = children;
+  const isStatus = status !== undefined && status in STATUS_STYLES;
 
-  if (status && status in STATUS_STYLES) {
-    const validStatus = status as BookStatus;
-    const s = STATUS_STYLES[validStatus];
-    resolvedStyle = {
-      bg: s.bg,
-      text: s.text,
-      dot: s.dot,
-    };
-    if (!label) {
-      label = status.charAt(0).toUpperCase() + status.slice(1);
-    }
-  } else if (color && color in colorMap) {
-    resolvedStyle = colorMap[color];
-  }
+  const toneClass = isStatus
+    ? STATUS_STYLES[status as BookStatus].badge
+    : COLOR_CLASSES[color ?? "default"];
+
+  const label =
+    children ??
+    (isStatus ? status!.charAt(0).toUpperCase() + status!.slice(1) : null);
 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-3 py-0.5 rounded-[var(--neo-r-full)] text-[11px] font-semibold tracking-wide select-none transition-colors',
-        inset ? 'neo-badge-inset' : 'neo-badge',
-        resolvedStyle.bg,
-        resolvedStyle.text,
-        className
+        "badge",
+        toneClass,
+        /* Legacy "pressed in" variant — the neomorphic reading of selected. */
+        inset && "[box-shadow:var(--neo-inset-sm)]",
+        className,
       )}
       {...props}
     >
       {showDot && (
         <span
-          className={cn('w-1.5 h-1.5 rounded-full shrink-0', resolvedStyle.dot)}
+          className="h-1.5 w-1.5 shrink-0 rounded-full bg-current"
           aria-hidden="true"
         />
       )}
-      <span>{label || children}</span>
+      <span>{label}</span>
     </span>
   );
 };

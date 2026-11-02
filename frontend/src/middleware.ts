@@ -119,7 +119,6 @@ export function middleware(request: NextRequest) {
   const librarianRoutes = [
     '/dashboard/librarian',
     '/dashboard/circulation',
-    '/dashboard/books',
     '/dashboard/members',
     '/dashboard/overdue',
   ];

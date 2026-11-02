@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { ArrowLeft, Shield, BookCheck, FileText, Scale } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { PublicFooter } from '@/components/layout/PublicFooter';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Terms of Service | NextGen LMS',
     description: 'Legal terms and circulation policies governing the NextGen Library Management System.',
-    images: ['/nextgen_lms.webp'],
+    images: ['/nextgen_lms.png'],
   },
 };
 
@@ -29,8 +28,6 @@ export default function TermsOfServicePage() {
           <span className="font-display font-bold text-base text-[var(--neo-text)] tracking-tight">
             NextGen LMS
           </span>
-          <div className="h-4 w-px bg-slate-300 dark:bg-slate-700" />
-          <ThemeToggle />
         </div>
       </header>
 
@@ -96,7 +93,7 @@ export default function TermsOfServicePage() {
                 View Privacy Policy
               </Button>
             </Link>
-            <Link href="/books">
+            <Link href="/search">
               <Button variant="primary" size="sm">
                 Explore Catalog
               </Button>

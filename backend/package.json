@@ -8,6 +8,7 @@
     "dev": "nodemon src/server.js",
     "seed": "node src/utils/seeder.js --import",
     "seed:destroy": "node src/utils/seeder.js --destroy",
+    "seed:real-books": "node scripts/seed-real-books.js",
     "test": "jest --detectOpenHandles",
     "check:ai": "node scripts/check-ai.js",
     "bootstrap": "node scripts/bootstrap.js",

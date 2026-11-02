@@ -17,7 +17,6 @@ import {
 import { useAuthStore } from '@/store/authStore';
 import { ROLE_LABELS, UserRole } from '@/lib/tokens';
 import { NotificationDrawer } from './NotificationDrawer';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { cn } from '@/lib/utils';
 
 export const TopNav: React.FC = () => {
@@ -89,9 +88,6 @@ export const TopNav: React.FC = () => {
 
       {/* Right Controls Pod */}
       <div className="flex items-center gap-2.5">
-        {/* Theme Toggle (Eye-comfort switcher) */}
-        <ThemeToggle />
-
         {/* Notification Bell with Badge */}
         <button
           onClick={() => setDrawerOpen(true)}

@@ -1,109 +1,79 @@
-import React from 'react';
-import { LucideIcon, TrendingUp, TrendingDown, Minus } from 'lucide-react';
-import { cn } from '@/lib/utils';
-export { NeoStatCard } from './Neo';
+import React from "react";
+import { cn } from "@/lib/utils";
+import { Icon, IconSlot, type IconSource } from "./Icon";
+export { NeoStatCard } from "./Neo";
 
 export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   number: string | number;
   label: string;
   trend?: {
     value: string | number;
-    direction?: 'up' | 'down' | 'neutral';
+    direction?: "up" | "down" | "neutral";
     label?: string;
   };
-  icon?: LucideIcon;
-  color?: 'primary' | 'emerald' | 'amber' | 'rose' | 'sky' | 'purple';
+  icon?: IconSource;
+  color?: "primary" | "emerald" | "amber" | "rose" | "sky" | "purple";
 }
 
-const colorThemes: Record<string, { iconText: string; iconBg: string }> = {
-  primary: {
-    iconText: 'text-[var(--neo-accent)]',
-    iconBg: 'bg-[var(--neo-surface)]',
-  },
-  emerald: {
-    iconText: 'text-[var(--neo-success)]',
-    iconBg: 'bg-[var(--neo-success-surface)]',
-  },
-  amber: {
-    iconText: 'text-[var(--neo-warning)]',
-    iconBg: 'bg-[var(--neo-warning-surface)]',
-  },
-  rose: {
-    iconText: 'text-[var(--neo-danger)]',
-    iconBg: 'bg-[var(--neo-danger-surface)]',
-  },
-  sky: {
-    iconText: 'text-[var(--neo-info)]',
-    iconBg: 'bg-[var(--neo-info-surface)]',
-  },
-  purple: {
-    iconText: 'text-[var(--neo-accent)]',
-    iconBg: 'bg-[var(--neo-surface)]',
-  },
+/**
+ * Colour lives in the icon's stroke only — the chip behind it stays neutral
+ * relief. There is no purple in the palette, so it maps to the gold accent.
+ */
+const ICON_TONES: Record<NonNullable<StatCardProps["color"]>, string> = {
+  primary: "text-[var(--gold-600)]",
+  emerald: "text-[var(--forest-600)]",
+  amber: "text-[var(--amber-600)]",
+  rose: "text-[var(--rose-500)]",
+  sky: "text-[var(--sky-500)]",
+  purple: "text-[var(--gold-600)]",
 };
 
 export const StatCard: React.FC<StatCardProps> = ({
   number,
   label,
   trend,
-  icon: Icon,
-  color = 'primary',
+  icon,
+  color = "primary",
   className,
   ...props
 }) => {
-  const theme = colorThemes[color] || colorThemes.primary;
+  const iconTone = ICON_TONES[color] ?? ICON_TONES.primary;
 
   return (
-    <div
-      className={cn(
-        'relative overflow-hidden rounded-[var(--neo-r-lg)] bg-[var(--neo-card)] p-5 md:p-6 [box-shadow:var(--neo-raised)] hover:[box-shadow:var(--neo-raised-lg)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] transition-all duration-200',
-        className
-      )}
-      {...props}
-    >
+    <div className={cn("stat-card", className)} {...props}>
       <div className="flex items-start justify-between gap-4">
         <div className="space-y-1.5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--neo-text-2)]">
-            {label}
-          </p>
-          <p className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neo-text)] tabular-nums leading-none">
-            {number}
-          </p>
+          <p className="stat-label">{label}</p>
+          <p className="stat-value tabular-nums">{number}</p>
         </div>
 
-        {Icon && (
-          <div
-            className={cn(
-              'w-11 h-11 rounded-[var(--neo-r-sm)] flex items-center justify-center shrink-0 border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] [box-shadow:var(--neo-flat)]',
-              theme.iconBg,
-              theme.iconText
-            )}
-          >
-            <Icon className="w-5 h-5 stroke-[2]" />
+        {icon && (
+          <div className={cn("stat-icon", iconTone)}>
+            <IconSlot source={icon} className="icon" />
           </div>
         )}
       </div>
 
       {trend && (
-        <div className="mt-4 flex items-center gap-1.5 text-xs font-medium pt-3 border-t border-[var(--neo-shadow-dark)]/25">
-          {trend.direction === 'up' ? (
-            <span className="flex items-center gap-0.5 text-[var(--neo-success)] font-semibold tabular-nums">
-              <TrendingUp className="w-3.5 h-3.5" />
+        <div className="flex items-center gap-1.5 border-t border-[var(--neo-dark)] pt-3 text-[13px]">
+          {trend.direction === "up" ? (
+            <span className="flex items-center gap-1 font-semibold tabular-nums text-[var(--neo-success)]">
+              <Icon name="trend-up" className="h-3.5 w-3.5" />
               <span>+{trend.value}</span>
             </span>
-          ) : trend.direction === 'down' ? (
-            <span className="flex items-center gap-0.5 text-[var(--neo-danger)] font-semibold tabular-nums">
-              <TrendingDown className="w-3.5 h-3.5" />
+          ) : trend.direction === "down" ? (
+            <span className="flex items-center gap-1 font-semibold tabular-nums text-[var(--neo-danger)]">
+              <Icon name="trend-down" className="h-3.5 w-3.5" />
               <span>{trend.value}</span>
             </span>
           ) : (
-            <span className="flex items-center gap-0.5 text-[var(--neo-text-3)] font-medium">
-              <Minus className="w-3.5 h-3.5" />
+            <span className="flex items-center gap-1 font-medium text-[var(--ink-500)]">
+              <Icon name="minus" className="h-3.5 w-3.5" />
               <span>{trend.value}</span>
             </span>
           )}
           {trend.label && (
-            <span className="text-[var(--neo-text-3)]">{trend.label}</span>
+            <span className="text-[var(--ink-500)]">{trend.label}</span>
           )}
         </div>
       )}

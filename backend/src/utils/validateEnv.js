@@ -7,6 +7,7 @@ const requiredVariables = [
   "JWT_SECRET",
   "JWT_REFRESH_SECRET",
   "MAIL_HOST",
+  "MAIL_PORT",
   "MAIL_USER",
   "MAIL_PASS",
   "FRONTEND_URL",

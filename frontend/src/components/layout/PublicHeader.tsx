@@ -12,7 +12,6 @@ import {
   User as UserIcon,
 } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 
 export function PublicHeader() {
@@ -49,11 +48,11 @@ export function PublicHeader() {
       >
         <div className="h-10 w-10 shrink-0 overflow-hidden rounded-[var(--neo-r-sm)] [box-shadow:var(--neo-raised-sm)] transition-transform group-hover:scale-105">
           <Image
-            src="/nextgen_lms.webp"
+            src="/nextgen_lms.png"
             alt="NextGen LMS Logo"
             width={40}
             height={40}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
             priority
           />
         </div>
@@ -68,8 +67,6 @@ export function PublicHeader() {
       </Link>
 
       <div className="flex items-center gap-2 sm:gap-2.5">
-        <ThemeToggle />
-
         {loggedIn && user ? (
           <>
             <Link href="/dashboard" className="hidden sm:block">
@@ -153,7 +150,7 @@ export function PublicHeader() {
                 Sign In
               </Button>
             </Link>
-            <Link href="/books">
+            <Link href="/search">
               <Button
                 variant="primary"
                 size="sm"

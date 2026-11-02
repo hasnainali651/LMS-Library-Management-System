@@ -1,18 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-@import '../styles/neo-tokens.css';
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+4:wght@400;500;600;700&display=swap");
+@import "../styles/neo-tokens.css";
 
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+/* The app ships a single light theme, so `dark:` never activates. Keeping the
+   variant bound to a `.dark` class — which nothing ever sets — makes every
+   remaining `dark:` utility in unmigrated screens inert instead of silently
+   following the OS preference. The variants themselves are removed along with
+   the screen migration. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    
-    --background: 215 25% 98%;
-    --foreground: 222 47% 11%;
+    /* Mirrors the canonical values in neo-tokens.css so Tailwind's font
+       utilities and hand-written CSS resolve to the same stacks. */
+    --font-sans:
+      "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-serif: "Source Serif 4", Georgia, serif;
+
+    --background: 42 36% 88%;
+    --foreground: 40 22% 9%;
   }
 
   * {
@@ -30,40 +38,47 @@
     background-color: var(--neo-bg);
     color: var(--neo-text);
     font-family: var(--font-sans);
+    font-size: 15px;
     min-height: 100vh;
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Themed Tactile Scrollbars */
-  ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+  /* Headings, titles and display numbers are serif; everything else is sans. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
   }
-  ::-webkit-scrollbar-track {
-    background: var(--neo-bg);
+
+  a {
+    color: var(--gold-600);
+    text-decoration: none;
   }
-  ::-webkit-scrollbar-thumb {
-    background: var(--neo-shadow-dark);
-    border-radius: var(--neo-r-full);
-    border: 2px solid var(--neo-bg);
+
+  a:hover {
+    color: var(--gold-500);
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--neo-text-3);
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 
   /* Themed Selection */
   ::selection {
-    background: rgba(79, 70, 229, 0.18);
-    color: var(--neo-accent);
+    background: rgba(201, 162, 39, 0.28);
+    color: var(--ink-900);
   }
 
   /* Accessible Focus-visible Rings across the entire app */
   :focus-visible {
-    outline: 2px solid var(--neo-accent);
+    outline: 2px solid var(--gold-500);
     outline-offset: 2px;
   }
 }
@@ -91,7 +106,9 @@ body:has(.global-offline-banner) .sticky.top-0 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -104,7 +121,8 @@ body:has(.global-offline-banner) .sticky.top-0 {
 }
 
 @media print {
-  html, body {
+  html,
+  body {
     min-height: 0 !important;
     height: auto !important;
     margin: 0 !important;
@@ -114,7 +132,9 @@ body:has(.global-offline-banner) .sticky.top-0 {
     overflow: visible !important;
   }
 
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     box-shadow: none !important;
     text-shadow: none !important;
     animation: none !important;
@@ -124,14 +144,29 @@ body:has(.global-offline-banner) .sticky.top-0 {
     background-color: transparent !important;
   }
 
-  nav, aside, footer, header.sticky, button, [role="button"],
-  .print-hidden, .global-offline-banner, .global-navigation-progress,
-  .global-search-trigger, .global-search-dialog, [data-rht-toaster] {
+  nav,
+  aside,
+  footer,
+  header.sticky,
+  button,
+  [role="button"],
+  .print-hidden,
+  .global-offline-banner,
+  .global-navigation-progress,
+  .global-search-trigger,
+  .global-search-dialog,
+  [data-rht-toaster] {
     display: none !important;
   }
 
-  main, main > *, .overflow-hidden, .overflow-auto, .overflow-x-auto,
-  .overflow-y-auto, .min-h-screen, .h-screen {
+  main,
+  main > *,
+  .overflow-hidden,
+  .overflow-auto,
+  .overflow-x-auto,
+  .overflow-y-auto,
+  .min-h-screen,
+  .h-screen {
     overflow: visible !important;
     height: auto !important;
     max-height: none !important;
@@ -145,13 +180,28 @@ body:has(.global-offline-banner) .sticky.top-0 {
     padding: 0 !important;
   }
 
-  table { width: 100% !important; border-collapse: collapse; }
-  thead { display: table-header-group; }
-  tr, figure, img { break-inside: avoid; }
-  h1, h2, h3 { break-after: avoid; }
+  table {
+    width: 100% !important;
+    border-collapse: collapse;
+  }
+  thead {
+    display: table-header-group;
+  }
+  tr,
+  figure,
+  img {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
 
   body:has(.fine-receipt-dialog) > :not(:has(.fine-receipt-dialog)),
-  body:has(.fine-receipt-dialog) .fine-receipt-dialog > :not(:has(#fine-printable-area)) {
+  body:has(.fine-receipt-dialog)
+    .fine-receipt-dialog
+    > :not(:has(#fine-printable-area)) {
     display: none !important;
   }
 
@@ -180,296 +230,899 @@ body:has(.global-offline-banner) .sticky.top-0 {
     overflow-wrap: anywhere;
   }
 
-  #fine-printable-area th, #fine-printable-area td {
+  #fine-printable-area th,
+  #fine-printable-area td {
     padding: 8px !important;
     border-bottom: 1px solid #cbd5e1;
   }
 }
 
 /* ==============================================================================
-   NEUMORPHIC UTILITIES (TACTILE SOFT UI WITH SOFT LIGHTS & MINIMAL BORDERS)
+   COMPONENTS — lms-design-system.md
+   Neomorphism for UI chrome; glassmorphism only over photographic imagery.
+   Separation comes from shadow or whitespace, never a hairline — a table's row
+   dividers are the one exception.
    ============================================================================== */
 
-/* Tactile Raised Containers (Crisp edge + delicate soft illumination) */
-.neo-card {
-  background: var(--neo-card);
-  border-radius: var(--neo-r-md);
-  box-shadow: var(--neo-raised);
-  border: 1px solid var(--neo-border-light);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease;
-}
-.neo-card-sm {
-  background: var(--neo-card);
-  border-radius: var(--neo-r-sm);
-  box-shadow: var(--neo-raised-sm);
-  border: 1px solid var(--neo-border-light);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease;
-}
-.neo-card-lg {
-  background: var(--neo-card);
-  border-radius: var(--neo-r-xl);
-  box-shadow: var(--neo-raised-lg);
-  border: 1px solid var(--neo-border-light);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.15s ease;
-}
+/* Everything in this section is a *recipe*: it supplies the design system's
+   default look, and any Tailwind utility passed alongside it wins. That is why
+   the whole block sits in `@layer components` — an unlayered rule would beat
+   every utility and silently swallow `className` overrides. */
 
-/* Interactive Card states */
-.neo-card-interactive {
-  cursor: pointer;
-}
-.neo-card-interactive:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--neo-raised-lg);
-  border-color: var(--neo-border-dark);
-}
-.neo-card-interactive:active {
-  transform: translateY(0);
-  box-shadow: var(--neo-raised-sm);
-}
-.neo-card-interactive:focus-visible {
-  outline: 2px solid var(--neo-accent);
-  outline-offset: 2px;
-}
+/* ── Icons — one <symbol> per icon, placed with <use>, recoloured via
+      currentColor. Never a hardcoded fill/stroke per instance. ──────────── */
+@layer components {
+  .icon {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex-shrink: 0;
+  }
 
-/* Highlighted Container (used ONLY when component needs emphasis) */
-.neo-card-highlight {
-  border: var(--neo-border-highlight) !important;
-}
+  /* ── Glass chips — ONLY over photographic imagery (book covers) ─────────── */
+  .chip-glass {
+    padding: 5px 10px;
+    border-radius: var(--radius-full);
+    background: rgba(20, 18, 14, 0.36);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+  }
+  .chip-sm {
+    padding: 4px 9px;
+    border-radius: var(--radius-full);
+    background: rgba(20, 18, 14, 0.36);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .chip-sm.more {
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .chip-sm.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .status-dot.success {
+    background: var(--forest-500);
+  }
+  .status-dot.accent {
+    background: var(--gold-500);
+  }
+  .status-dot.info {
+    background: var(--sky-500);
+  }
+  .status-dot.warning {
+    background: var(--amber-500);
+  }
+  .status-dot.danger {
+    background: var(--rose-500);
+  }
+  .status-dot.neutral {
+    background: var(--ink-300);
+  }
 
-/* Debossed Inset Wells (clearly visible debossed wells) */
-.neo-inset-well {
-  background: var(--neo-inset-bg);
-  border-radius: var(--neo-r-md);
-  box-shadow: var(--neo-inset);
-  border: 1px solid var(--neo-border-dark);
-}
-.neo-inset-well-sm {
-  background: var(--neo-inset-bg);
-  border-radius: var(--neo-r-sm);
-  box-shadow: var(--neo-inset-sm);
-  border: 1px solid var(--neo-border-dark);
-}
+  /* ── Book card — the signature component. A photographic surface with glass
+      chips, deliberately distinct from the soft-UI chrome around it. ─────── */
+  .book-card {
+    position: relative;
+    /* The DS geometry is 260×400 (≈2:3). The card recurs inside grids whose cells
+     are narrower than that, so the size is fluid up to the spec'd maximum
+     instead of a hard 260px — same proportions, no overflow. */
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 260 / 400;
+    border-radius: var(--radius-lg);
+    background: var(--neo-bg);
+    box-shadow: var(--neo-raised);
+    overflow: hidden;
+  }
+  .book-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* 84.5% of the card height (338/400) at rest — the paper strip below carries
+     the title. Grows to the full card on hover. */
+    height: 84.5%;
+    border-bottom-left-radius: var(--radius-lg);
+    border-bottom-right-radius: var(--radius-lg);
+    overflow: hidden;
+    z-index: 2;
+    transition: height 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  .book-card:hover .book-cover,
+  .book-card:focus-within .book-cover {
+    height: 100%;
+  }
+  .rating-wrap {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+  }
+  .rating-default {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 500;
+    transition: opacity 0.25s ease;
+  }
+  .rating-default .icon {
+    width: 11px;
+    height: 11px;
+    fill: var(--gold-500);
+    stroke: none;
+  }
+  .book-card:hover .rating-default,
+  .book-card:focus-within .rating-default {
+    opacity: 0;
+  }
+  .rating-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 3px;
+    opacity: 0;
+    transition: opacity 0.3s ease 0.08s;
+    pointer-events: none;
+  }
+  .book-card:hover .rating-hover,
+  .book-card:focus-within .rating-hover {
+    opacity: 1;
+  }
+  /* A white star row with a gold row clipped to `rating/5 × 100%` layered exactly
+   on top, star by star — two independently-clipped rows drift at x.5 ratings. */
+  .star {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    display: block;
+  }
+  .star .icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    stroke: none;
+  }
+  .star .bg .icon {
+    fill: rgba(255, 255, 255, 0.85);
+  }
+  .star .fill-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 12px;
+    overflow: hidden;
+  }
+  .star .fill-wrap .icon {
+    fill: var(--gold-500);
+  }
+  .tag-single {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 4;
+    transition: opacity 0.25s ease;
+  }
+  .book-card:hover .tag-single,
+  .book-card:focus-within .tag-single {
+    opacity: 0;
+  }
+  .tag-group {
+    position: absolute;
+    top: 38px;
+    left: 10px;
+    z-index: 4;
+    display: flex;
+    gap: 3px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.3s ease 0.1s,
+      transform 0.3s ease 0.1s;
+  }
+  .book-card:hover .tag-group,
+  .book-card:focus-within .tag-group {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .wishlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 18, 14, 0.36);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+      opacity 0.3s ease 0.08s,
+      transform 0.3s ease 0.08s,
+      background 0.25s ease;
+    cursor: pointer;
+    padding: 0;
+  }
+  .book-card:hover .wishlist,
+  .book-card:focus-within .wishlist {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .wishlist .icon {
+    width: 14px;
+    height: 14px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 1.8;
+    transition:
+      fill 0.2s ease,
+      stroke 0.2s ease;
+  }
+  .wishlist.active {
+    background: var(--rose-500);
+    border-color: rgba(255, 255, 255, 0.3);
+    opacity: 1;
+    transform: scale(1);
+  }
+  .wishlist.active .icon {
+    fill: #fff;
+    stroke: #fff;
+  }
+  .title-zone {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    /* 15.5% — the paper strip left over once the cover's 84.5% is placed. */
+    height: 15.5%;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    min-width: 0;
+    z-index: 1;
+    transition: opacity 0.25s ease;
+  }
+  .book-card:hover .title-zone,
+  .book-card:focus-within .title-zone {
+    opacity: 0;
+  }
+  .title-zone h3 {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink-900);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    width: 100%;
+  }
+  .hover-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding: 28px 16px 14px;
+    background: linear-gradient(
+      to top,
+      rgba(10, 9, 7, 0.64) 0%,
+      rgba(10, 9, 7, 0.4) 60%,
+      rgba(10, 9, 7, 0) 100%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.35s ease 0.05s,
+      transform 0.35s ease 0.05s;
+  }
+  .book-card:hover .hover-title,
+  .book-card:focus-within .hover-title {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hover-title h3 {
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+    white-space: normal;
+    overflow: visible;
+  }
+  /* The title is the card's primary action. Rendering it as a real `<button>`
+   keeps it keyboard reachable; these rules make the button disappear into the
+   heading it wraps. */
+  .book-title-btn {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
 
-/* Tactile Buttons */
-.neo-btn {
-  background: var(--neo-card);
-  color: var(--neo-text);
-  border-radius: var(--neo-r-sm);
-  box-shadow: var(--neo-raised-sm);
-  border: 1px solid var(--neo-border-light);
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  transition: box-shadow 0.18s ease, transform 0.12s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-.neo-btn:hover {
-  box-shadow: var(--neo-raised);
-  color: var(--neo-text);
-  background: var(--neo-surface);
-  border-color: var(--neo-border-dark);
-}
-.neo-btn:active {
-  box-shadow: var(--neo-inset-sm);
-  transform: translateY(1px);
-  background: var(--neo-inset-bg);
-  border-color: var(--neo-border-dark);
-}
-.neo-btn:focus-visible {
-  outline: 2px solid var(--neo-accent);
-  outline-offset: 2px;
-}
-.neo-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  pointer-events: none;
-  box-shadow: none;
-}
+  /* ── Buttons — raised, press to inset. `.btn-primary` is the one place a flat
+      accent fill is correct: it reads as the deliberate primary action
+      against all the neutral soft-UI around it. Forward-compatible legacy
+      aliases (`.neo-btn*`) share each recipe. ───────────────────────────────── */
+  .btn,
+  .btn-secondary,
+  .neo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--neo-bg);
+    color: var(--ink-900);
+    box-shadow: var(--neo-raised-sm);
+    transition:
+      box-shadow 0.15s ease,
+      transform 0.1s ease;
+  }
+  .btn:active,
+  .btn-secondary:active,
+  .neo-btn:active {
+    box-shadow: var(--neo-inset);
+    transform: scale(0.98);
+  }
+  .btn-secondary:hover,
+  .neo-btn:hover {
+    box-shadow: var(--neo-raised);
+  }
+  .btn:disabled,
+  .btn-secondary:disabled,
+  .neo-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+  }
 
-/* Tactile Accent Button (Primary CTA) */
-.neo-btn-accent {
-  background: var(--neo-accent);
-  color: #ffffff;
-  border-radius: var(--neo-r-sm);
-  box-shadow: var(--neo-accent-glow);
-  border: 1px solid transparent;
-  cursor: pointer;
-  font-family: inherit;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  transition: box-shadow 0.18s ease, transform 0.12s ease, background-color 0.18s ease, color 0.18s ease;
-}
-.neo-btn-accent:hover {
-  background: var(--neo-accent-hover);
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
-}
-.neo-btn-accent:active {
-  background: var(--neo-accent-active);
-  transform: translateY(1px);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.30);
-}
-.neo-btn-accent:focus-visible {
-  outline: 2px solid var(--neo-accent);
-  outline-offset: 2px;
-}
-.neo-btn-accent:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  pointer-events: none;
-  box-shadow: none;
-}
+  .btn-primary,
+  .neo-btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    /* Gold carries ink text at 7.5:1; white on gold would only reach 2.4:1. */
+    background: var(--gold-500);
+    color: var(--ink-900);
+    box-shadow:
+      4px 4px 10px rgba(130, 98, 15, 0.35),
+      -3px -3px 8px rgba(255, 246, 222, 0.6);
+    transition:
+      box-shadow 0.15s ease,
+      transform 0.1s ease,
+      filter 0.15s ease;
+  }
+  .btn-primary:hover,
+  .neo-btn-accent:hover {
+    filter: brightness(1.05);
+  }
+  .btn-primary:active,
+  .neo-btn-accent:active {
+    box-shadow: inset 3px 3px 7px rgba(110, 82, 10, 0.4);
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled,
+  .neo-btn-accent:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+  }
 
-/* Tactile Inset Inputs */
-.neo-input {
-  background: var(--neo-inset-bg);
-  border-radius: var(--neo-r-sm);
-  box-shadow: var(--neo-inset-sm);
-  border: 1px solid var(--neo-border-dark);
-  color: var(--neo-text);
-  font-family: inherit;
-  outline: none;
-  min-height: 42px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-}
-.neo-input:focus,
-.neo-input:focus-visible {
-  border-color: var(--neo-accent);
-  box-shadow: var(--neo-inset-sm), 0 0 0 2px rgba(79, 70, 229, 0.20);
-  background: var(--neo-card);
-}
-.neo-input::placeholder {
-  color: var(--neo-text-3);
-  opacity: 1;
-}
-.neo-input[aria-invalid="true"],
-.neo-input.is-error {
-  border-color: var(--neo-danger);
-  box-shadow: var(--neo-inset), 0 0 0 1px var(--neo-danger);
-}
-.neo-input:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  box-shadow: none;
-}
+  .btn-ghost,
+  .neo-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    box-shadow: none;
+    color: var(--ink-700);
+    transition:
+      box-shadow 0.15s ease,
+      background 0.15s ease,
+      color 0.15s ease;
+  }
+  .btn-ghost:hover,
+  .neo-btn-ghost:hover {
+    background: var(--neo-bg);
+    box-shadow: var(--neo-flat);
+    color: var(--ink-900);
+  }
+  .btn-ghost:active,
+  .neo-btn-ghost:active {
+    box-shadow: var(--neo-inset);
+  }
 
-/* Tactile Badges & Pills */
-.neo-badge {
-  background: var(--neo-surface);
-  border-radius: var(--neo-r-full);
-  box-shadow: var(--neo-raised-sm);
-  border: 1px solid var(--neo-border-light);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  padding: 3px 12px;
-  color: var(--neo-text-2);
-}
+  .btn-danger,
+  .neo-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--rose-500);
+    color: #fff;
+    box-shadow:
+      4px 4px 10px rgba(120, 40, 50, 0.3),
+      -3px -3px 8px rgba(255, 222, 226, 0.5);
+    transition:
+      box-shadow 0.15s ease,
+      transform 0.1s ease,
+      filter 0.15s ease;
+  }
+  .btn-danger:hover,
+  .neo-btn-danger:hover {
+    filter: brightness(1.07);
+  }
+  .btn-danger:active,
+  .neo-btn-danger:active {
+    box-shadow: inset 3px 3px 7px rgba(110, 30, 40, 0.42);
+    transform: scale(0.98);
+  }
+  .btn-danger:disabled,
+  .neo-btn-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+  }
 
-.neo-badge-inset {
-  background: var(--neo-inset-bg);
-  border-radius: var(--neo-r-full);
-  box-shadow: var(--neo-inset-sm);
-  border: 1px solid var(--neo-border-dark);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 12px;
-}
+  /* Canonical buttons carry the DS's own padding. The legacy `.neo-btn*` names
+   deliberately do not, because the components that use them pass their size
+   padding through utilities and an unlayered shorthand would clobber it. */
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-danger {
+    padding: 11px 20px;
+  }
+  .neo-btn,
+  .neo-btn-accent,
+  .neo-btn-ghost,
+  .neo-btn-danger {
+    min-height: 40px;
+  }
 
-/* Tactile Groove Divider */
-.neo-divider {
-  border: none;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--neo-shadow-dark) 25%,
-    var(--neo-shadow-light) 50%,
-    var(--neo-shadow-dark) 75%,
-    transparent 100%
-  );
-  margin-block: 24px;
-}
+  /* ── Fields — always inset, never a border. Focus adds a 2px gold ring
+      alongside the inset shadow. Padding stays with the component so an
+      icon-offset utility is never clobbered by the shorthand. ───────────── */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field label,
+  .field-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-500);
+  }
+  .field input,
+  .field select,
+  .field textarea,
+  .input {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--ink-900);
+    padding: 11px 15px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--neo-bg);
+    box-shadow: var(--neo-inset);
+    outline: none;
+    transition: box-shadow 0.15s ease;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder,
+  .input::placeholder,
+  .neo-input::placeholder {
+    color: var(--neo-placeholder);
+    opacity: 1;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus,
+  .input:focus,
+  .neo-input:focus,
+  .neo-input:focus-visible {
+    box-shadow:
+      var(--neo-inset),
+      0 0 0 2px var(--gold-500);
+  }
+  /* Legacy app field name — shares the inset recipe, no shorthand padding. */
+  .neo-input {
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--neo-bg);
+    box-shadow: var(--neo-inset);
+    color: var(--ink-900);
+    outline: none;
+    transition: box-shadow 0.15s ease;
+  }
+  .input[aria-invalid="true"],
+  .neo-input[aria-invalid="true"],
+  .neo-input.is-error {
+    box-shadow:
+      var(--neo-inset),
+      0 0 0 2px var(--rose-500);
+  }
+  .neo-input:disabled,
+  .input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
 
-/* Tactile Switch / Toggle */
-.neo-toggle-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.neo-toggle {
-  width: 52px;
-  height: 28px;
-  border-radius: var(--neo-r-full);
-  background: var(--neo-inset-bg);
-  box-shadow: var(--neo-inset-sm);
-  border: 1px solid transparent;
-  position: relative;
-  cursor: pointer;
-  padding: 0;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-.neo-toggle::after {
-  content: '';
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--neo-surface);
-  box-shadow: var(--neo-raised-sm);
-  border: 1px solid transparent;
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-}
-.neo-toggle.active,
-.neo-toggle[aria-checked="true"] {
-  background-color: var(--neo-accent);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.20);
-}
-.neo-toggle.active::after,
-.neo-toggle[aria-checked="true"]::after {
-  transform: translateX(24px);
-  background: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.20);
-}
-.neo-toggle:focus-visible {
-  outline: 2px solid var(--neo-accent);
-  outline-offset: 3px;
-}
-.neo-toggle:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  box-shadow: none;
-}
+  /* ── Status badges — the one place a flat tint is correct: it carries
+      semantic meaning rather than decorating a surface. ─────────────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 13px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-success {
+    background: var(--forest-100);
+    color: var(--forest-600);
+  }
+  .badge-warning {
+    background: var(--amber-100);
+    color: var(--amber-600);
+  }
+  .badge-danger {
+    background: var(--rose-100);
+    color: var(--rose-500);
+  }
+  .badge-info {
+    background: var(--sky-100);
+    color: var(--sky-500);
+  }
+  .badge-accent {
+    background: var(--gold-100);
+    color: var(--gold-600);
+  }
+  /* Legacy app badge name — neutral pill, colour supplied by the component. */
+  .neo-badge {
+    background: var(--neo-bg);
+    border-radius: var(--radius-full);
+    box-shadow: var(--neo-raised-sm);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 3px 12px;
+    color: var(--neo-text-2);
+  }
+  .neo-badge-inset {
+    background: var(--neo-bg);
+    border-radius: var(--radius-full);
+    box-shadow: var(--neo-inset-sm);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 12px;
+  }
 
-/* Tabular figures for data, counters, stats, and prices */
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+  /* ── Filter / toggle chips — flat at rest, pressed in when active. ──────── */
+  .chip-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 15px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--neo-bg);
+    box-shadow: var(--neo-flat);
+    color: var(--ink-700);
+    cursor: pointer;
+    border: none;
+    transition:
+      box-shadow 0.15s ease,
+      color 0.15s ease;
+  }
+  .chip-toggle:hover {
+    box-shadow: var(--neo-raised-sm);
+  }
+  .chip-toggle.active {
+    box-shadow: var(--neo-inset);
+    color: var(--gold-600);
+  }
+
+  /* ── Stat card & icon chip — neutral relief; colour lives in the stroke
+      only, never a tinted background behind the icon. ───────────────────── */
+  .stat-card {
+    background: var(--neo-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--neo-raised);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stat-icon,
+  .icon-chip {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--neo-bg);
+    box-shadow: var(--neo-flat);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    /* Neutral by default; a `text-*` utility on the chip tints the stroke. */
+    color: var(--ink-700);
+  }
+  .stat-icon .icon,
+  .icon-chip .icon {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .stat-value {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--ink-900);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--ink-500);
+  }
+
+  /* ── Nav — "active" reads as pressed in, the natural neomorphic selected. ── */
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-500);
+    transition:
+      box-shadow 0.15s ease,
+      color 0.15s ease;
+  }
+  .nav-link .icon {
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .nav-link:hover {
+    color: var(--ink-900);
+    box-shadow: var(--neo-flat);
+  }
+  .nav-link.active {
+    box-shadow: var(--neo-inset);
+    color: var(--gold-600);
+    font-weight: 700;
+  }
+
+  /* ── Table — one raised panel, no outer border, no header tint; rows
+      separated by a single hairline (the one place a hairline survives). ── */
+  table.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    background: var(--neo-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--neo-raised);
+  }
+  table.data-table thead th {
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-500);
+  }
+  table.data-table tbody td {
+    padding: 14px 18px;
+    color: var(--ink-900);
+    box-shadow: inset 0 1px 0 var(--neo-dark);
+  }
+  table.data-table tbody tr:first-child td {
+    box-shadow: none;
+  }
+  table.data-table tbody tr {
+    transition: background-color 0.15s ease;
+  }
+  table.data-table tbody tr:hover {
+    background: rgba(255, 253, 247, 0.55);
+  }
+
+  /* ── Legacy soft-UI container names — scheduled for retirement alongside the
+      screen migration. Each retargets to the DS recipe above. ───────────── */
+  .neo-card,
+  .neo-card-sm,
+  .neo-card-lg {
+    background: var(--neo-bg);
+    box-shadow: var(--neo-raised);
+    transition: box-shadow 0.15s ease;
+  }
+  .neo-card {
+    border-radius: var(--radius-md);
+  }
+  .neo-card-sm {
+    border-radius: var(--radius-sm);
+  }
+  .neo-card-lg {
+    border-radius: var(--radius-lg);
+  }
+  .neo-card-interactive {
+    cursor: pointer;
+  }
+  .neo-card-interactive:hover {
+    box-shadow: var(--neo-raised-lg);
+  }
+  .neo-card-interactive:active {
+    box-shadow: var(--neo-raised-sm);
+  }
+  .neo-card-highlight {
+    border: var(--neo-border-highlight);
+  }
+
+  .neo-inset-well,
+  .neo-inset-well-sm {
+    background: var(--neo-bg);
+    box-shadow: var(--neo-inset);
+  }
+  .neo-inset-well {
+    border-radius: var(--radius-md);
+  }
+  .neo-inset-well-sm {
+    border-radius: var(--radius-sm);
+  }
+
+  .neo-divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--neo-dark) 25%,
+      var(--neo-light) 50%,
+      var(--neo-dark) 75%,
+      transparent 100%
+    );
+    margin-block: 24px;
+  }
+
+  /* ── Tactile switch. ────────────────────────────────────────────────────── */
+  .neo-toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .neo-toggle {
+    width: 52px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    background: var(--neo-bg);
+    box-shadow: var(--neo-inset-sm);
+    border: 1px solid transparent;
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .neo-toggle::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--paper-50);
+    box-shadow: var(--neo-raised-sm);
+    border: 1px solid transparent;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    transition:
+      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s ease;
+  }
+  .neo-toggle.active,
+  .neo-toggle[aria-checked="true"] {
+    background-color: var(--gold-500);
+    box-shadow: var(--neo-inset-sm);
+  }
+  .neo-toggle.active::after,
+  .neo-toggle[aria-checked="true"]::after {
+    transform: translateX(24px);
+    background: var(--paper-0);
+  }
+  .neo-toggle:focus-visible {
+    outline: 2px solid var(--gold-500);
+    outline-offset: 3px;
+  }
+  .neo-toggle:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Tabular figures for data, counters, stats, and prices */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+} /* end @layer components */
 
 /* Touch targets >= 44px on touch viewports */
 @media (pointer: coarse), (max-width: 767px) {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger,
   .neo-btn,
   .neo-btn-accent,
+  .input,
   .neo-input {
     min-height: 44px;
-  }
-}
-
-/* Respect user's motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

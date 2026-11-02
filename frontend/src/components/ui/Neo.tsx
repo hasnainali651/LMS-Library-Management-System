@@ -1,13 +1,47 @@
-'use client';
+"use client";
 
-import React, { forwardRef } from 'react';
-import { Loader2 } from 'lucide-react';
+import React, { forwardRef } from "react";
+import { cn } from "@/lib/utils";
+import { Icon } from "./Icon";
+
+/* ─── Spinner ───────────────────────────────────────────────────────────── */
+/**
+ * Indeterminate progress for a control that is mid-action (a submit button).
+ * Content-level loading uses `<Skeleton/>` — the design system reserves
+ * spinners for controls, never for page or list loading.
+ */
+export function Spinner({ className }: { className?: string }) {
+  return (
+    <svg
+      className={cn("animate-spin", className)}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        stroke="currentColor"
+        strokeOpacity="0.25"
+        strokeWidth="2.5"
+      />
+      <path
+        d="M21 12a9 9 0 0 0-9-9"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 /* ─── NeoCard ───────────────────────────────────────────────────────────── */
 export interface NeoCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
   className?: string;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   inset?: boolean;
   highlighted?: boolean;
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
@@ -15,38 +49,43 @@ export interface NeoCardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function NeoCard({
   children,
-  className = '',
-  size = 'md',
+  className = "",
+  size = "md",
   inset = false,
   highlighted = false,
   onClick,
   ...props
 }: NeoCardProps) {
   const sizeMap = {
-    sm: inset ? 'neo-inset-well-sm' : 'neo-card-sm',
-    md: inset ? 'neo-inset-well' : 'neo-card',
-    lg: inset ? 'neo-inset-well p-8' : 'neo-card-lg',
+    sm: inset ? "neo-inset-well-sm" : "neo-card-sm",
+    md: inset ? "neo-inset-well" : "neo-card",
+    lg: inset ? "neo-inset-well p-8" : "neo-card-lg",
   };
   const cls = sizeMap[size] || sizeMap.md;
 
   return (
     <div
       onClick={onClick}
-      role={onClick ? 'button' : undefined}
+      role={onClick ? "button" : undefined}
       tabIndex={onClick ? 0 : undefined}
       onKeyDown={
         onClick
           ? (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+              if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
                 onClick(e as unknown as React.MouseEvent<HTMLDivElement>);
               }
             }
           : undefined
       }
-      className={`${cls} text-[var(--neo-text)] ${
-        highlighted ? 'border border-[var(--neo-accent)]/30 shadow-[0_0_0_1px_rgba(79,70,229,0.18)]' : ''
-      } ${onClick ? 'neo-card-interactive select-none' : ''} ${className}`}
+      className={cn(
+        cls,
+        "text-[var(--ink-900)]",
+        /* Highlight reads as a gold hairline, not a color fill. */
+        highlighted && "neo-card-highlight",
+        onClick && "neo-card-interactive select-none",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -57,11 +96,11 @@ export function NeoCard({
 /* ─── NeoButton ─────────────────────────────────────────────────────────── */
 export interface NeoButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children?: React.ReactNode;
-  variant?: 'default' | 'accent' | 'primary' | 'secondary' | 'ghost' | 'danger';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "default" | "accent" | "primary" | "secondary" | "ghost" | "danger";
+  size?: "sm" | "md" | "lg";
   disabled?: boolean;
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  type?: 'button' | 'submit' | 'reset';
+  type?: "button" | "submit" | "reset";
   className?: string;
   loading?: boolean;
   isLoading?: boolean;
@@ -69,42 +108,40 @@ export interface NeoButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEle
   rightIcon?: React.ReactNode;
 }
 
+const NEO_BUTTON_SIZE: Record<"sm" | "md" | "lg", string> = {
+  sm: "h-9 px-3.5 gap-1.5 text-[13px] rounded-[var(--neo-r-sm)]",
+  md: "h-10 px-5 gap-2 text-[14px] rounded-[var(--neo-r-sm)]",
+  lg: "h-12 px-6 gap-2.5 text-[15px] rounded-[var(--neo-r-sm)]",
+};
+
 export const NeoButton = forwardRef<HTMLButtonElement, NeoButtonProps>(
   (
     {
       children,
-      variant = 'default',
-      size = 'md',
+      variant = "default",
+      size = "md",
       disabled,
       onClick,
-      type = 'button',
-      className = '',
+      type = "button",
+      className = "",
       loading,
       isLoading,
       leftIcon,
       rightIcon,
       ...props
     },
-    ref
+    ref,
   ) => {
     const isSpinning = Boolean(loading || isLoading);
 
-    const sizeClasses = {
-      sm: 'text-xs h-8 px-3.5 gap-1.5 rounded-[var(--neo-r-sm)]',
-      md: 'text-sm h-10 px-5 gap-2 rounded-[var(--neo-r-sm)]',
-      lg: 'text-base h-12 px-6 gap-2.5 rounded-[var(--neo-r-md)]',
-    }[size];
-
-    let variantClass = 'neo-btn';
-    if (variant === 'accent' || variant === 'primary') {
-      variantClass = 'neo-btn-accent';
-    } else if (variant === 'danger') {
-      variantClass =
-        'bg-[var(--neo-danger)] text-white shadow-[0_2px_8px_rgba(220,38,38,0.22)] hover:brightness-105 active:translate-y-[1px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.25)]';
-    } else if (variant === 'ghost') {
-      variantClass =
-        'bg-transparent text-[var(--neo-text-2)] hover:text-[var(--neo-text)] hover:bg-[var(--neo-surface)] hover:[box-shadow:var(--neo-flat)] active:[box-shadow:var(--neo-inset-sm)]';
-    }
+    const variantClass = {
+      primary: "neo-btn-accent",
+      accent: "neo-btn-accent",
+      secondary: "neo-btn",
+      default: "neo-btn",
+      ghost: "neo-btn-ghost",
+      danger: "neo-btn-danger",
+    }[variant];
 
     return (
       <button
@@ -112,21 +149,32 @@ export const NeoButton = forwardRef<HTMLButtonElement, NeoButtonProps>(
         type={type}
         disabled={disabled || isSpinning}
         onClick={onClick}
-        className={`inline-flex items-center justify-center font-semibold select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--neo-accent)] focus-visible:ring-offset-2 transition-[box-shadow,transform,background-color,color] ${variantClass} ${sizeClasses} ${className}`}
+        className={cn(
+          "inline-flex select-none items-center justify-center font-semibold outline-none",
+          "focus-visible:ring-2 focus-visible:ring-[var(--gold-500)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--neo-bg)]",
+          "transition-[box-shadow,transform,background-color,color] duration-150",
+          variantClass,
+          NEO_BUTTON_SIZE[size],
+          className,
+        )}
         {...props}
       >
         {isSpinning ? (
-          <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+          <Spinner className="h-4 w-4 shrink-0" />
         ) : (
-          leftIcon && <span className="shrink-0 flex items-center">{leftIcon}</span>
+          leftIcon && (
+            <span className="flex shrink-0 items-center">{leftIcon}</span>
+          )
         )}
         {children && <span>{children}</span>}
-        {!isSpinning && rightIcon && <span className="shrink-0 flex items-center">{rightIcon}</span>}
+        {!isSpinning && rightIcon && (
+          <span className="flex shrink-0 items-center">{rightIcon}</span>
+        )}
       </button>
     );
-  }
+  },
 );
-NeoButton.displayName = 'NeoButton';
+NeoButton.displayName = "NeoButton";
 
 /* ─── NeoInput ──────────────────────────────────────────────────────────── */
 export interface NeoInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
@@ -137,21 +185,27 @@ export interface NeoInputProps extends React.InputHTMLAttributes<HTMLInputElemen
 }
 
 export const NeoInput = forwardRef<HTMLInputElement, NeoInputProps>(
-  ({ label, error, icon, className = '', id, ...props }, ref) => {
+  ({ label, error, icon, className = "", id, ...props }, ref) => {
     const generatedId = React.useId();
     const inputId = id || generatedId;
     const errorId = `${inputId}-error`;
 
     return (
-      <div className="w-full flex flex-col gap-1.5 text-left">
+      <div className="flex w-full flex-col gap-1.5 text-left">
         {label && (
-          <label htmlFor={inputId} className="text-xs font-semibold uppercase tracking-wider text-[var(--neo-text-2)]">
+          <label
+            htmlFor={inputId}
+            className="text-[13px] font-medium text-[var(--ink-500)]"
+          >
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {icon && (
-            <span className="absolute left-3.5 text-[var(--neo-text-3)] flex items-center justify-center pointer-events-none" aria-hidden="true">
+            <span
+              className="pointer-events-none absolute left-3.5 flex items-center justify-center text-[var(--ink-500)]"
+              aria-hidden="true"
+            >
               {icon}
             </span>
           )}
@@ -160,22 +214,29 @@ export const NeoInput = forwardRef<HTMLInputElement, NeoInputProps>(
             id={inputId}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : undefined}
-            className={`neo-input w-full py-2.5 ${icon ? 'pl-10' : 'pl-4'} pr-4 text-sm ${
-              error ? 'border-[var(--neo-danger)] ring-2 ring-[var(--neo-danger)]/25' : ''
-            } ${className}`}
+            className={cn(
+              "neo-input w-full py-2.5 text-[14px]",
+              icon ? "pl-10" : "pl-4",
+              "pr-4",
+              className,
+            )}
             {...props}
           />
         </div>
         {error && (
-          <span id={errorId} role="alert" className="text-xs text-[var(--neo-danger)] font-medium mt-0.5">
+          <span
+            id={errorId}
+            role="alert"
+            className="text-[13px] font-medium text-[var(--rose-500)]"
+          >
             {error}
           </span>
         )}
       </div>
     );
-  }
+  },
 );
-NeoInput.displayName = 'NeoInput';
+NeoInput.displayName = "NeoInput";
 
 /* ─── NeoSelect ─────────────────────────────────────────────────────────── */
 export interface NeoSelectOption {
@@ -192,7 +253,7 @@ export interface NeoSelectProps extends React.SelectHTMLAttributes<HTMLSelectEle
 export function NeoSelect({
   label,
   options = [],
-  className = '',
+  className = "",
   id,
   ...props
 }: NeoSelectProps) {
@@ -200,29 +261,38 @@ export function NeoSelect({
   const selectId = id || generatedId;
 
   return (
-    <div className="w-full flex flex-col gap-1.5 text-left">
+    <div className="flex w-full flex-col gap-1.5 text-left">
       {label && (
-        <label htmlFor={selectId} className="text-xs font-semibold uppercase tracking-wider text-[var(--neo-text-2)]">
+        <label
+          htmlFor={selectId}
+          className="text-[13px] font-medium text-[var(--ink-500)]"
+        >
           {label}
         </label>
       )}
       <div className="relative flex items-center">
         <select
           id={selectId}
-          className={`neo-input w-full py-2.5 px-4 text-sm cursor-pointer appearance-none bg-[var(--neo-inset-bg)] text-[var(--neo-text)] pr-10 ${className}`}
+          className={cn(
+            "neo-input w-full cursor-pointer appearance-none py-2.5 pl-4 pr-10 text-[14px]",
+            className,
+          )}
           {...props}
         >
           {options.map((o) => (
             <option
               key={o.value}
               value={o.value}
-              className="bg-[var(--neo-card)] text-[var(--neo-text)]"
+              className="bg-[var(--paper-50)] text-[var(--ink-900)]"
             >
               {o.label}
             </option>
           ))}
         </select>
-        <span className="absolute right-3.5 pointer-events-none text-[var(--neo-text-3)] text-xs">▼</span>
+        <Icon
+          name="chevron-down"
+          className="pointer-events-none absolute right-3.5 text-[var(--ink-500)]"
+        />
       </div>
     </div>
   );
@@ -234,7 +304,7 @@ export interface NeoStatCardProps {
   value: React.ReactNode;
   label: React.ReactNode;
   change?: string | number;
-  changeType?: 'up' | 'down' | 'neutral';
+  changeType?: "up" | "down" | "neutral";
   className?: string;
 }
 
@@ -243,40 +313,43 @@ export function NeoStatCard({
   value,
   label,
   change,
-  changeType = 'up',
-  className = '',
+  changeType = "up",
+  className = "",
 }: NeoStatCardProps) {
+  const changeTone =
+    changeType === "up"
+      ? "text-[var(--neo-success)]"
+      : changeType === "down"
+        ? "text-[var(--neo-danger)]"
+        : "text-[var(--ink-500)]";
+
   return (
-    <div className={`neo-card p-5 md:p-6 flex flex-col gap-3 ${className}`}>
+    <div className={cn("stat-card", className)}>
       <div className="flex items-start justify-between gap-4">
-        <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--neo-text-2)]">
-            {label}
-          </p>
-          <p className="font-display text-2xl md:text-3xl font-bold tracking-tight text-[var(--neo-text)] tabular-nums leading-none">
-            {value}
-          </p>
+        <div className="space-y-1.5">
+          <p className="stat-label">{label}</p>
+          <p className="stat-value tabular-nums">{value}</p>
         </div>
 
-        {icon && (
-          <div className="w-10 h-10 rounded-[var(--neo-r-sm)] bg-[var(--neo-surface)] [box-shadow:var(--neo-raised-sm)] flex items-center justify-center shrink-0 text-[var(--neo-accent-sky)]">
-            {icon}
-          </div>
-        )}
+        {/* Neutral relief; the DS keeps colour in the stroke, never behind it. */}
+        {icon && <div className="stat-icon">{icon}</div>}
       </div>
 
       {change && (
-        <div className="flex items-center gap-1.5 text-xs font-medium pt-2">
+        <div className="flex items-center gap-1.5">
           <span
-            className={`font-semibold tabular-nums ${
-              changeType === 'up'
-                ? 'text-[var(--neo-success)]'
-                : changeType === 'down'
-                ? 'text-[var(--neo-danger)]'
-                : 'text-[var(--neo-text-3)]'
-            }`}
+            className={cn(
+              "inline-flex items-center gap-1 text-[13px] font-semibold tabular-nums",
+              changeTone,
+            )}
           >
-            {changeType === 'up' ? '↑ ' : changeType === 'down' ? '↓ ' : ''}
+            {changeType === "up" ? (
+              <Icon name="trend-up" className="h-3.5 w-3.5" />
+            ) : changeType === "down" ? (
+              <Icon name="trend-down" className="h-3.5 w-3.5" />
+            ) : (
+              <Icon name="minus" className="h-3.5 w-3.5" />
+            )}
             {change}
           </span>
         </div>
@@ -288,33 +361,42 @@ export function NeoStatCard({
 /* ─── NeoBadge ──────────────────────────────────────────────────────────── */
 export interface NeoBadgeProps {
   children: React.ReactNode;
-  color?: 'default' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+  color?: "default" | "accent" | "success" | "warning" | "danger" | "info";
   showDot?: boolean;
   className?: string;
 }
 
 export function NeoBadge({
   children,
-  color = 'default',
+  color = "default",
   showDot = true,
-  className = '',
+  className = "",
 }: NeoBadgeProps) {
-  const colorStyles: Record<string, { bg: string; text: string; dot: string }> = {
-    default: { bg: 'bg-[var(--neo-surface)]', text: 'text-[var(--neo-text-2)]', dot: 'bg-[var(--neo-text-3)]' },
-    accent: { bg: 'bg-[var(--neo-surface)]', text: 'text-[var(--neo-accent)]', dot: 'bg-[var(--neo-accent)]' },
-    success: { bg: 'bg-[var(--neo-success-surface)]', text: 'text-[var(--neo-success)]', dot: 'bg-[var(--neo-success)]' },
-    warning: { bg: 'bg-[var(--neo-warning-surface)]', text: 'text-[var(--neo-warning)]', dot: 'bg-[var(--neo-warning)]' },
-    danger: { bg: 'bg-[var(--neo-danger-surface)]', text: 'text-[var(--neo-danger)]', dot: 'bg-[var(--neo-danger)]' },
-    info: { bg: 'bg-[var(--neo-info-surface)]', text: 'text-[var(--neo-info)]', dot: 'bg-[var(--neo-info)]' },
+  /* Flat tinted pills — the one place a flat fill carries meaning rather than
+     decorating a surface. The dot inherits the text colour. */
+  const colorStyles: Record<string, string> = {
+    default: "bg-[var(--paper-200)] text-[var(--ink-700)]",
+    accent: "badge-accent",
+    success: "badge-success",
+    warning: "badge-warning",
+    danger: "badge-danger",
+    info: "badge-info",
   };
-
-  const style = colorStyles[color] || colorStyles.default;
 
   return (
     <span
-      className={`neo-badge inline-flex items-center gap-1.5 ${style.bg} ${style.text} ${className}`}
+      className={cn(
+        "badge",
+        colorStyles[color] || colorStyles.default,
+        className,
+      )}
     >
-      {showDot && <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${style.dot}`} aria-hidden="true" />}
+      {showDot && (
+        <span
+          className="h-1.5 w-1.5 shrink-0 rounded-full bg-current"
+          aria-hidden="true"
+        />
+      )}
       <span>{children}</span>
     </span>
   );
@@ -336,13 +418,13 @@ export function NeoToggle({
   label,
   id,
   disabled = false,
-  className = '',
+  className = "",
 }: NeoToggleProps) {
   const generatedId = React.useId();
   const toggleId = id || generatedId;
 
   return (
-    <div className={`neo-toggle-wrapper ${className}`}>
+    <div className={cn("neo-toggle-wrapper", className)}>
       <button
         id={toggleId}
         type="button"
@@ -351,20 +433,21 @@ export function NeoToggle({
         disabled={disabled}
         onClick={() => !disabled && onChange(!checked)}
         onKeyDown={(e) => {
-          if (!disabled && (e.key === ' ' || e.key === 'Enter')) {
+          if (!disabled && (e.key === " " || e.key === "Enter")) {
             e.preventDefault();
             onChange(!checked);
           }
         }}
-        aria-label={typeof label === 'string' ? label : undefined}
-        className={`neo-toggle ${checked ? 'active' : ''}`}
+        aria-label={typeof label === "string" ? label : undefined}
+        className={cn("neo-toggle", checked && "active")}
       />
       {label && (
         <label
           htmlFor={toggleId}
-          className={`text-sm font-medium text-[var(--neo-text)] select-none ${
-            disabled ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'
-          }`}
+          className={cn(
+            "select-none text-[14px] text-[var(--ink-900)]",
+            disabled ? "cursor-not-allowed opacity-45" : "cursor-pointer",
+          )}
         >
           {label}
         </label>
@@ -380,7 +463,7 @@ export interface NeoModalProps {
   title?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
-  maxWidth?: 'sm' | 'md' | 'lg' | 'xl';
+  maxWidth?: "sm" | "md" | "lg" | "xl";
   className?: string;
 }
 
@@ -390,41 +473,47 @@ export function NeoModal({
   title,
   children,
   footer,
-  maxWidth = 'md',
-  className = '',
+  maxWidth = "md",
+  className = "",
 }: NeoModalProps) {
   if (!open) return null;
 
   const maxW = {
-    sm: 'max-w-sm',
-    md: 'max-w-md',
-    lg: 'max-w-lg',
-    xl: 'max-w-xl',
+    sm: "max-w-sm",
+    md: "max-w-md",
+    lg: "max-w-lg",
+    xl: "max-w-xl",
   }[maxWidth];
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex animate-fade-in items-center justify-center bg-[rgba(28,25,18,0.45)] p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className={`neo-card w-full ${maxW} p-6 relative flex flex-col gap-4 [box-shadow:var(--neo-raised-lg)] ${className}`}
+        className={cn(
+          "neo-card relative flex w-full flex-col gap-4 p-6 [box-shadow:var(--neo-raised-lg)]",
+          maxW,
+          className,
+        )}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3">
-          <h3 className="font-display text-lg font-bold text-[var(--neo-text)]">{title}</h3>
+          <h3 className="font-serif text-[19px] font-semibold text-[var(--ink-900)]">
+            {title}
+          </h3>
           <button
             type="button"
             onClick={onClose}
-            className="neo-btn w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-[var(--neo-text-2)] hover:text-[var(--neo-text)]"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[var(--ink-700)] outline-none transition-colors hover:bg-[var(--paper-100)] hover:text-[var(--ink-900)] focus-visible:ring-2 focus-visible:ring-[var(--gold-500)]"
             aria-label="Close dialog"
           >
-            ✕
+            <Icon name="close" className="h-4 w-4" />
           </button>
         </div>
-        <div className="text-[var(--neo-text)] text-sm">{children}</div>
+        <div className="text-[15px] text-[var(--ink-900)]">{children}</div>
         {footer && (
-          <div className="pt-3 flex items-center justify-end gap-3">
+          <div className="flex items-center justify-end gap-3 pt-3">
             {footer}
           </div>
         )}
@@ -450,55 +539,50 @@ export interface NeoTableProps<T = Record<string, any>> {
 export function NeoTable<T extends Record<string, any> = Record<string, any>>({
   columns = [],
   data = [],
-  emptyText = 'No records found',
-  className = '',
+  emptyText = "No records found",
+  className = "",
 }: NeoTableProps<T>) {
   return (
-    <div className={`neo-card overflow-hidden w-full ${className}`}>
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="bg-[var(--neo-surface)]">
-              {columns.map((c) => (
-                <th
-                  key={c.key}
-                  className="px-4 py-3 text-xs font-bold uppercase tracking-wider text-[var(--neo-text-2)] select-none"
-                >
-                  {c.label}
-                </th>
-              ))}
+    <div className={cn("w-full overflow-x-auto", className)}>
+      <table className="data-table text-left">
+        <thead>
+          <tr>
+            {columns.map((c) => (
+              <th key={c.key} scope="col" className="select-none">
+                {c.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {data.length === 0 ? (
+            <tr>
+              <td
+                colSpan={columns.length}
+                className="py-8 text-center text-[14px] text-[var(--ink-500)]"
+              >
+                {emptyText}
+              </td>
             </tr>
-          </thead>
-          <tbody className="divide-y divide-[var(--neo-shadow-dark)]/10">
-            {data.length === 0 ? (
-              <tr>
-                <td
-                  colSpan={columns.length}
-                  className="px-4 py-8 text-center text-sm text-[var(--neo-text-3)] font-medium"
+          ) : (
+            data.map((row, i) => {
+              const record = row as Record<string, any>;
+              return (
+                <tr
+                  key={record.id || record._id || i}
+                  className="transition-colors"
                 >
-                  {emptyText}
-                </td>
-              </tr>
-            ) : (
-              data.map((row, i) => {
-                const record = row as Record<string, any>;
-                return (
-                  <tr
-                    key={record.id || record._id || i}
-                    className="hover:bg-[var(--neo-surface)]/50 transition-colors"
-                  >
-                    {columns.map((c) => (
-                      <td key={c.key} className="px-4 py-3 text-sm text-[var(--neo-text)] align-middle">
-                        {c.render ? c.render(record[c.key], row) : record[c.key]}
-                      </td>
-                    ))}
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
+                  {columns.map((c) => (
+                    <td key={c.key} className="align-middle">
+                      {c.render ? c.render(record[c.key], row) : record[c.key]}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })
+          )}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -517,9 +601,17 @@ export interface NeoTabsProps {
   className?: string;
 }
 
-export function NeoTabs({ tabs, activeTab, onChange, className = '' }: NeoTabsProps) {
+export function NeoTabs({
+  tabs,
+  activeTab,
+  onChange,
+  className = "",
+}: NeoTabsProps) {
   return (
-    <div role="tablist" className={`neo-inset-well-sm p-1.5 flex items-center gap-1.5 overflow-x-auto ${className}`}>
+    <div
+      role="tablist"
+      className={cn("flex items-center gap-2 overflow-x-auto", className)}
+    >
       {tabs.map((tab) => {
         const isActive = tab.id === activeTab;
         return (
@@ -529,13 +621,17 @@ export function NeoTabs({ tabs, activeTab, onChange, className = '' }: NeoTabsPr
             aria-selected={isActive}
             type="button"
             onClick={() => onChange(tab.id)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-[var(--neo-r-sm)] text-xs font-semibold whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[var(--neo-accent)] focus-visible:ring-offset-2 select-none transition-[background-color,color,box-shadow] ${
-              isActive
-                ? 'bg-[var(--neo-card)] text-[var(--neo-accent)] [box-shadow:var(--neo-raised-sm)] border border-[var(--neo-accent)]/20'
-                : 'text-[var(--neo-text-2)] hover:text-[var(--neo-text)] hover:bg-[var(--neo-surface)]/50'
-            }`}
+            className={cn(
+              "chip-toggle gap-2 whitespace-nowrap outline-none",
+              "focus-visible:ring-2 focus-visible:ring-[var(--gold-500)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--neo-bg)]",
+              isActive && "active",
+            )}
           >
-            {tab.icon && <span aria-hidden="true">{tab.icon}</span>}
+            {tab.icon && (
+              <span className="icon" aria-hidden="true">
+                {tab.icon}
+              </span>
+            )}
             <span>{tab.label}</span>
           </button>
         );

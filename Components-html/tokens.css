@@ -1,0 +1,160 @@
+:root{
+  --ink-900:#1C1912;--ink-700:#413A2E;--ink-500:#6B6354;--ink-300:#B4AC9C;--ink-100:#E2DCCB;
+  --paper-0:#FFFFFF;--paper-50:#FBF9F4;--paper-100:#F4F1E8;--paper-200:#EAE4D4;
+  --gold-500:#C9A227;--gold-600:#A9841C;--gold-100:#F3E6B8;
+  --forest-500:#3F6B52;--forest-600:#2F5440;--forest-100:#D9E8DD;
+  --rose-500:#B5485A;--rose-100:#F3DADE;
+  --amber-500:#D98E2B;--amber-100:#F6E3C4;
+  --sky-500:#3E6E8E;--sky-100:#DCE9EF;
+  --radius-sm:10px;--radius-md:16px;--radius-lg:24px;--radius-full:999px;
+  --shadow-sm:0 1px 2px rgba(28,25,18,.06);
+  --shadow-md:0 1px 2px rgba(28,25,18,.06),0 8px 16px -6px rgba(28,25,18,.14);
+  --shadow-lg:0 1px 2px rgba(28,25,18,.06),0 20px 32px -10px rgba(28,25,18,.22);
+
+  /* Soft-UI surface — one neutral tone; depth comes from shadow pairing, never a color swap */
+  --neo-bg:#ECE6D6;
+  --neo-dark:rgba(166,153,120,.5);
+  --neo-light:rgba(255,253,247,.95);
+  --neo-raised:6px 6px 14px var(--neo-dark),-6px -6px 14px var(--neo-light);
+  --neo-raised-sm:4px 4px 9px var(--neo-dark),-4px -4px 9px var(--neo-light);
+  --neo-inset:inset 4px 4px 9px var(--neo-dark),inset -4px -4px 9px var(--neo-light);
+  --neo-flat:2px 2px 6px var(--neo-dark),-2px -2px 6px var(--neo-light);
+
+  --font-serif:'Source Serif 4',Georgia,serif;
+  --font-sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:var(--font-sans);color:var(--ink-900);}
+a{color:var(--gold-600);text-decoration:none;}
+a:hover{color:var(--gold-500);}
+button{font-family:inherit;}
+h1,h2,h3,h4{font-family:var(--font-serif);margin:0;}
+
+/* Icons are drawn once per file as <symbol>s and placed with <use> — one copy of
+   each path, however many times the icon appears; recolor with currentColor via CSS,
+   never a hardcoded fill/stroke per instance. */
+.icon{width:18px;height:18px;display:block;flex-shrink:0;}
+
+.chip-glass{
+  padding:5px 10px;border-radius:var(--radius-full);
+  background:rgba(20,18,14,0.36);
+  backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid rgba(255,255,255,0.13);
+}
+.chip-sm{
+  padding:4px 9px;border-radius:var(--radius-full);
+  background:rgba(20,18,14,0.36);
+  backdrop-filter:blur(12px) saturate(140%);
+  -webkit-backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid rgba(255,255,255,0.13);
+  color:#fff;font-size:10.5px;font-weight:500;white-space:nowrap;
+}
+.chip-sm.more{color:rgba(255,255,255,0.75);}
+.chip-sm.status{display:inline-flex;align-items:center;gap:5px;}
+.status-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.status-dot.success{background:var(--forest-500);}
+.status-dot.accent{background:var(--gold-500);}
+.status-dot.info{background:var(--sky-500);}
+
+/* Book card keeps its own language — a photographic surface with glass chips —
+   deliberately distinct from the soft-UI chrome around it. */
+.book-card{
+  position:relative;width:260px;height:400px;border-radius:var(--radius-lg);
+  background:var(--neo-bg);box-shadow:var(--neo-raised);overflow:hidden;flex-shrink:0;
+}
+.book-cover{
+  position:absolute;top:0;left:0;right:0;height:338px;
+  border-bottom-left-radius:var(--radius-lg);border-bottom-right-radius:var(--radius-lg);
+  overflow:hidden;z-index:2;transition:height .45s cubic-bezier(.22,.8,.3,1);
+}
+.book-card:hover .book-cover{height:400px;}
+.rating-wrap{position:absolute;top:10px;left:10px;z-index:4;}
+.rating-default{display:flex;align-items:center;gap:4px;color:#fff;font-size:11.5px;font-weight:500;transition:opacity .25s ease;}
+.rating-default .icon{width:11px;height:11px;fill:var(--gold-500);stroke:none;}
+.book-card:hover .rating-default{opacity:0;}
+.rating-hover{position:absolute;top:0;left:0;display:flex;gap:3px;opacity:0;transition:opacity .3s ease .08s;pointer-events:none;}
+.book-card:hover .rating-hover{opacity:1;}
+.star{position:relative;width:12px;height:12px;display:block;}
+.star .icon{position:absolute;top:0;left:0;width:12px;height:12px;stroke:none;}
+.star .bg .icon{fill:rgba(255,255,255,0.85);}
+.star .fill-wrap{position:absolute;top:0;left:0;height:12px;overflow:hidden;}
+.star .fill-wrap .icon{fill:var(--gold-500);}
+.tag-single{position:absolute;top:10px;right:10px;z-index:4;transition:opacity .25s ease;}
+.book-card:hover .tag-single{opacity:0;}
+.tag-group{position:absolute;top:38px;left:10px;z-index:4;display:flex;gap:3px;opacity:0;transform:translateY(-4px);transition:opacity .3s ease .1s,transform .3s ease .1s;}
+.book-card:hover .tag-group{opacity:1;transform:translateY(0);}
+.wishlist{
+  position:absolute;top:10px;right:10px;z-index:5;width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(20,18,14,0.36);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);
+  border:1px solid rgba(255,255,255,0.13);opacity:0;transform:scale(.8);
+  transition:opacity .3s ease .08s,transform .3s ease .08s,background .25s ease;cursor:pointer;padding:0;
+}
+.book-card:hover .wishlist{opacity:1;transform:scale(1);}
+.wishlist .icon{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.8;transition:fill .2s ease,stroke .2s ease;}
+.wishlist.active{background:var(--rose-500);border-color:rgba(255,255,255,0.3);opacity:1;transform:scale(1);}
+.wishlist.active .icon{fill:#fff;stroke:#fff;}
+.title-zone{position:absolute;bottom:0;left:0;right:0;height:64px;display:flex;align-items:center;padding:0 18px;min-width:0;z-index:1;transition:opacity .25s ease;}
+.book-card:hover .title-zone{opacity:0;}
+.title-zone h3{font-family:var(--font-serif);font-size:16px;font-weight:600;line-height:1.3;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;width:100%;}
+.hover-title{position:absolute;bottom:0;left:0;right:0;z-index:3;padding:28px 16px 14px;background:linear-gradient(to top,rgba(10,9,7,0.64) 0%,rgba(10,9,7,0.4) 60%,rgba(10,9,7,0) 100%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateY(6px);transition:opacity .35s ease .05s,transform .35s ease .05s;}
+.book-card:hover .hover-title{opacity:1;transform:translateY(0);}
+.hover-title h3{font-family:var(--font-serif);font-size:15.5px;font-weight:600;line-height:1.3;color:#fff;white-space:normal;overflow:visible;}
+
+/* ---------- Neomorphic buttons — raised, press to inset ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;padding:11px 20px;cursor:pointer;background:var(--neo-bg);color:var(--ink-900);box-shadow:var(--neo-raised-sm);transition:box-shadow .15s ease,transform .1s ease;}
+.btn:active{box-shadow:var(--neo-inset);transform:scale(.98);}
+.btn-primary{background:var(--gold-500);color:var(--ink-900);box-shadow:4px 4px 10px rgba(130,98,15,.35),-3px -3px 8px rgba(255,246,222,.6);}
+.btn-primary:hover{filter:brightness(1.05);}
+.btn-primary:active{box-shadow:inset 3px 3px 7px rgba(110,82,10,.4);}
+.btn-secondary{box-shadow:var(--neo-raised-sm);}
+.btn-secondary:hover{box-shadow:var(--neo-raised);}
+.btn-ghost{background:transparent;box-shadow:none;color:var(--ink-700);}
+.btn-ghost:hover{background:var(--neo-bg);box-shadow:var(--neo-flat);}
+.btn-ghost:active{box-shadow:var(--neo-inset);}
+.btn-danger{background:var(--rose-500);color:#fff;box-shadow:4px 4px 10px rgba(120,40,50,.3),-3px -3px 8px rgba(255,222,226,.5);}
+.btn-danger:hover{filter:brightness(1.07);}
+
+/* ---------- Neomorphic fields — pressed/inset, never a hard border ---------- */
+.field{display:flex;flex-direction:column;gap:6px;}
+.field label{font-size:13px;font-weight:500;color:var(--ink-500);}
+.field input,.field select,.input{
+  font-family:var(--font-sans);font-size:14px;color:var(--ink-900);
+  padding:11px 15px;border-radius:var(--radius-sm);border:none;
+  background:var(--neo-bg);box-shadow:var(--neo-inset);outline:none;transition:box-shadow .15s ease;
+}
+.field input::placeholder,.input::placeholder{color:var(--ink-300);}
+.field input:focus,.field select:focus,.input:focus{box-shadow:var(--neo-inset),0 0 0 2px var(--gold-500);}
+
+/* ---------- Status badges — the one place flat color carries meaning, never decoration ---------- */
+.badge{display:inline-flex;align-items:center;padding:5px 13px;border-radius:var(--radius-full);font-size:12px;font-weight:600;}
+.badge-success{background:var(--forest-100);color:var(--forest-600);}
+.badge-warning{background:var(--amber-100);color:#8A5A14;}
+.badge-danger{background:var(--rose-100);color:var(--rose-500);}
+.badge-info{background:var(--sky-100);color:var(--sky-500);}
+.badge-accent{background:var(--gold-100);color:var(--gold-600);}
+
+/* ---------- Neomorphic filter chip — toggled state presses in ---------- */
+.chip-toggle{display:inline-flex;align-items:center;padding:7px 15px;border-radius:var(--radius-full);font-size:13px;font-weight:600;background:var(--neo-bg);box-shadow:var(--neo-flat);color:var(--ink-700);cursor:pointer;border:none;transition:box-shadow .15s ease,color .15s ease;}
+.chip-toggle:hover{box-shadow:var(--neo-raised-sm);}
+.chip-toggle.active{box-shadow:var(--neo-inset);color:var(--gold-600);}
+
+/* ---------- Stat card & icon chip — neutral relief; color lives in the stroke only ---------- */
+.stat-card{background:var(--neo-bg);border-radius:var(--radius-lg);box-shadow:var(--neo-raised);padding:24px;display:flex;flex-direction:column;gap:10px;}
+.stat-icon,.icon-chip{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--neo-bg);box-shadow:var(--neo-flat);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.stat-icon .icon,.icon-chip .icon{width:20px;height:20px;stroke:var(--ink-700);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+.stat-value{font-family:var(--font-serif);font-size:30px;font-weight:700;color:var(--ink-900);line-height:1;}
+.stat-label{font-size:13px;color:var(--ink-500);}
+
+/* ---------- Nav — active reads as pressed-in, the natural neomorphic "selected" ---------- */
+.nav-link{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;color:var(--ink-500);transition:box-shadow .15s ease,color .15s ease;}
+.nav-link .icon{stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+.nav-link:hover{color:var(--ink-900);box-shadow:var(--neo-flat);}
+.nav-link.active{box-shadow:var(--neo-inset);color:var(--gold-600);font-weight:700;}
+
+/* ---------- Table — one raised panel, hairline row dividers only ---------- */
+table.data-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;background:var(--neo-bg);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--neo-raised);}
+table.data-table thead th{text-align:left;padding:14px 18px;font-size:12px;font-weight:600;color:var(--ink-500);}
+table.data-table tbody td{padding:14px 18px;color:var(--ink-900);box-shadow:inset 0 1px 0 var(--neo-dark);}
+table.data-table tbody tr:first-child td{box-shadow:none;}
