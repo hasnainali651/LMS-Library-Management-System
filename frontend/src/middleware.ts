@@ -35,8 +35,8 @@ export function middleware(request: NextRequest) {
   const csp = [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     "img-src 'self' data: blob: covers.openlibrary.org books.google.com images.unsplash.com res.cloudinary.com lh3.googleusercontent.com graph.facebook.com platform-lookaside.fbsbx.com",
     `connect-src ${Array.from(connectSources).join(' ')}`,
     "object-src 'none'",
@@ -77,23 +77,7 @@ export function middleware(request: NextRequest) {
     return redirectResponse;
   }
 
-  // 2. Redirect /dashboard root by role
-  if (pathname === '/dashboard') {
-    let redirectPath: string;
-    if (role === 'admin') {
-      redirectPath = '/dashboard/analytics';
-    } else if (role === 'librarian') {
-      redirectPath = '/dashboard/circulation';
-    } else {
-      // Student stays on /dashboard
-      return response;
-    }
-    const redirectResponse = NextResponse.redirect(new URL(redirectPath, request.url));
-    Object.entries(securityHeaders).forEach(([key, value]) => {
-      redirectResponse.headers.set(key, value);
-    });
-    return redirectResponse;
-  }
+  // The dashboard renders the appropriate staff or patron home for this role.
 
   // 3. Block admin-only routes for non-admins
   const adminRoutes = [
@@ -102,7 +86,6 @@ export function middleware(request: NextRequest) {
     '/dashboard/settings',
     '/dashboard/audit-log',
     '/dashboard/users',
-    '/dashboard/fines',
   ];
   const isAdminRoute = adminRoutes.some(
     (route) => pathname === route || pathname.startsWith(route + '/')
@@ -121,6 +104,8 @@ export function middleware(request: NextRequest) {
     '/dashboard/circulation',
     '/dashboard/members',
     '/dashboard/overdue',
+    '/dashboard/acquisitions',
+    '/dashboard/shelf-audit',
   ];
   const isLibrarianRoute = librarianRoutes.some(
     (route) => pathname === route || pathname.startsWith(route + '/')

@@ -11,6 +11,7 @@ const notificationRoutes = require('./notification.routes');
 const searchRoutes = require('./search.routes');
 const aiRoutes = require('./ai.routes');
 const analyticsRoutes = require('./analytics.routes');
+const workspaceRoutes = require('./workspace.routes');
 const { getPublicSettings, getSystemStatus, getReadiness } = require('../controllers/system.controller');
 const { protect } = require('../middleware/auth');
 const { isAdmin } = require('../middleware/roles');
@@ -37,5 +38,6 @@ router.use('/notifications', notificationRoutes);
 router.use('/search', searchRoutes);
 router.use('/ai', aiRoutes);
 router.use('/analytics', analyticsRoutes);
+router.use('/workspace', workspaceRoutes);
 
 module.exports = router;

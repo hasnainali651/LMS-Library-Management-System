@@ -1,42 +1,44 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState, Suspense } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import { useTrackedRouter as useRouter } from '@/hooks/useTrackedRouter';
-import { CheckCircle2, XCircle, Loader2, ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
-import toast from 'react-hot-toast';
-import { api } from '@/lib/api';
-import { Button } from '@/components/ui/Button';
+import React, { useEffect, useState, Suspense } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useTrackedRouter as useRouter } from "@/hooks/useTrackedRouter";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+import { Icon } from "@/components/ui/Icon";
+import { api } from "@/lib/api";
+import { Button } from "@/components/ui/Button";
 
 function VerifyEmailContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const token = searchParams.get('token') || '';
+  const token = searchParams.get("token") || "";
 
-  const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [status, setStatus] = useState<"loading" | "success" | "error">(
+    "loading",
+  );
+  const [errorMessage, setErrorMessage] = useState("");
   const [countdown, setCountdown] = useState(3);
 
   const verifyToken = React.useCallback(async () => {
     if (!token) {
-      setStatus('error');
-      setErrorMessage('Verification token is missing from the URL.');
+      setStatus("error");
+      setErrorMessage("Verification token is missing from the URL.");
       return;
     }
 
     try {
-      setStatus('loading');
+      setStatus("loading");
       await api.post(`/auth/verify-email/${token}`);
-      setStatus('success');
-      toast.success('Email verified successfully!');
+      setStatus("success");
+      toast.success("Email verified successfully!");
     } catch (err: any) {
-      setStatus('error');
+      setStatus("error");
       const msg =
         err.response?.data?.message ||
         err.message ||
-        'Invalid or expired email verification link.';
+        "Invalid or expired email verification link.";
       setErrorMessage(msg);
     }
   }, [token]);
@@ -46,9 +48,9 @@ function VerifyEmailContent() {
   }, [verifyToken]);
 
   useEffect(() => {
-    if (status !== 'success') return;
+    if (status !== "success") return;
     if (countdown <= 0) {
-      router.push('/login');
+      router.push("/login");
       return;
     }
     const timer = setInterval(() => {
@@ -59,45 +61,59 @@ function VerifyEmailContent() {
 
   return (
     <div className="space-y-6 text-center">
-      {status === 'loading' && (
+      {status === "loading" && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           className="space-y-4 py-8"
         >
-          <div className="w-16 h-16 mx-auto rounded-full bg-primary-100 dark:bg-primary-900/40 border border-primary-300 dark:border-primary-500/30 flex items-center justify-center">
-            <Loader2 className="w-8 h-8 text-primary-600 dark:text-primary-400 animate-spin" />
+          <div className="w-16 h-16 mx-auto rounded-full bg-[var(--gold-100)] flex items-center justify-center">
+            <Icon
+              name="loader"
+              className="w-8 h-8 text-[var(--gold-600)] animate-spin"
+            />
           </div>
-          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--neo-text)]">
+          <h2 className="font-serif text-[19px] font-bold tracking-tight text-[var(--ink-900)]">
             Verifying Your Email
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--neo-text-2)] max-w-sm mx-auto">
-            Please wait while we confirm your email address and activate your account...
+          <p className="text-[15px] text-[var(--ink-700)] max-w-sm mx-auto">
+            Please wait while we confirm your email address and activate your
+            account...
           </p>
         </motion.div>
       )}
 
-      {status === 'success' && (
+      {status === "success" && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           className="space-y-4 py-4"
         >
-          <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/10">
-            <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
+          <div className="w-16 h-16 mx-auto rounded-full bg-[var(--forest-100)] flex items-center justify-center">
+            <Icon
+              name="check-circle"
+              className="w-8 h-8 text-[var(--forest-600)]"
+            />
           </div>
           <div className="space-y-1">
-            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--neo-text)]">
+            <h2 className="font-serif text-[19px] font-bold tracking-tight text-[var(--ink-900)]">
               Email Verified Successfully!
             </h2>
-            <p className="text-xs sm:text-sm text-[var(--neo-text-2)] max-w-sm mx-auto">
-              Your account is now fully activated. Redirecting to login in{' '}
-              <span className="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{countdown}s</span>...
+            <p className="text-[15px] text-[var(--ink-700)] max-w-sm mx-auto">
+              Your account is now fully activated. Redirecting to login in{" "}
+              <span className="font-bold text-[var(--forest-600)] tabular-nums">
+                {countdown}s
+              </span>
+              ...
             </p>
           </div>
           <div className="pt-2">
             <Link href="/login">
-              <Button variant="primary" size="md" rightIcon={<ArrowRight className="w-4 h-4" />}>
+              <Button
+                variant="primary"
+                size="md"
+                rightIcon={<Icon name="arrow-right" className="w-4 h-4" />}
+              >
                 Go to Sign In Now
               </Button>
             </Link>
@@ -105,20 +121,23 @@ function VerifyEmailContent() {
         </motion.div>
       )}
 
-      {status === 'error' && (
+      {status === "error" && (
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           className="space-y-4 py-4"
         >
-          <div className="w-16 h-16 mx-auto rounded-full bg-rose-500/10 border border-rose-500/40 flex items-center justify-center shadow-lg shadow-rose-500/10">
-            <XCircle className="w-8 h-8 text-rose-600 dark:text-rose-400" />
+          <div className="w-16 h-16 mx-auto rounded-full bg-[var(--rose-100)] flex items-center justify-center">
+            <Icon
+              name="cross-circle"
+              className="w-8 h-8 text-[var(--rose-500)]"
+            />
           </div>
           <div className="space-y-1">
-            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--neo-text)]">
+            <h2 className="font-serif text-[19px] font-bold tracking-tight text-[var(--ink-900)]">
               Verification Failed
             </h2>
-            <p className="text-xs sm:text-sm text-rose-600 dark:text-rose-400 max-w-sm mx-auto font-medium">
+            <p className="text-[15px] text-[var(--rose-500)] max-w-sm mx-auto font-medium">
               {errorMessage}
             </p>
           </div>
@@ -137,7 +156,11 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <Suspense fallback={<div className="text-[var(--neo-text)] text-center py-8">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="text-[var(--ink-900)] text-center py-8">Loading...</div>
+      }
+    >
       <VerifyEmailContent />
     </Suspense>
   );

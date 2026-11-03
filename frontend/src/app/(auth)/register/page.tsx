@@ -1,107 +1,94 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useForm, useWatch } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import { signIn } from 'next-auth/react';
-import {
-  User as UserIcon,
-  Mail,
-  Lock,
-  Phone,
-  GraduationCap,
-  Building2,
-  BookOpen,
-  CheckCircle2,
-  Inbox,
-  ArrowRight,
-  ArrowLeft,
-  Sparkles,
-  ShieldCheck,
-  AlertCircle,
-} from 'lucide-react';
-import { motion } from 'framer-motion';
-import { api } from '@/lib/api';
-import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
-import { PasswordStrength } from '@/components/ui/PasswordStrength';
-import { useAuthStore } from '@/store/authStore';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useForm, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { signIn } from "next-auth/react";
+import { Icon } from "@/components/ui/Icon";
+import { motion } from "framer-motion";
+import { api } from "@/lib/api";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { PasswordStrength } from "@/components/ui/PasswordStrength";
+import { useAuthStore } from "@/store/authStore";
 
 const strongPasswordRegex =
   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^_\-])[A-Za-z\d@$!%*?&#^_\-]{8,}$/;
 
 const step1Schema = z
   .object({
-    name: z.string().min(2, 'Full name must be at least 2 characters long'),
-    email: z.string().email('Please enter a valid email address'),
+    name: z.string().min(2, "Full name must be at least 2 characters long"),
+    email: z.string().email("Please enter a valid email address"),
     phone: z
       .string()
       .optional()
       .refine(
-        (val) => !val || /^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/.test(val),
-        'Please enter a valid phone number (e.g. +92 300 1234567)'
+        (val) =>
+          !val ||
+          /^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/.test(val),
+        "Please enter a valid phone number (e.g. +92 300 1234567)",
       ),
     password: z
       .string()
       .regex(
         strongPasswordRegex,
-        'Password must be at least 8 characters and include uppercase, lowercase, number, and special character'
+        "Password must be at least 8 characters and include uppercase, lowercase, number, and special character",
       ),
-    confirmPassword: z.string().min(1, 'Please confirm your password'),
+    confirmPassword: z.string().min(1, "Please confirm your password"),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match',
-    path: ['confirmPassword'],
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
   });
 
 type Step1FormData = z.infer<typeof step1Schema>;
 
 const PAKISTANI_UNIVERSITIES = [
-  'National University of Sciences & Technology (NUST)',
-  'FAST National University of Computer & Emerging Sciences (FAST-NUCES)',
-  'Lahore University of Management Sciences (LUMS)',
-  'University of the Punjab (PU)',
-  'COMSATS University Islamabad',
-  'Ghulam Ishaq Khan Institute (GIKI)',
-  'University of Engineering & Technology (UET) Lahore',
-  'Aga Khan University (AKU)',
-  'Quaid-i-Azam University (QAU)',
-  'Government College University (GCU) Lahore',
-  'Institute of Business Administration (IBA) Karachi',
-  'Other / Regional College',
+  "National University of Sciences & Technology (NUST)",
+  "FAST National University of Computer & Emerging Sciences (FAST-NUCES)",
+  "Lahore University of Management Sciences (LUMS)",
+  "University of the Punjab (PU)",
+  "COMSATS University Islamabad",
+  "Ghulam Ishaq Khan Institute (GIKI)",
+  "University of Engineering & Technology (UET) Lahore",
+  "Aga Khan University (AKU)",
+  "Quaid-i-Azam University (QAU)",
+  "Government College University (GCU) Lahore",
+  "Institute of Business Administration (IBA) Karachi",
+  "Other / Regional College",
 ];
 
 const ACADEMIC_DEPARTMENTS = [
-  'Computer Science & Information Technology',
-  'Software Engineering & DevOps',
-  'Artificial Intelligence & Data Science',
-  'Electrical & Computer Engineering',
-  'Mechanical & Mechatronics Engineering',
-  'Business Administration & Management',
-  'Economics & Financial Analytics',
-  'Humanities & Social Sciences',
-  'Urdu & English Literature',
-  'Biotechnology & Healthcare Sciences',
-  'Physics & Mathematical Sciences',
-  'Law & Policy Studies',
+  "Computer Science & Information Technology",
+  "Software Engineering & DevOps",
+  "Artificial Intelligence & Data Science",
+  "Electrical & Computer Engineering",
+  "Mechanical & Mechatronics Engineering",
+  "Business Administration & Management",
+  "Economics & Financial Analytics",
+  "Humanities & Social Sciences",
+  "Urdu & English Literature",
+  "Biotechnology & Healthcare Sciences",
+  "Physics & Mathematical Sciences",
+  "Law & Policy Studies",
 ];
 
 const GENRE_INTERESTS = [
-  'Artificial Intelligence & Machine Learning',
-  'Software Architecture & System Design',
-  'Urdu & Classical South Asian Literature',
-  'Pakistan History & Geopolitics',
-  'Islamic Philosophy & Ethics',
-  'Economics & Financial Technologies',
-  'Theoretical Physics & Mathematics',
-  'Biotechnology & Clinical Sciences',
-  'Psychology & Human Behaviour',
-  'Cybersecurity & Network Defense',
-  'Constitutional Law & Governance',
-  'Data Science & Predictive Analytics',
+  "Artificial Intelligence & Machine Learning",
+  "Software Architecture & System Design",
+  "Urdu & Classical South Asian Literature",
+  "Pakistan History & Geopolitics",
+  "Islamic Philosophy & Ethics",
+  "Economics & Financial Technologies",
+  "Theoretical Physics & Mathematics",
+  "Biotechnology & Clinical Sciences",
+  "Psychology & Human Behaviour",
+  "Cybersecurity & Network Defense",
+  "Constitutional Law & Governance",
+  "Data Science & Predictive Analytics",
 ];
 
 export default function RegisterPage() {
@@ -110,23 +97,29 @@ export default function RegisterPage() {
   const { setUser, setAccessToken } = useAuthStore();
 
   const [step, setStep] = useState<number>(1);
-  const [sessionId, setSessionId] = useState<string>('');
-  const [authSource, setAuthSource] = useState<string>('LOCAL');
+  const [sessionId, setSessionId] = useState<string>("");
+  const [authSource, setAuthSource] = useState<string>("LOCAL");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [completedEmail, setCompletedEmail] = useState<string | null>(null);
   const [isStaffPending, setIsStaffPending] = useState<boolean>(false);
 
   // Step 2 Form States
-  const [patronType, setPatronType] = useState<'student' | 'faculty' | 'staff' | 'public'>('student');
-  const [institution, setInstitution] = useState<string>('National University of Sciences & Technology (NUST)');
-  const [department, setDepartment] = useState<string>('Computer Science & Information Technology');
-  const [studentId, setStudentId] = useState<string>('');
+  const [patronType, setPatronType] = useState<
+    "student" | "faculty" | "staff" | "public"
+  >("student");
+  const [institution, setInstitution] = useState<string>(
+    "National University of Sciences & Technology (NUST)",
+  );
+  const [department, setDepartment] = useState<string>(
+    "Computer Science & Information Technology",
+  );
+  const [studentId, setStudentId] = useState<string>("");
 
   // Step 3 Form States
   const [selectedInterests, setSelectedInterests] = useState<string[]>([
-    'Artificial Intelligence & Machine Learning',
-    'Software Architecture & System Design',
+    "Artificial Intelligence & Machine Learning",
+    "Software Architecture & System Design",
   ]);
 
   // Step 1 Form
@@ -138,21 +131,21 @@ export default function RegisterPage() {
   } = useForm<Step1FormData>({
     resolver: zodResolver(step1Schema),
     defaultValues: {
-      name: '',
-      email: '',
-      phone: '',
-      password: '',
-      confirmPassword: '',
+      name: "",
+      email: "",
+      phone: "",
+      password: "",
+      confirmPassword: "",
     },
   });
 
-  const watchedPassword = useWatch({ control: step1Control, name: 'password' });
+  const watchedPassword = useWatch({ control: step1Control, name: "password" });
 
   // Handle URL query parameters (e.g. from OAuth redirect)
   useEffect(() => {
-    const urlSessionId = searchParams.get('sessionId');
-    const urlStep = searchParams.get('step');
-    const urlSource = searchParams.get('source');
+    const urlSessionId = searchParams.get("sessionId");
+    const urlStep = searchParams.get("step");
+    const urlSource = searchParams.get("source");
 
     if (urlSessionId) {
       setSessionId(urlSessionId);
@@ -167,20 +160,23 @@ export default function RegisterPage() {
     setIsSubmitting(true);
 
     try {
-      const res = await api.post('/auth/onboarding/start', {
+      const res = await api.post("/auth/onboarding/start", {
         name: data.name,
         email: data.email,
         phone: data.phone,
         password: data.password,
-        source: 'LOCAL',
+        source: "LOCAL",
       });
 
       const resData = res.data?.data || res.data;
       setSessionId(resData.sessionId);
-      setAuthSource('LOCAL');
+      setAuthSource("LOCAL");
       setStep(2);
     } catch (err: any) {
-      const msg = err.response?.data?.message || err.message || 'Failed to initialize registration.';
+      const msg =
+        err.response?.data?.message ||
+        err.message ||
+        "Failed to initialize registration.";
       setErrorMessage(msg);
     } finally {
       setIsSubmitting(false);
@@ -192,14 +188,16 @@ export default function RegisterPage() {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (patronType === 'student' && !studentId.trim()) {
-      setErrorMessage('Please provide your Student ID or Roll Number (e.g. FA24-BCS-042).');
+    if (patronType === "student" && !studentId.trim()) {
+      setErrorMessage(
+        "Please provide your Student ID or Roll Number (e.g. FA24-BCS-042).",
+      );
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await api.patch('/auth/onboarding/step', {
+      await api.patch("/auth/onboarding/step", {
         sessionId,
         step: 2,
         data: {
@@ -212,7 +210,10 @@ export default function RegisterPage() {
 
       setStep(3);
     } catch (err: any) {
-      const msg = err.response?.data?.message || err.message || 'Failed to update academic profile.';
+      const msg =
+        err.response?.data?.message ||
+        err.message ||
+        "Failed to update academic profile.";
       setErrorMessage(msg);
     } finally {
       setIsSubmitting(false);
@@ -224,13 +225,15 @@ export default function RegisterPage() {
     setErrorMessage(null);
 
     if (selectedInterests.length < 1) {
-      setErrorMessage('Please select at least one reading topic to personalize catalog recommendations.');
+      setErrorMessage(
+        "Please select at least one reading topic to personalize catalog recommendations.",
+      );
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const res = await api.post('/auth/onboarding/complete', {
+      const res = await api.post("/auth/onboarding/complete", {
         sessionId,
         finalData: {
           institution,
@@ -251,17 +254,19 @@ export default function RegisterPage() {
       }
 
       setIsStaffPending(Boolean(resData.isStaffPending));
-      setCompletedEmail(user?.email || 'your registered email');
-
+      setCompletedEmail(user?.email || "your registered email");
     } catch (err: any) {
-      const msg = err.response?.data?.message || err.message || 'Failed to complete registration.';
+      const msg =
+        err.response?.data?.message ||
+        err.message ||
+        "Failed to complete registration.";
       setErrorMessage(msg);
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleOAuthSignUp = async (provider: 'GOOGLE' | 'FACEBOOK') => {
+  const handleOAuthSignUp = async (provider: "GOOGLE" | "FACEBOOK") => {
     setErrorMessage(null);
     setIsSubmitting(true);
 
@@ -269,19 +274,23 @@ export default function RegisterPage() {
       // Trigger real NextAuth OAuth flow; /oauth-callback handles the backend call
       // and will redirect new users back to /register?step=2&source=PROVIDER
       await signIn(provider.toLowerCase(), {
-        callbackUrl: '/oauth-callback',
+        callbackUrl: "/oauth-callback",
         redirect: true,
       });
       // signIn with redirect:true navigates away; code below only runs on error
     } catch (err: any) {
-      setErrorMessage(err.message || 'An error occurred during third-party sign-up.');
+      setErrorMessage(
+        err.message || "An error occurred during third-party sign-up.",
+      );
       setIsSubmitting(false);
     }
   };
 
   const toggleInterest = (interest: string) => {
     setSelectedInterests((prev) =>
-      prev.includes(interest) ? prev.filter((i) => i !== interest) : [...prev, interest]
+      prev.includes(interest)
+        ? prev.filter((i) => i !== interest)
+        : [...prev, interest],
     );
   };
 
@@ -294,42 +303,60 @@ export default function RegisterPage() {
         transition={{ duration: 0.3 }}
         className="text-center py-4 space-y-5"
       >
-        <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center shadow-md">
-          <Inbox className="w-8 h-8 stroke-[1.8]" />
+        <div className="w-16 h-16 rounded-[var(--radius-lg)] bg-[var(--forest-100)] text-[var(--forest-600)] mx-auto flex items-center justify-center [box-shadow:var(--neo-raised-sm)]">
+          <Icon name="inbox" className="w-8 h-8 stroke-[1.8]" />
         </div>
 
         <div className="space-y-1.5">
-          <h2 className="font-display text-2xl font-bold text-[var(--neo-text)]">
+          <h2 className="font-serif text-[28px] font-bold text-[var(--ink-900)]">
             Account Created Successfully!
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--neo-text-2)] max-w-sm mx-auto leading-relaxed">
-            We dispatched a verification link to{' '}
-            <strong className="text-[var(--neo-text)] font-mono break-all">{completedEmail}</strong>.
+          <p className="text-xs sm:text-[15px] text-[var(--ink-700)] max-w-sm mx-auto leading-relaxed">
+            We dispatched a verification link to{" "}
+            <strong className="text-[var(--ink-900)] font-mono break-all">
+              {completedEmail}
+            </strong>
+            .
           </p>
         </div>
 
         {isStaffPending && (
-          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-700 dark:text-amber-300 text-left space-y-1">
+          <div className="p-3.5 rounded-[var(--radius-md)] bg-[var(--amber-100)] text-xs text-[var(--amber-600)] text-left space-y-1">
             <p className="font-semibold flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+              <Icon
+                name="shield-check"
+                className="w-4 h-4 text-[var(--amber-600)] shrink-0"
+              />
               <span>Staff Verification Required</span>
             </p>
             <p>
-              Your account has been registered with staff privileges. An administrator must verify and approve
-              your staff credentials before circulation management is enabled.
+              Your account has been registered with staff privileges. An
+              administrator must verify and approve your staff credentials
+              before circulation management is enabled.
             </p>
           </div>
         )}
 
-        <div className="p-4 rounded-xl bg-[var(--neo-inset-bg)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] text-xs text-[var(--neo-text-2)] text-left space-y-2">
-          <p className="flex items-center gap-2 text-[var(--neo-text)] font-semibold">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+        <div className="p-4 neo-inset-well text-xs text-[var(--ink-700)] text-left space-y-2">
+          <p className="flex items-center gap-2 text-[var(--ink-900)] font-semibold">
+            <Icon
+              name="check-circle"
+              className="w-4 h-4 text-[var(--forest-600)] shrink-0"
+            />
             <span>Next steps for full library card access:</span>
           </p>
           <ul className="list-disc list-inside space-y-1 pl-1">
-            <li>Open the verification email and click the confirmation link.</li>
-            <li>Email verification is required before borrowing books or placing holds.</li>
-            <li>Your personalized catalog feed has been configured with your academic department.</li>
+            <li>
+              Open the verification email and click the confirmation link.
+            </li>
+            <li>
+              Email verification is required before borrowing books or placing
+              holds.
+            </li>
+            <li>
+              Your personalized catalog feed has been configured with your
+              academic department.
+            </li>
           </ul>
         </div>
 
@@ -348,13 +375,13 @@ export default function RegisterPage() {
     <div className="space-y-6">
       {/* Step Header */}
       <div className="text-center space-y-2">
-        <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--neo-text)]">
+        <h2 className="font-serif text-[19px] sm:text-[28px] font-bold tracking-tight text-[var(--ink-900)]">
           Join the Academic Library
         </h2>
-        <p className="text-xs sm:text-sm text-[var(--neo-text-2)]">
-          Step {step} of 3: {step === 1 && 'Account Credentials'}
-          {step === 2 && 'Patron Classification & Department'}
-          {step === 3 && 'Personalized Reading Interests'}
+        <p className="text-xs sm:text-[15px] text-[var(--ink-700)]">
+          Step {step} of 3: {step === 1 && "Account Credentials"}
+          {step === 2 && "Patron Classification & Department"}
+          {step === 3 && "Personalized Reading Interests"}
         </p>
 
         {/* Tactile Step Progress Bar */}
@@ -362,12 +389,12 @@ export default function RegisterPage() {
           {[1, 2, 3].map((s) => (
             <div
               key={s}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
+              className={`h-1.5 rounded-full transition-all duration-150 ${
                 s === step
-                  ? 'w-10 bg-[var(--neo-accent)]'
+                  ? "w-10 bg-[var(--gold-500)]"
                   : s < step
-                  ? 'w-6 bg-emerald-500'
-                  : 'w-6 bg-[var(--neo-border-light)] dark:bg-[var(--neo-border-dark)]'
+                    ? "w-6 bg-[var(--forest-500)]"
+                    : "w-6 bg-[var(--ink-100)]"
               }`}
             />
           ))}
@@ -375,8 +402,8 @@ export default function RegisterPage() {
       </div>
 
       {errorMessage && (
-        <div className="p-3 rounded-[var(--neo-r-sm)] bg-rose-500/10 border border-rose-500/25 text-xs text-rose-600 dark:text-rose-400 flex items-start gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+        <div className="p-3 rounded-[var(--radius-sm)] bg-[var(--rose-100)] text-xs text-[var(--rose-500)] flex items-start gap-2">
+          <Icon name="alert" className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{errorMessage}</span>
         </div>
       )}
@@ -388,9 +415,9 @@ export default function RegisterPage() {
           <div className="space-y-2">
             <button
               type="button"
-              onClick={() => handleOAuthSignUp('GOOGLE')}
+              onClick={() => handleOAuthSignUp("GOOGLE")}
               disabled={isSubmitting}
-              className="w-full h-10 px-4 rounded-[var(--neo-r-md)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] bg-[var(--neo-card)] hover:bg-[var(--neo-surface)] text-[var(--neo-text)] font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-3 [box-shadow:var(--neo-raised-sm)] active:translate-y-0.5"
+              className="btn btn-secondary w-full h-10 gap-3 text-[15px]"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -415,11 +442,14 @@ export default function RegisterPage() {
 
             <button
               type="button"
-              onClick={() => handleOAuthSignUp('FACEBOOK')}
+              onClick={() => handleOAuthSignUp("FACEBOOK")}
               disabled={isSubmitting}
-              className="w-full h-10 px-4 rounded-[var(--neo-r-md)] border border-[#1877F2]/30 bg-[#1877F2]/10 hover:bg-[#1877F2]/20 text-[#1877F2] dark:text-[#4294ff] font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-3 [box-shadow:var(--neo-raised-sm)] active:translate-y-0.5"
+              className="btn btn-secondary w-full h-10 gap-3 text-[15px]"
             >
-              <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+              <svg
+                className="w-4 h-4 fill-current shrink-0"
+                viewBox="0 0 24 24"
+              >
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
               <span>Sign up with Facebook</span>
@@ -428,22 +458,27 @@ export default function RegisterPage() {
 
           <div className="relative flex items-center justify-center">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)]" />
+              <div className="w-full border-t border-[var(--neo-shadow-dark)]/25" />
             </div>
-            <span className="relative bg-[var(--neo-card)] px-3 text-[11px] uppercase tracking-wider font-semibold text-[var(--neo-text-3)]">
+            <span className="relative bg-[var(--neo-bg)] px-3 text-[12px] font-semibold text-[var(--ink-500)]">
               Or register with email
             </span>
           </div>
 
-          <form onSubmit={handleStep1Submit(onStep1Submit)} className="space-y-3.5">
+          <form
+            onSubmit={handleStep1Submit(onStep1Submit)}
+            className="space-y-3.5"
+          >
             <div>
               <Input
                 label="Full Name"
                 placeholder="Muhammad Usman"
                 required
-                leftIcon={<UserIcon className="w-4 h-4 text-[var(--neo-text-3)]" />}
+                leftIcon={
+                  <Icon name="user" className="w-4 h-4 text-[var(--ink-500)]" />
+                }
                 error={step1Errors.name?.message}
-                {...registerStep1('name')}
+                {...registerStep1("name")}
               />
             </div>
 
@@ -453,9 +488,11 @@ export default function RegisterPage() {
                 type="email"
                 placeholder="usman.khan@nust.edu.pk"
                 required
-                leftIcon={<Mail className="w-4 h-4 text-[var(--neo-text-3)]" />}
+                leftIcon={
+                  <Icon name="mail" className="w-4 h-4 text-[var(--ink-500)]" />
+                }
                 error={step1Errors.email?.message}
-                {...registerStep1('email')}
+                {...registerStep1("email")}
               />
             </div>
 
@@ -464,9 +501,14 @@ export default function RegisterPage() {
                 label="Mobile Number (Optional)"
                 type="tel"
                 placeholder="+92 300 1234567"
-                leftIcon={<Phone className="w-4 h-4 text-[var(--neo-text-3)]" />}
+                leftIcon={
+                  <Icon
+                    name="phone"
+                    className="w-4 h-4 text-[var(--ink-500)]"
+                  />
+                }
                 error={step1Errors.phone?.message}
-                {...registerStep1('phone')}
+                {...registerStep1("phone")}
               />
             </div>
 
@@ -476,9 +518,11 @@ export default function RegisterPage() {
                 type="password"
                 placeholder="••••••••••••"
                 required
-                leftIcon={<Lock className="w-4 h-4 text-[var(--neo-text-3)]" />}
+                leftIcon={
+                  <Icon name="lock" className="w-4 h-4 text-[var(--ink-500)]" />
+                }
                 error={step1Errors.password?.message}
-                {...registerStep1('password')}
+                {...registerStep1("password")}
               />
               <PasswordStrength password={watchedPassword} />
             </div>
@@ -489,9 +533,11 @@ export default function RegisterPage() {
                 type="password"
                 placeholder="••••••••••••"
                 required
-                leftIcon={<Lock className="w-4 h-4 text-[var(--neo-text-3)]" />}
+                leftIcon={
+                  <Icon name="lock" className="w-4 h-4 text-[var(--ink-500)]" />
+                }
                 error={step1Errors.confirmPassword?.message}
-                {...registerStep1('confirmPassword')}
+                {...registerStep1("confirmPassword")}
               />
             </div>
 
@@ -500,7 +546,7 @@ export default function RegisterPage() {
               variant="primary"
               size="md"
               isLoading={isSubmitting}
-              rightIcon={<ArrowRight className="w-4 h-4" />}
+              rightIcon={<Icon name="arrow-right" className="w-4 h-4" />}
               className="w-full mt-3"
             >
               Continue to Academic Details
@@ -513,47 +559,52 @@ export default function RegisterPage() {
       {step === 2 && (
         <form onSubmit={onStep2Submit} className="space-y-4">
           <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[var(--neo-text-2)] select-none">
-              Patron Classification <span className="text-[var(--neo-danger)]">*</span>
+            <label className="text-xs font-semibold text-[var(--ink-700)] select-none">
+              Patron Classification{" "}
+              <span className="text-[var(--rose-500)]">*</span>
             </label>
             <div className="grid grid-cols-2 gap-2">
               {[
-                { id: 'student', label: '🎓 Student Scholar' },
-                { id: 'faculty', label: '🏛️ Faculty / Educator' },
-                { id: 'staff', label: '📚 Librarian / Staff' },
-                { id: 'public', label: '👥 General Resident' },
+                { id: "student", label: "🎓 Student Scholar" },
+                { id: "faculty", label: "🏛️ Faculty / Educator" },
+                { id: "staff", label: "📚 Librarian / Staff" },
+                { id: "public", label: "👥 General Resident" },
               ].map((item) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setPatronType(item.id as any)}
-                  className={`p-2.5 rounded-[var(--neo-r-sm)] border text-left text-xs font-bold transition-all ${
+                  className={`p-2.5 rounded-[var(--radius-sm)] text-left text-xs font-bold transition-all ${
                     patronType === item.id
-                      ? 'border-[var(--neo-accent)] bg-[var(--neo-accent)]/10 text-[var(--neo-accent)] [box-shadow:var(--neo-raised-sm)]'
-                      : 'border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] text-[var(--neo-text-2)] hover:text-[var(--neo-text)]'
+                      ? "[box-shadow:var(--neo-inset)] text-[var(--gold-600)]"
+                      : "text-[var(--ink-700)] hover:text-[var(--ink-900)] [box-shadow:var(--neo-flat)]"
                   }`}
                 >
                   {item.label}
                 </button>
               ))}
             </div>
-            {patronType === 'staff' && (
-              <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
-                Note: Librarian & staff accounts require verification by an administrator before circulation privileges are active.
+            {patronType === "staff" && (
+              <p className="text-[12px] text-[var(--amber-600)] font-medium">
+                Note: Librarian & staff accounts require verification by an
+                administrator before circulation privileges are active.
               </p>
             )}
           </div>
 
           {/* University / College */}
           <div className="space-y-1.5 text-left">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[var(--neo-text-2)] select-none flex items-center gap-1.5">
-              <Building2 className="w-3.5 h-3.5 text-[var(--neo-text-3)]" />
+            <label className="text-xs font-semibold text-[var(--ink-700)] select-none flex items-center gap-1.5">
+              <Icon
+                name="building"
+                className="w-3.5 h-3.5 text-[var(--ink-500)]"
+              />
               <span>University / College Name</span>
             </label>
             <select
               value={institution}
               onChange={(e) => setInstitution(e.target.value)}
-              className="w-full h-10 rounded-[var(--neo-r-sm)] text-xs sm:text-sm bg-[var(--neo-surface)] text-[var(--neo-text)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] px-3 focus:outline-none focus:ring-2 focus:ring-[var(--neo-accent)]"
+              className="input w-full h-10 text-[15px]"
             >
               {PAKISTANI_UNIVERSITIES.map((uni) => (
                 <option key={uni} value={uni}>
@@ -565,14 +616,17 @@ export default function RegisterPage() {
 
           {/* Academic Department */}
           <div className="space-y-1.5 text-left">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[var(--neo-text-2)] select-none flex items-center gap-1.5">
-              <GraduationCap className="w-3.5 h-3.5 text-[var(--neo-text-3)]" />
+            <label className="text-xs font-semibold text-[var(--ink-700)] select-none flex items-center gap-1.5">
+              <Icon
+                name="graduation-cap"
+                className="w-3.5 h-3.5 text-[var(--ink-500)]"
+              />
               <span>Academic Department (For Recommendations)</span>
             </label>
             <select
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
-              className="w-full h-10 rounded-[var(--neo-r-sm)] text-xs sm:text-sm bg-[var(--neo-surface)] text-[var(--neo-text)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] px-3 focus:outline-none focus:ring-2 focus:ring-[var(--neo-accent)]"
+              className="input w-full h-10 text-[15px]"
             >
               {ACADEMIC_DEPARTMENTS.map((dept) => (
                 <option key={dept} value={dept}>
@@ -586,17 +640,24 @@ export default function RegisterPage() {
           <div>
             <Input
               label={
-                patronType === 'staff'
-                  ? 'Employee ID / Staff Number'
-                  : patronType === 'faculty'
-                  ? 'Faculty ID Number'
-                  : 'Roll Number / Student ID'
+                patronType === "staff"
+                  ? "Employee ID / Staff Number"
+                  : patronType === "faculty"
+                    ? "Faculty ID Number"
+                    : "Roll Number / Student ID"
               }
-              placeholder={patronType === 'student' ? 'FA24-BCS-042' : 'EMP-2026-901'}
-              required={patronType === 'student'}
+              placeholder={
+                patronType === "student" ? "FA24-BCS-042" : "EMP-2026-901"
+              }
+              required={patronType === "student"}
               value={studentId}
               onChange={(e) => setStudentId(e.target.value)}
-              leftIcon={<GraduationCap className="w-4 h-4 text-[var(--neo-text-3)]" />}
+              leftIcon={
+                <Icon
+                  name="graduation-cap"
+                  className="w-4 h-4 text-[var(--ink-500)]"
+                />
+              }
             />
           </div>
 
@@ -606,7 +667,7 @@ export default function RegisterPage() {
               variant="secondary"
               size="md"
               onClick={() => setStep(1)}
-              leftIcon={<ArrowLeft className="w-4 h-4" />}
+              leftIcon={<Icon name="arrow-left" className="w-4 h-4" />}
             >
               Back
             </Button>
@@ -615,7 +676,7 @@ export default function RegisterPage() {
               variant="primary"
               size="md"
               isLoading={isSubmitting}
-              rightIcon={<ArrowRight className="w-4 h-4" />}
+              rightIcon={<Icon name="arrow-right" className="w-4 h-4" />}
               className="flex-1"
             >
               Continue to Interests
@@ -628,12 +689,16 @@ export default function RegisterPage() {
       {step === 3 && (
         <div className="space-y-4">
           <div className="space-y-1 text-left">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[var(--neo-text-2)] select-none flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-[var(--neo-text-3)]" />
+            <label className="text-xs font-semibold text-[var(--ink-700)] select-none flex items-center gap-1.5">
+              <Icon
+                name="book-open"
+                className="w-3.5 h-3.5 text-[var(--ink-500)]"
+              />
               <span>Select Reading Interests</span>
             </label>
-            <p className="text-[11px] text-[var(--neo-text-3)]">
-              Our suggestion algorithm uses these tags to prioritize textbooks, research papers, and literary works in your library feed.
+            <p className="text-[12px] text-[var(--ink-500)]">
+              Our suggestion algorithm uses these tags to prioritize textbooks,
+              research papers, and literary works in your library feed.
             </p>
           </div>
 
@@ -645,13 +710,14 @@ export default function RegisterPage() {
                   key={genre}
                   type="button"
                   onClick={() => toggleInterest(genre)}
-                  className={`px-3 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 select-none ${
-                    isSelected
-                      ? 'bg-[var(--neo-accent)] text-white shadow-sm ring-2 ring-[var(--neo-accent)]/30'
-                      : 'bg-[var(--neo-card)] text-[var(--neo-text-2)] hover:text-[var(--neo-text)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)]'
-                  }`}
+                  className={`chip-toggle gap-1.5 select-none ${isSelected ? "active" : ""}`}
                 >
-                  {isSelected && <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />}
+                  {isSelected && (
+                    <Icon
+                      name="check-circle"
+                      className="w-3.5 h-3.5 shrink-0"
+                    />
+                  )}
                   <span>{genre}</span>
                 </button>
               );
@@ -664,7 +730,7 @@ export default function RegisterPage() {
               variant="secondary"
               size="md"
               onClick={() => setStep(2)}
-              leftIcon={<ArrowLeft className="w-4 h-4" />}
+              leftIcon={<Icon name="arrow-left" className="w-4 h-4" />}
             >
               Back
             </Button>
@@ -674,7 +740,7 @@ export default function RegisterPage() {
               size="md"
               onClick={onStep3Submit}
               isLoading={isSubmitting}
-              leftIcon={<Sparkles className="w-4 h-4" />}
+              leftIcon={<Icon name="sparkle" className="w-4 h-4" />}
               className="flex-1"
             >
               Complete Library Registration
@@ -684,9 +750,12 @@ export default function RegisterPage() {
       )}
 
       {/* Footer Link */}
-      <div className="text-center pt-3 border-t border-[var(--neo-shadow-dark)]/25 text-xs text-[var(--neo-text-3)]">
-        Already have a library account?{' '}
-        <Link href="/login" className="font-bold text-[var(--neo-accent)] hover:underline ml-1">
+      <div className="text-center pt-3 border-t border-[var(--neo-shadow-dark)]/25 text-xs text-[var(--ink-500)]">
+        Already have a library account?{" "}
+        <Link
+          href="/login"
+          className="font-bold text-[var(--gold-600)] hover:underline ml-1"
+        >
           Sign in here
         </Link>
       </div>

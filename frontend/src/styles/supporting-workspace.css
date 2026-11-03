@@ -1,0 +1,23 @@
+.support-record-button { text-align:left; font-weight:650; color:var(--ink-900); cursor:pointer; text-decoration:underline; text-decoration-color:var(--ink-300); text-underline-offset:4px; }
+.support-subline { display:block; margin-top:6px; font-size:12px; color:var(--ink-500); }
+.support-mono { font-family:var(--font-mono); font-size:12px; overflow-wrap:anywhere; }
+.support-facts { display:grid; grid-template-columns:minmax(90px,.65fr) minmax(0,1fr); gap:14px 18px; margin:20px 0; }
+.support-facts dt { color:var(--ink-500); font-size:13px; }
+.support-facts dd { margin:0; overflow-wrap:anywhere; font-size:13px; }
+.support-json { padding:16px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; box-shadow:var(--neo-inset); border-radius:10px; max-height:480px; overflow:auto; }
+.support-form { display:grid; gap:20px; padding:20px; }
+.support-check { display:flex; align-items:center; gap:12px; font-size:13px; }
+.support-check input { accent-color:var(--gold-600); width:18px; height:18px; }
+.support-textarea { width:100%; min-height:100px; padding:12px; border:0; background:var(--neo-bg); box-shadow:var(--neo-inset); border-radius:10px; font:inherit; }
+.support-textarea:focus-visible { outline:2px solid var(--gold-600); outline-offset:3px; }
+.support-avatar { width:76px; height:76px; object-fit:cover; border-radius:50%; box-shadow:var(--neo-raised-sm); }
+.support-receipt { padding:20px; box-shadow:var(--neo-inset); border-radius:12px; }
+.support-workflow { display:flex; flex-wrap:wrap; gap:24px; padding:18px 0; color:var(--ink-700); font-size:13px; }
+.support-workflow strong { font-family:var(--font-mono); margin-right:8px; color:var(--gold-600); }
+.ws-grid-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.support-dialog { border:0; padding:0; background:transparent; max-width:min(720px,calc(100vw - 32px)); width:100%; margin:auto; }
+.support-dialog::backdrop { background:rgba(28,25,18,.35); }
+.support-dialog .ws-panel { max-height:calc(100vh - 32px); overflow:auto; }
+.support-patron-results { display:flex; flex-wrap:wrap; gap:8px; padding-top:8px; }
+.support-shelf .animate-fade-in { animation:none; }
+@media (max-width:640px) { .support-facts { grid-template-columns:1fr; gap:6px; } .support-facts dd { margin-bottom:10px; } .support-form { padding:14px; } .ws-grid-two { grid-template-columns:1fr; } }

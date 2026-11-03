@@ -9,6 +9,8 @@ const Notification = require('./Notification');
 const Review = require('./Review');
 const AuditLog = require('./AuditLog');
 const ShelfAudit = require('./ShelfAudit');
+const Acquisition = require('./Acquisition');
+const ReportView = require('./ReportView');
 
 module.exports = {
   User,
@@ -22,4 +24,6 @@ module.exports = {
   Review,
   AuditLog,
   ShelfAudit,
+  Acquisition,
+  ReportView,
 };

@@ -130,19 +130,13 @@ const config: Config = {
         "neo-3": "var(--neo-text-3)",
       },
       fontFamily: {
-        sans: [
-          "Inter",
-          "system-ui",
-          "-apple-system",
-          "Segoe UI",
-          "Roboto",
-          "sans-serif",
-        ],
-        serif: ['"Source Serif 4"', "Georgia", "serif"],
+        sans: ["var(--font-sans)"],
+        serif: ["var(--font-serif)"],
+        mono: ["var(--font-mono)"],
         /* LEGACY alias — headings and display numbers are serif per the DS, so
            existing `font-display` usages already resolve correctly. Replace with
            `font-serif` as screens migrate. */
-        display: ['"Source Serif 4"', "Georgia", "serif"],
+        display: ["var(--font-serif)"],
       },
       keyframes: {
         fadeIn: {

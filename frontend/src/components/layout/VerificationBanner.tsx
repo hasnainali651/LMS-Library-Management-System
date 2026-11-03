@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, ShieldAlert, Send, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { Icon } from '@/components/ui/Icon';
 import { useAuthStore } from '@/store/authStore';
 import { api } from '@/lib/api';
 import { Button } from '@/components/ui/Button';
@@ -52,9 +52,9 @@ export const VerificationBanner: React.FC = () => {
     <div className="w-full flex flex-col gap-2 px-4 sm:px-6 md:px-8 pt-3">
       {/* Staff Approval Pending Banner */}
       {isStaffUnapproved && (
-        <div className="w-full p-3.5 rounded-[var(--neo-r-md)] bg-amber-500/10 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div className="w-full p-3.5 rounded-[var(--neo-r-md)] bg-[var(--amber-100)] text-xs text-[var(--amber-600)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 [box-shadow:var(--neo-raised-sm)]">
           <div className="flex items-start sm:items-center gap-2.5">
-            <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
+            <Icon name="shield-alert" className="w-4 h-4 text-[var(--amber-600)] shrink-0 mt-0.5 sm:mt-0" />
             <span>
               <strong className="font-semibold">Staff Credentials Pending Approval:</strong> Your account is registered as a librarian. Circulation desk operations and book catalog edits remain restricted until an administrator verifies your staff profile.
             </span>
@@ -64,9 +64,9 @@ export const VerificationBanner: React.FC = () => {
 
       {/* Email Verification Required Banner */}
       {isEmailUnverified && (
-        <div className="w-full p-3.5 rounded-[var(--neo-r-md)] bg-rose-500/10 border border-rose-500/30 text-xs text-rose-900 dark:text-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div className="w-full p-3.5 rounded-[var(--neo-r-md)] bg-[var(--rose-100)] text-xs text-[var(--rose-500)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 [box-shadow:var(--neo-raised-sm)]">
           <div className="flex items-start sm:items-center gap-2.5">
-            <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5 sm:mt-0" />
+            <Icon name="warning" className="w-4 h-4 text-[var(--rose-500)] shrink-0 mt-0.5 sm:mt-0" />
             <span>
               <strong className="font-semibold">Email Verification Required:</strong> Please verify your email (<span className="font-mono">{user.email}</span>). Book borrowing, hold reservations, and loan renewals are restricted until verified.
             </span>
@@ -74,8 +74,8 @@ export const VerificationBanner: React.FC = () => {
 
           <div className="shrink-0 flex items-center gap-2">
             {resendSuccess ? (
-              <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold text-xs">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+              <span className="flex items-center gap-1.5 text-[var(--forest-600)] font-semibold text-xs">
+                <Icon name="check-circle" className="w-3.5 h-3.5" />
                 <span>Verification Sent</span>
               </span>
             ) : (
@@ -85,7 +85,7 @@ export const VerificationBanner: React.FC = () => {
                 onClick={handleResend}
                 isLoading={isResending}
                 disabled={cooldown > 0}
-                leftIcon={<Send className="w-3 h-3" />}
+                leftIcon={<Icon name="send" className="w-3 h-3" />}
                 className="h-8 text-xs py-1 px-3 whitespace-nowrap"
               >
                 {cooldown > 0 ? `Wait ${cooldown}s` : 'Resend Verification'}

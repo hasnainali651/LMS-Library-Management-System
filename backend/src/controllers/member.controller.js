@@ -45,7 +45,8 @@ const getMembers = asyncHandler(async (req, res) => {
   }
 
   if (search) {
-    const s = search.trim();
+    if (typeof search !== 'string' || search.length > 100) throw new ApiError(400, 'Search must be at most 100 characters.');
+    const s = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     query.$or = [
       { name: { $regex: s, $options: 'i' } },
       { email: { $regex: s, $options: 'i' } },
@@ -55,13 +56,20 @@ const getMembers = asyncHandler(async (req, res) => {
 
   const options = {
     page: Math.max(1, parseInt(page, 10)),
-    limit: Math.max(1, parseInt(limit, 10)),
+    limit: Math.min(100, Math.max(1, parseInt(limit, 10) || 20)),
     sort: { createdAt: -1 },
     select: '-password',
     lean: true,
   };
 
   const result = await User.paginate(query, options);
+
+  const loanCounts = await Transaction.aggregate([
+    { $match: { member: { $in: result.docs.map(member => member._id) }, status: { $in: ['active', 'overdue'] } } },
+    { $group: { _id: '$member', count: { $sum: 1 } } },
+  ]);
+  const counts = new Map(loanCounts.map(item => [String(item._id), item.count]));
+  result.docs = result.docs.map(member => ({ ...member, booksCurrentlyBorrowed: counts.get(String(member._id)) || 0 }));
 
   return res.status(200).json(
     new ApiResponse(200, result, 'Members list retrieved successfully.')

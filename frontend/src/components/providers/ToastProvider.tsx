@@ -4,18 +4,7 @@ import React from 'react';
 import toast, { Toaster, Toast } from 'react-hot-toast';
 import Link from 'next/link';
 import Image from 'next/image';
-import {
-  BookOpen,
-  Calendar,
-  AlertCircle,
-  Clock,
-  X,
-  CheckCircle2,
-  DollarSign,
-  User,
-  ArrowRight,
-  Sparkles,
-} from 'lucide-react';
+import { Icon } from '@/components/ui/Icon';
 
 /* ─── Interfaces ─── */
 
@@ -72,12 +61,12 @@ export const BookIssuedToast: React.FC<BookIssuedToastProps> = ({ t, transaction
 
   return (
     <div
-      className={`max-w-md w-full bg-slate-900/95 backdrop-blur-xl border border-emerald-500/30 shadow-2xl shadow-emerald-950/40 rounded-2xl p-4 transition-all duration-300 pointer-events-auto ${t.visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95'
+      className={`neo-card max-w-md w-full rounded-[var(--radius-lg)] [box-shadow:var(--shadow-md)] p-4 transition-all duration-300 pointer-events-auto ${t.visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95'
         }`}
     >
       <div className="flex items-start gap-3.5">
         {/* Cover thumbnail / fallback */}
-        <div className="relative flex-shrink-0 w-12 h-16 rounded-lg overflow-hidden border border-emerald-500/20 bg-emerald-950/40 flex items-center justify-center shadow-inner">
+        <div className="relative flex-shrink-0 w-12 h-16 rounded-[var(--radius-sm)] overflow-hidden bg-[var(--forest-100)] flex items-center justify-center [box-shadow:var(--neo-inset-sm)]">
           {book?.coverImage ? (
             <Image
               src={book.coverImage}
@@ -88,8 +77,8 @@ export const BookIssuedToast: React.FC<BookIssuedToastProps> = ({ t, transaction
               unoptimized
             />
           ) : (
-            <div className="flex flex-col items-center justify-center p-1 text-emerald-400">
-              <BookOpen className="w-6 h-6 stroke-[1.5]" />
+            <div className="flex flex-col items-center justify-center p-1 text-[var(--forest-600)]">
+              <Icon name="book-open" className="w-6 h-6 stroke-[1.5]" />
             </div>
           )}
         </div>
@@ -97,27 +86,27 @@ export const BookIssuedToast: React.FC<BookIssuedToastProps> = ({ t, transaction
         {/* Details */}
         <div className="flex-1 min-w-0 pr-1">
           <div className="flex items-center gap-1.5 mb-1">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <CheckCircle2 className="w-3 h-3" /> Book Issued
+            <span className="badge badge-success">
+              <Icon name="check-circle" className="w-3 h-3" /> Book Issued
             </span>
-            <span className="text-[11px] text-[#94a3b8] font-mono">
+            <span className="text-[12px] text-[var(--ink-500)] font-mono">
               Due {dueDateStr}
             </span>
           </div>
 
-          <h4 className="text-sm font-semibold text-slate-100 truncate">
+          <h4 className="text-[15px] font-semibold text-[var(--ink-900)] truncate">
             {book?.title || 'Book Issued'}
           </h4>
 
-          <div className="flex items-center gap-2 mt-1.5 text-xs text-[#cbd5e1]">
-            <span className="flex items-center gap-1 text-[#94a3b8]">
-              <User className="w-3.5 h-3.5 text-slate-500" />
-              <strong className="text-slate-200 font-medium">
+          <div className="flex items-center gap-2 mt-1.5 text-xs text-[var(--ink-500)]">
+            <span className="flex items-center gap-1 text-[var(--ink-500)]">
+              <Icon name="user" className="w-3.5 h-3.5 text-[var(--ink-500)]" />
+              <strong className="text-[var(--ink-900)] font-medium">
                 {member?.name || 'Member'}
               </strong>
             </span>
             {member?.memberId && (
-              <span className="text-[11px] px-1.5 py-0.2 rounded bg-slate-800 text-[#94a3b8] font-mono">
+              <span className="text-[12px] px-1.5 py-0.5 rounded-[var(--radius-sm)] [box-shadow:var(--neo-flat)] text-[var(--ink-500)] font-mono">
                 {member.memberId}
               </span>
             )}
@@ -128,9 +117,9 @@ export const BookIssuedToast: React.FC<BookIssuedToastProps> = ({ t, transaction
         <button
           onClick={() => toast.dismiss(t.id)}
           aria-label="Dismiss notification"
-          className="p-1 rounded-lg text-[#94a3b8] hover:text-slate-200 hover:bg-slate-800/80 transition-colors"
+          className="p-1 rounded-[var(--radius-sm)] text-[var(--ink-500)] hover:text-[var(--ink-900)] hover:[box-shadow:var(--neo-flat)] transition-colors"
         >
-          <X className="w-4 h-4" />
+          <Icon name="close" className="w-4 h-4" />
         </button>
       </div>
     </div>
@@ -149,42 +138,42 @@ export const FineAddedToast: React.FC<FineAddedToastProps> = ({
 }) => {
   return (
     <div
-      className={`max-w-md w-full bg-slate-900/95 backdrop-blur-xl border border-rose-500/35 shadow-2xl shadow-rose-950/40 rounded-2xl p-4 transition-all duration-300 pointer-events-auto ${t.visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95'
+      className={`neo-card max-w-md w-full rounded-[var(--radius-lg)] [box-shadow:var(--shadow-md)] p-4 transition-all duration-300 pointer-events-auto ${t.visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95'
         }`}
     >
       <div className="flex items-start gap-3.5">
         {/* Red icon container */}
-        <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shadow-inner">
-          <AlertCircle className="w-6 h-6" />
+        <div className="flex-shrink-0 w-11 h-11 rounded-[var(--radius-md)] bg-[var(--rose-100)] flex items-center justify-center text-[var(--rose-500)] [box-shadow:var(--neo-inset-sm)]">
+          <Icon name="alert" className="w-6 h-6" />
         </div>
 
         {/* Content */}
         <div className="flex-1 min-w-0 pr-1">
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-rose-500/15 text-rose-400 border border-rose-500/30">
+            <span className="badge badge-danger">
               Fine Incurred
             </span>
             {reason && (
-              <span className="text-[11px] text-[#94a3b8] truncate">
+              <span className="text-[12px] text-[var(--ink-500)] truncate">
                 {reason}
               </span>
             )}
           </div>
 
           <div className="flex items-baseline gap-2 mt-0.5">
-            <span className="text-lg font-bold font-mono text-rose-400 tracking-tight">
+            <span className="text-[19px] font-bold font-mono text-[var(--rose-500)] tracking-tight">
               +PKR {Number(amount).toLocaleString()}
             </span>
             {newBalance !== undefined && (
-              <span className="text-xs text-[#94a3b8] font-mono">
+              <span className="text-xs text-[var(--ink-500)] font-mono">
                 (Total: PKR {Number(newBalance).toLocaleString()})
               </span>
             )}
           </div>
 
           {bookTitle && (
-            <p className="text-xs text-[#cbd5e1] truncate mt-1">
-              For: <span className="text-slate-100 font-medium">&quot;{bookTitle}&quot;</span>
+            <p className="text-xs text-[var(--ink-500)] truncate mt-1">
+              For: <span className="text-[var(--ink-900)] font-medium">&quot;{bookTitle}&quot;</span>
             </p>
           )}
 
@@ -192,10 +181,10 @@ export const FineAddedToast: React.FC<FineAddedToastProps> = ({
             <Link
               href="/dashboard/fines"
               onClick={() => toast.dismiss(t.id)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--rose-500)] hover:underline transition-colors"
             >
               <span>View fine breakdown</span>
-              <ArrowRight className="w-3 h-3" />
+              <Icon name="arrow-right" className="w-3 h-3" />
             </Link>
           </div>
         </div>
@@ -204,9 +193,9 @@ export const FineAddedToast: React.FC<FineAddedToastProps> = ({
         <button
           onClick={() => toast.dismiss(t.id)}
           aria-label="Dismiss fine alert"
-          className="p-1 rounded-lg text-[#94a3b8] hover:text-slate-200 hover:bg-slate-800/80 transition-colors"
+          className="p-1 rounded-[var(--radius-sm)] text-[var(--ink-500)] hover:text-[var(--ink-900)] hover:[box-shadow:var(--neo-flat)] transition-colors"
         >
-          <X className="w-4 h-4" />
+          <Icon name="close" className="w-4 h-4" />
         </button>
       </div>
     </div>
@@ -234,12 +223,12 @@ export const ReservationReadyToast: React.FC<ReservationReadyToastProps> = ({
 
   return (
     <div
-      className={`max-w-md w-full bg-slate-900/95 backdrop-blur-xl border border-amber-500/40 shadow-2xl shadow-amber-950/40 rounded-2xl p-4 transition-all duration-300 pointer-events-auto ${t.visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95'
+      className={`neo-card max-w-md w-full rounded-[var(--radius-lg)] [box-shadow:var(--shadow-md)] p-4 transition-all duration-300 pointer-events-auto ${t.visible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-2 scale-95'
         }`}
     >
       <div className="flex items-start gap-3.5">
         {/* Cover / Icon */}
-        <div className="relative flex-shrink-0 w-12 h-16 rounded-lg overflow-hidden border border-amber-500/30 bg-amber-950/40 flex items-center justify-center shadow-inner">
+        <div className="relative flex-shrink-0 w-12 h-16 rounded-[var(--radius-sm)] overflow-hidden bg-[var(--amber-100)] flex items-center justify-center [box-shadow:var(--neo-inset-sm)]">
           {coverImage ? (
             <Image
               src={coverImage}
@@ -250,8 +239,8 @@ export const ReservationReadyToast: React.FC<ReservationReadyToastProps> = ({
               unoptimized
             />
           ) : (
-            <div className="flex flex-col items-center justify-center p-1 text-amber-400">
-              <Sparkles className="w-6 h-6 stroke-[1.5]" />
+            <div className="flex flex-col items-center justify-center p-1 text-[var(--amber-600)]">
+              <Icon name="sparkle" className="w-6 h-6 stroke-[1.5]" />
             </div>
           )}
         </div>
@@ -259,17 +248,17 @@ export const ReservationReadyToast: React.FC<ReservationReadyToastProps> = ({
         {/* Content */}
         <div className="flex-1 min-w-0 pr-1">
           <div className="flex items-center gap-1.5 mb-1">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              <Sparkles className="w-3 h-3 text-amber-400" /> Ready for Pickup!
+            <span className="badge badge-warning">
+              <Icon name="sparkle" className="w-3 h-3 text-[var(--amber-600)]" /> Ready for Pickup!
             </span>
           </div>
 
-          <h4 className="text-sm font-bold text-slate-100 truncate">
+          <h4 className="text-[15px] font-bold text-[var(--ink-900)] truncate">
             {bookTitle}
           </h4>
 
-          <div className="flex items-center gap-1.5 mt-1.5 text-xs text-amber-300/90 font-mono">
-            <Clock className="w-3.5 h-3.5 text-amber-400" />
+          <div className="flex items-center gap-1.5 mt-1.5 text-xs text-[var(--amber-600)] font-mono">
+            <Icon name="clock" className="w-3.5 h-3.5 text-[var(--amber-600)]" />
             <span>Holds until {expiryFormatted}</span>
           </div>
 
@@ -277,10 +266,10 @@ export const ReservationReadyToast: React.FC<ReservationReadyToastProps> = ({
             <Link
               href="/dashboard/reservations"
               onClick={() => toast.dismiss(t.id)}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors shadow-sm"
+              className="btn btn-primary"
             >
               <span>Pickup Now</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <Icon name="arrow-right" className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
@@ -289,9 +278,9 @@ export const ReservationReadyToast: React.FC<ReservationReadyToastProps> = ({
         <button
           onClick={() => toast.dismiss(t.id)}
           aria-label="Dismiss reservation alert"
-          className="p-1 rounded-lg text-[#94a3b8] hover:text-slate-200 hover:bg-slate-800/80 transition-colors"
+          className="p-1 rounded-[var(--radius-sm)] text-[var(--ink-500)] hover:text-[var(--ink-900)] hover:[box-shadow:var(--neo-flat)] transition-colors"
         >
-          <X className="w-4 h-4" />
+          <Icon name="close" className="w-4 h-4" />
         </button>
       </div>
     </div>

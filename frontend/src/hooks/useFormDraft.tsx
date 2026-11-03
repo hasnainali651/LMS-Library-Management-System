@@ -1,10 +1,15 @@
-'use client';
+"use client";
 
-import React, { useCallback, useEffect, useRef } from 'react';
-import { createPortal } from 'react-dom';
-import toast from 'react-hot-toast';
-import { FieldValues, UseFormGetValues, UseFormReset, UseFormWatch } from 'react-hook-form';
-import { useAuthStore } from '@/store/authStore';
+import React, { useCallback, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import toast from "react-hot-toast";
+import {
+  FieldValues,
+  UseFormGetValues,
+  UseFormReset,
+  UseFormWatch,
+} from "react-hook-form";
+import { useAuthStore } from "@/store/authStore";
 
 interface DraftOptions<T extends object> {
   formId: string;
@@ -15,29 +20,45 @@ interface DraftOptions<T extends object> {
   label?: string;
 }
 
-const secretField = /password|passwd|token|secret|cardnumber|card_number|cvv|cvc|file/i;
+const secretField =
+  /password|passwd|token|secret|cardnumber|card_number|cvv|cvc|file/i;
 
-function pickFields<T extends object>(values: unknown, fields: readonly (keyof T & string)[]): Partial<T> {
-  if (!values || typeof values !== 'object' || Array.isArray(values)) return {};
+function pickFields<T extends object>(
+  values: unknown,
+  fields: readonly (keyof T & string)[],
+): Partial<T> {
+  if (!values || typeof values !== "object" || Array.isArray(values)) return {};
   const result: Record<string, unknown> = {};
   for (const field of fields) {
-    if (secretField.test(field) || !Object.prototype.hasOwnProperty.call(values, field)) continue;
+    if (
+      secretField.test(field) ||
+      !Object.prototype.hasOwnProperty.call(values, field)
+    )
+      continue;
     const value = (values as Record<string, unknown>)[field];
-    if (typeof value === 'string' && !/^(blob:|data:)/i.test(value)) result[field] = value;
-    if (typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value))) result[field] = value;
+    if (typeof value === "string" && !/^(blob:|data:)/i.test(value))
+      result[field] = value;
+    if (
+      typeof value === "boolean" ||
+      (typeof value === "number" && Number.isFinite(value))
+    )
+      result[field] = value;
   }
   return result as Partial<T>;
 }
 
-function useDraftStorage<T extends object>(options: DraftOptions<T> & {
-  getValues: () => T;
-  onRestore: (values: Partial<T>) => void;
-}) {
+function useDraftStorage<T extends object>(
+  options: DraftOptions<T> & {
+    getValues: () => T;
+    onRestore: (values: Partial<T>) => void;
+  },
+) {
   const userId = useAuthStore((state) => state.user?._id);
-  const owner = options.anonymous ? 'anonymous' : userId;
-  const key = owner && options.enabled !== false
-    ? `lms:form-draft:v1:${JSON.stringify([owner, options.formId, options.entityId ?? 'new'])}`
-    : null;
+  const owner = options.anonymous ? "anonymous" : userId;
+  const key =
+    owner && options.enabled !== false
+      ? `lms:form-draft:v1:${JSON.stringify([owner, options.formId, options.entityId ?? "new"])}`
+      : null;
   const latest = useRef(options);
   useEffect(() => {
     latest.current = options;
@@ -52,27 +73,41 @@ function useDraftStorage<T extends object>(options: DraftOptions<T> & {
     cleared: boolean;
   } | null>(null);
 
-  const serialize = useCallback((values: unknown) => JSON.stringify(pickFields(values, latest.current.fields)), []);
-  const save = useCallback((values: unknown) => {
-    const current = session.current;
-    if (!current || current.key !== key || current.pending) return;
-    const data = serialize(values);
-    if (current.cleared && data === current.baseline) return;
-    current.cleared = false;
-    if (current.timer) clearTimeout(current.timer);
-    current.queued = data;
-    current.timer = setTimeout(() => {
-      try {
-        if (data !== current.baseline) sessionStorage.setItem(current.key, data);
-        else sessionStorage.removeItem(current.key);
-      } catch { /* Storage may be disabled or full. */ }
-      current.queued = null;
-    }, 400);
-  }, [key, serialize]);
+  const serialize = useCallback(
+    (values: unknown) =>
+      JSON.stringify(pickFields(values, latest.current.fields)),
+    [],
+  );
+  const save = useCallback(
+    (values: unknown) => {
+      const current = session.current;
+      if (!current || current.key !== key || current.pending) return;
+      const data = serialize(values);
+      if (current.cleared && data === current.baseline) return;
+      current.cleared = false;
+      if (current.timer) clearTimeout(current.timer);
+      current.queued = data;
+      current.timer = setTimeout(() => {
+        try {
+          if (data !== current.baseline)
+            sessionStorage.setItem(current.key, data);
+          else sessionStorage.removeItem(current.key);
+        } catch {
+          /* Storage may be disabled or full. */
+        }
+        current.queued = null;
+      }, 400);
+    },
+    [key, serialize],
+  );
 
   const clearDraft = useCallback(() => {
     if (key) {
-      try { sessionStorage.removeItem(key); } catch { /* Storage may be unavailable. */ }
+      try {
+        sessionStorage.removeItem(key);
+      } catch {
+        /* Storage may be unavailable. */
+      }
     }
     const current = session.current;
     if (!current || current.key !== key) return;
@@ -105,7 +140,11 @@ function useDraftStorage<T extends object>(options: DraftOptions<T> & {
         }
       }
     } catch {
-      try { sessionStorage.removeItem(key); } catch { /* Storage may be unavailable. */ }
+      try {
+        sessionStorage.removeItem(key);
+      } catch {
+        /* Storage may be unavailable. */
+      }
     }
     if (stored) {
       const draft = stored;
@@ -114,47 +153,78 @@ function useDraftStorage<T extends object>(options: DraftOptions<T> & {
         if (session.current !== current) return;
         if (restore) latest.current.onRestore(draft);
         else {
-          try { sessionStorage.removeItem(key); } catch { /* Storage may be unavailable. */ }
+          try {
+            sessionStorage.removeItem(key);
+          } catch {
+            /* Storage may be unavailable. */
+          }
         }
         current.pending = false;
         if (current.toastId) toast.remove(current.toastId);
         if (restore) {
           // A still-mounted tab may already display these unsaved values.
-          current.baseline = '';
+          current.baseline = "";
           save({ ...latest.current.getValues(), ...draft });
         } else {
           current.baseline = serialize(latest.current.getValues());
         }
       };
-      current.toastId = toast.custom(() => {
-        const dialog = document.querySelector('[role="dialog"][data-state="open"]');
-        const prompt = (
-          <div role="status" className={`${dialog ? 'fixed right-4 top-4 z-[100] ' : ''}pointer-events-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-lg text-sm text-slate-900 dark:text-slate-100`}>
-            <p className="font-semibold">Restore your draft?</p>
-            {latest.current.label && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{latest.current.label}</p>}
-            <div className="mt-3 flex gap-2">
-              <button type="button" onClick={() => choose(true)} className="rounded-lg bg-primary-600 px-3 py-1.5 text-xs font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500">Restore</button>
-              <button type="button" onClick={() => choose(false)} className="rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-1.5 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500">Discard</button>
+      current.toastId = toast.custom(
+        () => {
+          const dialog = document.querySelector(
+            '[role="dialog"][data-state="open"]',
+          );
+          const prompt = (
+            <div
+              role="status"
+              className={`${dialog ? "fixed right-4 top-4 z-[100] " : ""}pointer-events-auto neo-card p-4 text-[13px] text-[var(--ink-900)]`}
+            >
+              <p className="font-semibold">Restore your draft?</p>
+              {latest.current.label && (
+                <p className="mt-1 text-xs text-[var(--ink-500)]">
+                  {latest.current.label}
+                </p>
+              )}
+              <div className="mt-3 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => choose(true)}
+                  className="btn btn-primary px-3 py-1.5 text-xs"
+                >
+                  Restore
+                </button>
+                <button
+                  type="button"
+                  onClick={() => choose(false)}
+                  className="btn btn-secondary px-3 py-1.5 text-xs"
+                >
+                  Discard
+                </button>
+              </div>
             </div>
-          </div>
-        );
-        return dialog ? createPortal(prompt, dialog) : prompt;
-      }, { duration: Infinity });
+          );
+          return dialog ? createPortal(prompt, dialog) : prompt;
+        },
+        { duration: Infinity },
+      );
     }
     const flush = () => {
       if (current.timer) clearTimeout(current.timer);
       if (!current.pending && !current.cleared && current.queued) {
         try {
-          if (current.queued !== current.baseline) sessionStorage.setItem(key, current.queued);
+          if (current.queued !== current.baseline)
+            sessionStorage.setItem(key, current.queued);
           else sessionStorage.removeItem(key);
-        } catch { /* Storage may be unavailable. */ }
+        } catch {
+          /* Storage may be unavailable. */
+        }
         current.queued = null;
       }
     };
-    window.addEventListener('pagehide', flush);
+    window.addEventListener("pagehide", flush);
     return () => {
       flush();
-      window.removeEventListener('pagehide', flush);
+      window.removeEventListener("pagehide", flush);
       if (current.toastId) toast.remove(current.toastId);
       if (session.current === current) session.current = null;
     };
@@ -163,11 +233,13 @@ function useDraftStorage<T extends object>(options: DraftOptions<T> & {
   return { clearDraft, save };
 }
 
-export function useFormDraft<T extends FieldValues>(options: DraftOptions<T> & {
-  watch: UseFormWatch<T>;
-  reset: UseFormReset<T>;
-  getValues: UseFormGetValues<T>;
-}) {
+export function useFormDraft<T extends FieldValues>(
+  options: DraftOptions<T> & {
+    watch: UseFormWatch<T>;
+    reset: UseFormReset<T>;
+    getValues: UseFormGetValues<T>;
+  },
+) {
   const { watch, reset, getValues } = options;
   const { clearDraft, save } = useDraftStorage<T>({
     ...options,
@@ -183,12 +255,17 @@ export function useFormDraft<T extends FieldValues>(options: DraftOptions<T> & {
   return { clearDraft };
 }
 
-export function useStateDraft<T extends object>(options: DraftOptions<T> & {
-  values: T;
-  onRestore: (values: Partial<T>) => void;
-}) {
-  const { clearDraft, save } = useDraftStorage<T>({ ...options, getValues: () => options.values });
-  const previous = useRef('');
+export function useStateDraft<T extends object>(
+  options: DraftOptions<T> & {
+    values: T;
+    onRestore: (values: Partial<T>) => void;
+  },
+) {
+  const { clearDraft, save } = useDraftStorage<T>({
+    ...options,
+    getValues: () => options.values,
+  });
+  const previous = useRef("");
   const data = JSON.stringify(pickFields(options.values, options.fields));
   useEffect(() => {
     if (previous.current !== data) save(options.values);

@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Search, WifiOff } from 'lucide-react';
+import { Icon } from '@/components/ui/Icon';
 import { Modal } from '@/components/ui/Modal';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -75,7 +75,7 @@ function NavigationProgress() {
   }, [clearTimers, finish]);
 
   return progress > 0 ? (
-    <div className="global-navigation-progress fixed inset-x-0 top-0 h-[3px] origin-left bg-accent-600 print:hidden" style={{ transform: `scaleX(${progress})` }} role="progressbar" aria-label="Loading page" />
+    <div className="global-navigation-progress fixed inset-x-0 top-0 h-[3px] origin-left bg-[var(--gold-600)] print:hidden" style={{ transform: `scaleX(${progress})` }} role="progressbar" aria-label="Loading page" />
   ) : null;
 }
 
@@ -169,8 +169,8 @@ export function GlobalExperience() {
     <>
       <Suspense fallback={null}><NavigationProgress /></Suspense>
       {offline && (
-        <div className="global-offline-banner fixed inset-x-0 top-0 flex h-10 items-center justify-center gap-2 bg-red-700 px-4 text-sm font-semibold text-white print:hidden" role="alert">
-          <WifiOff className="h-4 w-4" aria-hidden="true" />
+        <div className="global-offline-banner fixed inset-x-0 top-0 flex h-10 items-center justify-center gap-2 bg-[var(--rose-100)] px-4 text-[15px] font-semibold text-[var(--rose-500)] print:hidden" role="alert">
+          <Icon name="wifi-off" className="h-4 w-4" aria-hidden="true" />
           No internet connection
         </div>
       )}
@@ -183,7 +183,7 @@ export function GlobalExperience() {
         aria-expanded={open}
         className="global-search-trigger fixed bottom-24 cursor-pointer right-4 z-40 flex items-center rounded-full border border-[var(--neo-border-light)] bg-[var(--neo-card)] px-2.5 py-2.5 text-[var(--neo-accent)] [box-shadow:var(--neo-raised-lg)] hover:[box-shadow:var(--neo-raised)] active:[box-shadow:var(--neo-inset-sm)] active:translate-y-[1px] transition-all md:bottom-6 md:right-6 print:hidden"
       >
-        <Search className="h-6 w-6" aria-hidden="true" />
+        <Icon name="search" className="h-6 w-6" aria-hidden="true" />
       </button>
       <Modal open={open} onOpenChange={changeOpen} title="Search the library" description="Find a title or author. Press Enter for all results, or Tab to choose a book." maxWidth="lg" className="global-search-dialog max-h-[85dvh] overflow-y-auto print:hidden">
         <form onSubmit={event => {
@@ -192,26 +192,26 @@ export function GlobalExperience() {
           changeOpen(false);
           router.push(`/search?q=${encodeURIComponent(queryText)}`);
         }}>
-          <Input ref={inputRef} label="Title or author" type="search" autoComplete="off" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search books…" className="placeholder:text-slate-500 dark:placeholder:text-slate-400" aria-controls="global-search-results" />
+          <Input ref={inputRef} label="Title or author" type="search" autoComplete="off" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search books…" className="placeholder:text-[var(--ink-500)]" aria-controls="global-search-results" />
           <div id="global-search-results" className="mt-4" aria-busy={status === 'loading'}>
-            <p role="status" aria-live="polite" className="text-sm text-slate-600 dark:text-slate-300">
+            <p role="status" aria-live="polite" className="text-[15px] text-[var(--ink-500)]">
               {!queryText ? 'Start typing to search the catalog.' : status === 'loading' ? 'Searching…' : status === 'success' ? results.length ? `${results.length} suggestions found.` : 'No results. Try another title or author.' : ''}
             </p>
             {status === 'error' && (
               <div className="space-y-3">
-                <p role="alert" className="text-sm text-red-700 dark:text-red-300">{offline ? 'Search is unavailable while offline.' : 'Search could not load. Please try again.'}</p>
+                <p role="alert" className="text-[15px] text-[var(--rose-500)]">{offline ? 'Search is unavailable while offline.' : 'Search could not load. Please try again.'}</p>
                 <Button type="button" variant="secondary" size="sm" disabled={offline} onClick={() => setAttempt(value => value + 1)}>Retry search</Button>
               </div>
             )}
             {status === 'success' && results.length > 0 && (
-              <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
+              <ul className="mt-2 divide-y divide-[var(--neo-shadow-dark)]/25">
                 {results.map(book => (
                   <li key={book._id}>
                     <Link href={`/search/${encodeURIComponent(book._id)}`} onClick={(event: React.MouseEvent) => {
                       if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) changeOpen(false);
-                    }} className="block rounded-lg px-3 py-3 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 dark:hover:bg-slate-800">
-                      <span className="block break-words text-sm font-semibold text-slate-900 dark:text-slate-100">{book.title}</span>
-                      {book.authors?.length > 0 && <span className="block break-words text-xs text-slate-600 dark:text-slate-300">{book.authors.join(', ')}</span>}
+                    }} className="block rounded-[var(--radius-sm)] px-3 py-3 hover:[box-shadow:var(--neo-flat)]">
+                      <span className="block break-words text-[15px] font-semibold text-[var(--ink-900)]">{book.title}</span>
+                      {book.authors?.length > 0 && <span className="block break-words text-[13px] text-[var(--ink-500)]">{book.authors.join(', ')}</span>}
                     </Link>
                   </li>
                 ))}

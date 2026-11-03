@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
 import { Providers } from "@/components/providers/Providers";
 import { IconSprite } from "@/components/ui/Icon";

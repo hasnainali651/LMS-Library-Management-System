@@ -5,15 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useTrackedRouter as useRouter } from '@/hooks/useTrackedRouter';
-import {
-  Bell,
-  ChevronRight,
-  User as UserIcon,
-  LogOut,
-  Settings,
-  Shield,
-  ChevronDown,
-} from 'lucide-react';
+import { Icon } from '@/components/ui/Icon';
 import { useAuthStore } from '@/store/authStore';
 import { ROLE_LABELS, UserRole } from '@/lib/tokens';
 import { NotificationDrawer } from './NotificationDrawer';
@@ -58,7 +50,7 @@ export const TopNav: React.FC = () => {
   const role = (user?.role as UserRole) || 'student';
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] bg-[var(--neo-card)]/95 px-4 md:px-8 backdrop-blur-md [box-shadow:var(--neo-raised-sm)] transition-colors">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-[var(--neo-border-light)] bg-[var(--neo-card)]/95 px-4 md:px-8 backdrop-blur-md [box-shadow:var(--neo-raised-sm)] transition-colors">
       {/* Breadcrumbs Navigation */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[var(--neo-text-3)] font-medium">
         <Link
@@ -69,7 +61,7 @@ export const TopNav: React.FC = () => {
         </Link>
         {breadcrumbs.map((crumb) => (
           <React.Fragment key={crumb.href}>
-            <ChevronRight className="w-3.5 h-3.5 text-[var(--neo-text-3)] shrink-0 opacity-70" />
+            <Icon name="chevron-right" className="w-3.5 h-3.5 text-[var(--neo-text-3)] shrink-0 opacity-70" />
             {crumb.isLast ? (
               <span className="font-semibold text-[var(--neo-text)] truncate max-w-[160px]">
                 {crumb.label}
@@ -94,9 +86,9 @@ export const TopNav: React.FC = () => {
           className="relative p-2.5 cursor-pointer"
           aria-label={`View notifications (${unreadCount} unread)`}
         >
-          <Bell className="w-4 h-4" />
+          <Icon name="bell" className="w-4 h-4" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-[var(--neo-danger)] px-1 text-[10px] font-bold text-white shadow-sm ring-2 ring-[var(--neo-card)] tabular-nums">
+            <span className="absolute -top-1 -right-1 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-[var(--neo-danger)] px-1 text-[10px] font-bold text-white [box-shadow:var(--neo-raised-sm)] tabular-nums">
               {unreadCount > 99 ? '99+' : unreadCount}
             </span>
           )}
@@ -115,11 +107,11 @@ export const TopNav: React.FC = () => {
                 alt={user.name || 'User avatar'}
                 width={32}
                 height={32}
-                className="w-8 h-8 rounded-full object-cover shadow-sm ring-1 ring-[var(--neo-border-light)] dark:ring-[var(--neo-border-dark)]"
+                className="w-8 h-8 rounded-full object-cover [box-shadow:var(--neo-raised-sm)]"
                 unoptimized
               />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-[var(--neo-accent)] text-white font-bold text-xs flex items-center justify-center shadow-sm">
+              <div className="w-8 h-8 rounded-full bg-[var(--neo-accent)] text-[var(--ink-900)] font-bold text-xs flex items-center justify-center [box-shadow:var(--neo-raised-sm)]">
                 {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
               </div>
             )}
@@ -127,11 +119,11 @@ export const TopNav: React.FC = () => {
               <span className="text-xs font-bold text-[var(--neo-text)] line-clamp-1 max-w-[120px]">
                 {user?.name || 'Patron'}
               </span>
-              <span className="text-[10px] font-semibold text-[var(--neo-text-3)] uppercase tracking-wider">
+              <span className="text-[10px] font-semibold text-[var(--neo-text-3)]">
                 {ROLE_LABELS[role] || 'Member'}
               </span>
             </div>
-            <ChevronDown className="w-3.5 h-3.5 text-[var(--neo-text-3)] hidden md:block" />
+            <Icon name="chevron-down" className="w-3.5 h-3.5 text-[var(--neo-text-3)] hidden md:block" />
           </button>
 
           {/* Tactile Menu Dropdown */}
@@ -151,7 +143,7 @@ export const TopNav: React.FC = () => {
                 onClick={() => setUserDropdownOpen(false)}
                 className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-[var(--neo-text-2)] hover:text-[var(--neo-text)] hover:bg-[var(--neo-surface)] rounded-[var(--neo-r-sm)] transition-colors"
               >
-                <UserIcon className="w-3.5 h-3.5 text-[var(--neo-accent)]" />
+                <Icon name="user" className="w-3.5 h-3.5 text-[var(--neo-accent)]" />
                 Profile & ID Card
               </Link>
 
@@ -161,7 +153,7 @@ export const TopNav: React.FC = () => {
                   onClick={() => setUserDropdownOpen(false)}
                   className="flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-[var(--neo-text-2)] hover:text-[var(--neo-text)] hover:bg-[var(--neo-surface)] rounded-[var(--neo-r-sm)] transition-colors"
                 >
-                  <Settings className="w-3.5 h-3.5 text-[var(--neo-text-3)]" />
+                  <Icon name="settings" className="w-3.5 h-3.5 text-[var(--neo-text-3)]" />
                   Branch Settings
                 </Link>
               )}
@@ -172,7 +164,7 @@ export const TopNav: React.FC = () => {
                   onClick={handleLogout}
                   className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-[var(--neo-danger)] hover:bg-[var(--neo-danger-surface)] rounded-[var(--neo-r-sm)] transition-colors text-left"
                 >
-                  <LogOut className="w-3.5 h-3.5" />
+                  <Icon name="logout" className="w-3.5 h-3.5" />
                   Sign Out
                 </button>
               </div>

@@ -4,13 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  ChevronDown,
-  LayoutDashboard,
-  LogOut,
-  User as UserIcon,
-} from "lucide-react";
+import { Icon } from "@/components/ui/Icon";
 import { useAuthStore } from "@/store/authStore";
 import { Button } from "@/components/ui/Button";
 
@@ -40,7 +34,7 @@ export function PublicHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between bg-[var(--neo-card)]/90 px-4 backdrop-blur-md [box-shadow:var(--neo-raised-sm)] transition-colors sm:px-8">
+    <header className="sticky top-0 z-40 flex h-16 w-full items-center justify-between bg-[var(--neo-bg)] px-4 [box-shadow:var(--neo-raised-sm)] transition-colors sm:px-8">
       <Link
         href="/"
         className="group flex items-center gap-2.5"
@@ -57,10 +51,10 @@ export function PublicHeader() {
           />
         </div>
         <div className="hidden sm:block">
-          <span className="block font-display text-base font-bold tracking-tight text-[var(--neo-text)]">
+          <span className="block font-serif text-base font-bold tracking-tight text-[var(--neo-text)]">
             NextGen LMS
           </span>
-          <span className="block text-[10px] font-semibold uppercase tracking-wider text-[var(--neo-text-3)]">
+          <span className="block text-[10px] font-semibold text-[var(--neo-text-3)]">
             Community Circulation &amp; Catalog
           </span>
         </div>
@@ -73,7 +67,7 @@ export function PublicHeader() {
               <Button
                 variant="primary"
                 size="sm"
-                leftIcon={<LayoutDashboard className="h-3.5 w-3.5" />}
+                leftIcon={<Icon name="grid" className="h-3.5 w-3.5" />}
               >
                 Dashboard
               </Button>
@@ -85,7 +79,7 @@ export function PublicHeader() {
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-expanded={menuOpen}
                 aria-haspopup="menu"
-                className="flex cursor-pointer items-center gap-1.5 rounded-[var(--neo-r-sm)] p-1 pr-1 sm:gap-2 sm:pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neo-accent)]"
+                className="flex cursor-pointer items-center gap-1.5 rounded-[var(--neo-r-sm)] p-1 pr-1 sm:gap-2 sm:pr-2"
                 aria-label={`Open account menu for ${user.name}`}
               >
                 {user.avatar ? (
@@ -95,14 +89,14 @@ export function PublicHeader() {
                     width={36}
                     height={36}
                     unoptimized
-                    className="h-9 w-9 rounded-full object-cover ring-1 ring-[var(--neo-border-light)] dark:ring-[var(--neo-border-dark)]"
+                    className="h-9 w-9 rounded-full object-cover"
                   />
                 ) : (
                   <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--neo-accent)] text-sm font-bold text-white">
                     {user.name?.charAt(0).toUpperCase() || "U"}
                   </span>
                 )}
-                <ChevronDown className="hidden h-3.5 w-3.5 text-[var(--neo-text-3)] sm:block" />
+                <Icon name="chevron-down" className="hidden h-3.5 w-3.5 text-[var(--neo-text-3)] sm:block" />
               </button>
 
               {menuOpen && (
@@ -116,7 +110,7 @@ export function PublicHeader() {
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center gap-2.5 rounded-[var(--neo-r-sm)] px-3 py-2 text-xs font-semibold text-[var(--neo-text)] hover:bg-[var(--neo-surface)]"
                   >
-                    <LayoutDashboard className="h-3.5 w-3.5 text-[var(--neo-accent)]" />
+                    <Icon name="grid" className="h-3.5 w-3.5 text-[var(--neo-accent)]" />
                     Dashboard
                   </Link>
                   <Link
@@ -125,7 +119,7 @@ export function PublicHeader() {
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center gap-2.5 rounded-[var(--neo-r-sm)] px-3 py-2 text-xs font-medium text-[var(--neo-text-2)] hover:bg-[var(--neo-surface)]"
                   >
-                    <UserIcon className="h-3.5 w-3.5 text-[var(--neo-text-3)]" />
+                    <Icon name="user" className="h-3.5 w-3.5 text-[var(--neo-text-3)]" />
                     Profile
                   </Link>
                   <div className="mt-1 border-t border-[var(--neo-shadow-dark)]/25 pt-1">
@@ -135,7 +129,7 @@ export function PublicHeader() {
                       onClick={() => void handleLogout()}
                       className="flex w-full items-center gap-2.5 rounded-[var(--neo-r-sm)] px-3 py-2 text-left text-xs font-medium text-[var(--neo-danger)] hover:bg-[var(--neo-danger-surface)]"
                     >
-                      <LogOut className="h-3.5 w-3.5" />
+                      <Icon name="logout" className="h-3.5 w-3.5" />
                       Sign Out
                     </button>
                   </div>
@@ -154,7 +148,7 @@ export function PublicHeader() {
               <Button
                 variant="primary"
                 size="sm"
-                rightIcon={<ArrowRight className="h-3.5 w-3.5" />}
+                rightIcon={<Icon name="arrow-right" className="h-3.5 w-3.5" />}
                 className="hidden md:inline-flex"
               >
                 Explore Catalog

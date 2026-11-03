@@ -28,28 +28,28 @@ colors:
   sky-tint: "#DCE9EF"
 typography:
   display:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Fraunces Variable, Georgia, serif"
     fontSize: "36px"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "normal"
   headline:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Fraunces Variable, Georgia, serif"
     fontSize: "28px"
     fontWeight: 700
     lineHeight: 1.2
   title:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Fraunces Variable, Georgia, serif"
     fontSize: "19px"
     fontWeight: 600
     lineHeight: 1.3
   body:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Plus Jakarta Sans Variable, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "13px"
     fontWeight: 500
     lineHeight: 1.4
@@ -204,13 +204,21 @@ separate from the page, it gets a shadow (`--neo-raised`), not a lighter gray.
 
 ## 3. Typography
 
-**Display Font:** Source Serif 4 (with Georgia, serif)
-**Body Font:** Inter (with system-ui, -apple-system, Segoe UI, Roboto, sans-serif)
-**Label Font:** Inter — the same family as body, differentiated by weight, never by a third face.
+**Display Font:** Fraunces Variable (with Georgia, serif)
+**Body Font:** Plus Jakarta Sans Variable (with system-ui, -apple-system, Segoe UI, Roboto, sans-serif)
+**Label Font:** Plus Jakarta Sans — the same family as body, differentiated by weight.
+**Data Font:** JetBrains Mono, weight 500 (with Menlo, monospace), for ISBNs, call numbers and aligned data.
+
+Fonts are self-hosted through Fontsource imports in `src/app/layout.tsx` and
+served as same-origin Next.js assets with `font-display: swap`. Family stacks
+live in `src/styles/neo-tokens.css`; Tailwind's serif, sans, mono and legacy
+display utilities use those tokens. OFL licenses ship in `public/fonts/licenses/`.
+The middleware CSP restricts styles and fonts to this origin (with inline styles
+allowed); Google Fonts stylesheet and font hosts are not allowed.
 
 **Character:** A quiet institutional pairing on a hard contrast axis: a warm
-transitional serif carries every heading and every number a user reads as a fact,
-while a neutral grotesque handles the operational layer — nav, labels, table
+literary serif carries every heading and every number a user reads as a fact,
+while a geometric sans handles the operational layer — nav, labels, table
 cells, buttons. One serif is enough; one sans is enough. There is no display face
 in UI labels or data.
 
@@ -273,7 +281,7 @@ is prohibited — that is the old system, and it is gone.
 ### Buttons
 
 - **Shape:** gently curved (10px, `--radius-sm`); every variant carries the same base.
-- **Base:** inline-flex, 8px gap, 14px/600 Inter, `min-height: 44px` on coarse pointers and ≤767px viewports.
+- **Base:** inline-flex, 8px gap, 14px/600 Plus Jakarta Sans, `min-height: 44px` on coarse pointers and ≤767px viewports.
 - **Primary:** flat brass `#C9A227` with **archive-ink** text (`#1C1912`, 7.5:1) and a brass-tinted shadow pair; `11px 20px`. It is the one deliberate flat fill in a sea of neutral relief. Hover brightens via `filter: brightness(1.05)`; active presses to a single-sided inset; disabled drops to 45% opacity with no shadow.
 - **Secondary:** the same neutral relief as the base — `--neo-bg` with `--neo-raised-sm`, deepening to `--neo-raised` on hover, pressing to `--neo-inset` on active.
 - **Ghost:** transparent with no shadow at rest; on hover it gains the surface tone plus `--neo-flat`; on active it presses to `--neo-inset`. Copy is deep umber, promoted to archive ink on hover.
@@ -281,7 +289,7 @@ is prohibited — that is the old system, and it is gone.
 
 ### Chips
 
-- **Filter/toggle chips:** full-round, 13px/600 Inter, 7px 15px, `--neo-flat` at rest on the surface tone. **Active presses in** — `--neo-inset` plus brass text (`#A9841C`) — which is the system's whole selection metaphor in one control.
+- **Filter/toggle chips:** full-round, 13px/600 Plus Jakarta Sans, 7px 15px, `--neo-flat` at rest on the surface tone. **Active presses in** — `--neo-inset` plus brass text (`#A9841C`) — which is the system's whole selection metaphor in one control.
 - **Glass chips (photographic surfaces only):** full-round, 10.5px/500, near-black translucent fill (`rgba(20,18,14,0.36)`) with `blur(12px) saturate(140%)` and a 1px white-alpha border. Used for the book card's status chip, rating chip and genre tags.
 
 ### Cards / Containers
@@ -295,7 +303,7 @@ is prohibited — that is the old system, and it is gone.
 
 ### Inputs / Fields
 
-- **Style:** always inset (`--neo-inset`), never a border; 10px radius; `11px 15px`; 14px Inter at archive ink; label above at 13px/500 taupe, 6px gap.
+- **Style:** always inset (`--neo-inset`), never a border; 10px radius; `11px 15px`; 14px Plus Jakarta Sans at archive ink; label above at 13px/500 taupe, 6px gap.
 - **Focus:** the inset survives and a 2px brass ring is layered alongside it — `box-shadow: var(--neo-inset), 0 0 0 2px var(--gold-500)`. Focus never removes the relief.
 - **Error:** `[aria-invalid="true"]` or `.is-error` swaps the ring for a 2px rose ring and nothing else — no red border, no red fill.
 - **Disabled:** 45% opacity with the shadow removed, so it flattens into the page rather than merely dimming.
@@ -303,7 +311,7 @@ is prohibited — that is the old system, and it is gone.
 
 ### Navigation
 
-- **Style:** 14px/500 Inter at taupe, 10px 14px, 10px radius; a 18px sprite icon at currentColor with 12px gap.
+- **Style:** 14px/500 Plus Jakarta Sans at taupe, 10px 14px, 10px radius; a 18px sprite icon at currentColor with 12px gap.
 - **Default / Hover / Active:** transparent at rest → `--neo-flat` plus archive-ink on hover → `--neo-inset` plus burnished brass at 700 on active. The active item is pressed into the page, which is the neomorphic spelling of "you are here".
 - **Mobile:** the same recipe inside the drawer; tap targets meet the 44px floor.
 

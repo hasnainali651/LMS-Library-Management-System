@@ -11,7 +11,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen w-full flex flex-col justify-center items-center p-4 sm:p-6 md:p-8 bg-[var(--neo-bg)] text-[var(--neo-text)] relative select-none">
+    <div className="min-h-screen w-full flex flex-col justify-center items-center p-4 sm:p-6 md:p-8 bg-[var(--neo-bg)] text-[var(--ink-900)] relative select-none">
       {/* Brand Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
@@ -21,7 +21,7 @@ export default function AuthLayout({
       >
         <Link
           href="/"
-          className="inline-flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neo-accent)] rounded-[var(--neo-r-md)] p-2 transition-transform hover:scale-105"
+          className="inline-flex items-center gap-3 group focus-visible:outline-none focus-visible:[box-shadow:var(--neo-focus-ring)] rounded-[var(--radius-md)] p-2 transition-transform duration-200 hover:scale-105"
         >
           <div className="w-12 h-12 overflow-hidden shrink-0">
             <Image
@@ -34,11 +34,11 @@ export default function AuthLayout({
             />
           </div>
           <div className="text-left">
-            <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--neo-text)]">
+            <h1 className="font-serif text-[19px] sm:text-[28px] font-bold text-[var(--ink-900)]">
               NextGen LMS
             </h1>
-            <p className="text-[10px] font-bold text-[var(--neo-text-3)] uppercase tracking-widest">
-              Digital Patron & Staff Portal
+            <p className="text-[12px] font-medium text-[var(--ink-500)]">
+              Digital patron &amp; staff portal
             </p>
           </div>
         </Link>
@@ -51,7 +51,7 @@ export default function AuthLayout({
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 w-full max-w-md sm:max-w-lg"
       >
-        <div className="neo-card p-6 sm:p-9 rounded-[var(--neo-r-xl)] [box-shadow:var(--neo-raised-lg)] border border-[var(--neo-border-light)] dark:border-[var(--neo-border-dark)] text-[var(--neo-text)]">
+        <div className="neo-card p-6 sm:p-9 rounded-[var(--radius-lg)] [box-shadow:var(--neo-raised-lg)] text-[var(--ink-900)]">
           {children}
         </div>
       </motion.div>
@@ -61,7 +61,7 @@ export default function AuthLayout({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2, duration: 0.3 }}
-        className="relative z-10 mt-6 text-center text-xs text-[var(--neo-text-3)] font-medium"
+        className="relative z-10 mt-6 text-center text-[13px] text-[var(--ink-500)] font-medium"
       >
         &copy; {new Date().getFullYear()} NextGen LMS Community Library Services.
       </motion.div>

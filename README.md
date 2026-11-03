@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/nextgen_lms.webp" alt="NextGen LMS logo" width="180" />
+  <img src="frontend/public/nextgen_lms.png" alt="NextGen LMS logo" width="180" />
 </p>
 
 <h1 align="center">NextGen LMS</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="frontend/public/nextgen_lms.webp" alt="NextGen LMS brand mark" width="96" />
+  <img src="frontend/public/nextgen_lms.png" alt="NextGen LMS brand mark" width="96" />
 </p>
 
 NextGen LMS brings a library's catalog, circulation desk, and patron services into
@@ -18,18 +18,21 @@ staff get tools for circulation, reservations, members, fines, and reporting.
 
 ## What the app does
 
-- **Book discovery:** Browse and search the catalog, filter by category, and see
-  availability and shelf locations.
+- **Book discovery:** Search the catalog by title, author, ISBN, category, and
+  availability; browse advanced discovery views and similar-book recommendations.
+- **Catalog detail:** Review rich book records, book copies, shelf locations,
+  availability, reviews, and similar-title recommendations.
 - **Patron accounts:** Register, sign in, verify email, reset passwords, and
-  manage profile information.
+  manage profile information. Sessions support JWT refresh-token rotation and
+  role-based access.
 - **Circulation:** Track checkouts, returns, due dates, loan history, and
   overdue fines.
 - **Reservations:** Place and manage holds, follow waitlist position, and track
   pickup deadlines.
 - **Staff tools:** Manage books and members, process circulation, review fines
-  and overdue loans, and audit shelf inventory.
+  and overdue loans, audit shelf inventory, and manage acquisitions.
 - **Insights and administration:** View analytics, demand reports, audit logs,
-  and system status according to user role.
+  user workspaces, and system status according to user role.
 - **Live updates and automation:** Synchronize inventory events and run
   background tasks for notifications and overdue workflows.
 - **AI-assisted discovery:** Generate book summaries with a configured Gemini
@@ -39,12 +42,12 @@ staff get tools for circulation, reservations, members, fines, and reporting.
 
 | Area | Technologies |
 | --- | --- |
-| Frontend | Next.js App Router, React, TypeScript, Tailwind CSS |
+| Frontend | Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4 |
 | Backend | Node.js, Express |
 | Data | MongoDB, Mongoose |
 | Cache and background jobs | Redis, ioredis, Bull, node-cron |
 | Realtime | Socket.IO |
-| Authentication and validation | JWT, bcryptjs, express-validator |
+| Authentication and validation | JWT, bcryptjs, express-validator, NextAuth OAuth |
 | Media processing | Multer, Sharp |
 | Email and AI | Nodemailer, Google Gemini API |
 | Testing and local services | Jest, Supertest, Docker Compose |
@@ -130,9 +133,25 @@ The backend API health/readiness endpoint is available at
   summaries.
 - Do not use development credentials or local Docker settings in production.
 
+## Key routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Public home page and introduction |
+| `/search` | Catalog search and discovery |
+| `/categories` | Category browsing |
+| `/login`, `/register` | Authentication and account creation |
+| `/dashboard` | Role-aware member and staff workspace |
+| `/dashboard/my-books` | Patron loans and loan history |
+| `/dashboard/reservations` | Patron reservations and waitlist status |
+| `/dashboard/acquisitions` | Acquisition requests, approval, receipt, and shelving |
+| `/dashboard/circulation` | Librarian checkout and return workflows |
+| `/dashboard/shelf-audit` | Physical inventory and shelf auditing |
+| `/dashboard/analytics` | Circulation, demand, and inventory insights |
+| `/dashboard/audit-log` | Administrative audit records |
+
 ## Brand assets
 
-The brand mark is included in two formats:
+The current brand mark is available as a PNG:
 
-- WebP: [`frontend/public/nextgen_lms.webp`](frontend/public/nextgen_lms.webp)
-- PNG: [`frontend/public/nextgen_lms0.png`](frontend/public/nextgen_lms0.png)
+- [`frontend/public/nextgen_lms.png`](frontend/public/nextgen_lms.png)

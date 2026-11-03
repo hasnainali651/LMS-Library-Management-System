@@ -43,8 +43,9 @@ Drop this into the project's global stylesheet (e.g. `app/globals.css`) once, as
   --neo-inset:inset 4px 4px 9px var(--neo-dark),inset -4px -4px 9px var(--neo-light);
   --neo-flat:2px 2px 6px var(--neo-dark),-2px -2px 6px var(--neo-light);
 
-  --font-serif:'Source Serif 4',Georgia,serif;
-  --font-sans:'Inter',system-ui,sans-serif;
+  --font-serif:'Fraunces Variable',Georgia,serif;
+  --font-sans:'Plus Jakarta Sans Variable',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',Menlo,monospace;
 }
 ```
 
@@ -70,15 +71,18 @@ boxShadow: {
 },
 borderRadius: { 'neo-sm':'10px', 'neo-md':'16px', 'neo-lg':'24px' },
 fontFamily: {
-  serif: ['"Source Serif 4"', 'Georgia', 'serif'],
-  sans: ['Inter', 'system-ui', 'sans-serif'],
+  serif: ['var(--font-serif)'],
+  sans: ['var(--font-sans)'],
+  mono: ['var(--font-mono)'],
 },
 ```
 
 ## Typography
 
-- Headings / titles / display numbers → `font-serif` (Source Serif 4), weight 600–700. Book titles, page `<h1>`s, stat values.
-- Everything else (labels, body, nav, buttons, table cells) → `font-sans` (Inter).
+- Headings / titles / display numbers → `font-serif` (Fraunces), weight 600–700. Book titles, page `<h1>`s, stat values.
+- Labels, body, nav, buttons and table cells → `font-sans` (Plus Jakarta Sans).
+- ISBNs, call numbers and aligned data → `font-mono` (JetBrains Mono).
+- Self-host fonts through Fontsource imports in the root layout; never add a Google Fonts URL. Licenses ship in `frontend/public/fonts/licenses/`.
 - Scale: Display 36 / H1 28 / H2 19 / Body 15 / Caption 12–13. Don't invent in-between sizes.
 - Sentence case everywhere. No tracked-out ALL-CAPS labels.
 

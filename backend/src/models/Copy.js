@@ -32,7 +32,7 @@ const copySchema = new mongoose.Schema(
     status: {
       type: String,
       enum: {
-        values: ['available', 'issued', 'reserved', 'lost', 'damaged', 'in_repair', 'retired'],
+        values: ['processing', 'available', 'issued', 'reserved', 'lost', 'damaged', 'in_repair', 'retired'],
         message: '{VALUE} is not a valid copy status',
       },
       default: 'available',
@@ -56,6 +56,11 @@ const copySchema = new mongoose.Schema(
     addedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',
+    },
+    acquisition: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Acquisition',
+      index: true,
     },
   },
   {

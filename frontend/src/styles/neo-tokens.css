@@ -78,8 +78,10 @@
   --neo-inset-lg: inset 5px 5px 11px var(--neo-dark), inset -4px -4px 11px var(--neo-light);
 
   /* ── Type ─────────────────────────────────────────────────────────────── */
-  --font-serif: 'Source Serif 4', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Fontsource files are bundled and served from the app's own origin. */
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', Menlo, monospace;
 
   /* ════════════════════════════════════════════════════════════════════════
      APP COMPATIBILITY ALIASES — legacy names → DS values.

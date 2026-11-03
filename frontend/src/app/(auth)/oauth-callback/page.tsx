@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
-import { useAuthStore } from '@/store/authStore';
-import { Loader2, ShieldCheck } from 'lucide-react';
+import React, { useEffect, useRef } from "react";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useAuthStore } from "@/store/authStore";
+import { Icon } from "@/components/ui/Icon";
 
 /**
  * OAuth Callback Handler
@@ -23,11 +23,11 @@ export default function OAuthCallbackPage() {
 
   useEffect(() => {
     // Wait until NextAuth has resolved the session
-    if (status === 'loading') return;
+    if (status === "loading") return;
 
     // If no session (e.g. user cancelled), go back to login
-    if (status === 'unauthenticated' || !session?.user) {
-      router.replace('/login?error=OAuthCancelled');
+    if (status === "unauthenticated" || !session?.user) {
+      router.replace("/login?error=OAuthCancelled");
       return;
     }
 
@@ -43,23 +43,23 @@ export default function OAuthCallbackPage() {
       oauthId?: string;
     };
 
-    const provider = (user.provider ?? 'GOOGLE') as 'GOOGLE' | 'FACEBOOK';
+    const provider = (user.provider ?? "GOOGLE") as "GOOGLE" | "FACEBOOK";
 
     (async () => {
       const res = await oauthLogin({
         provider,
-        email: user.email ?? '',
-        name: user.name ?? '',
+        email: user.email ?? "",
+        name: user.name ?? "",
         avatar: user.image ?? undefined,
-        oauthId: user.oauthId ?? '',
+        oauthId: user.oauthId ?? "",
       });
 
       if (!res.success) {
         // Encode the error and send back to login
         router.replace(
           `/login?error=OAuthBackendError&message=${encodeURIComponent(
-            res.error ?? 'Authentication failed. Please try again.'
-          )}`
+            res.error ?? "Authentication failed. Please try again.",
+          )}`,
         );
         return;
       }
@@ -67,31 +67,34 @@ export default function OAuthCallbackPage() {
       if (res.requiresOnboarding && res.sessionId) {
         // New user — continue onboarding
         router.replace(
-          `/register?sessionId=${res.sessionId}&step=2&source=${provider}`
+          `/register?sessionId=${res.sessionId}&step=2&source=${provider}`,
         );
       } else {
         // Existing user — go straight to dashboard
-        router.replace('/dashboard');
+        router.replace("/dashboard");
       }
     })();
   }, [status, session, router, oauthLogin]);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[40vh] gap-6 py-12">
-      <div className="w-16 h-16 rounded-2xl bg-[var(--neo-accent)]/10 border border-[var(--neo-accent)]/25 flex items-center justify-center text-[var(--neo-accent)]">
-        <ShieldCheck className="w-8 h-8 stroke-[1.5]" />
+      <div className="w-16 h-16 rounded-[var(--radius-lg)] bg-[var(--gold-100)] flex items-center justify-center text-[var(--gold-600)]">
+        <Icon name="shield-check" className="w-8 h-8 stroke-[1.5]" />
       </div>
 
       <div className="text-center space-y-2">
-        <h2 className="font-display text-xl font-bold text-[var(--neo-text)]">
+        <h2 className="font-serif text-[19px] font-bold text-[var(--ink-900)]">
           Verifying your account…
         </h2>
-        <p className="text-xs text-[var(--neo-text-2)] max-w-xs mx-auto leading-relaxed">
+        <p className="text-[15px] text-[var(--ink-700)] max-w-xs mx-auto leading-relaxed">
           Securely connecting your identity. You will be redirected in a moment.
         </p>
       </div>
 
-      <Loader2 className="w-6 h-6 animate-spin text-[var(--neo-accent)]" />
+      <Icon
+        name="loader"
+        className="w-6 h-6 animate-spin text-[var(--gold-600)]"
+      />
     </div>
   );
 }

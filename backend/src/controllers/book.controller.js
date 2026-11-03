@@ -20,9 +20,17 @@ const getBooks = asyncHandler(async (req, res) => {
     author,
     available,
     sort,
+    search,
   } = req.query;
 
   const query = { isActive: true };
+
+  if (search) {
+    if (typeof search !== 'string' || search.length > 150) throw new ApiError(400, 'Search must be at most 150 characters.');
+    const pattern = new RegExp(search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    const copies = await Copy.find({ barcode: pattern }).select('book').limit(100).lean();
+    query.$or = [{ title: pattern }, { authors: pattern }, { isbn: pattern }, { _id: { $in: copies.map(copy => copy.book) } }];
+  }
 
   // Category filter
   if (category) {
@@ -69,7 +77,7 @@ const getBooks = asyncHandler(async (req, res) => {
 
   const options = {
     page: Math.max(1, parseInt(page, 10)),
-    limit: Math.max(1, parseInt(limit, 10)),
+    limit: Math.min(100, Math.max(1, parseInt(limit, 10) || 20)),
     sort: sortOption,
     lean: true,
   };

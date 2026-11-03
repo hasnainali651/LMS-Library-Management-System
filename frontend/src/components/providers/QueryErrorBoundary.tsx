@@ -5,7 +5,7 @@ import axios from 'axios';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { QueryErrorResetBoundary } from '@tanstack/react-query';
-import { BookOpen, Home, RotateCcw, ServerCrash, WifiOff } from 'lucide-react';
+import { Icon, type IconName } from '@/components/ui/Icon';
 import { Button } from '@/components/ui/Button';
 
 type ErrorKind = 'network' | 'server' | 'notFound';
@@ -18,21 +18,21 @@ function classifyError(error: unknown): ErrorKind {
   return 'server';
 }
 
-const errorContent = {
+const errorContent: Record<ErrorKind, { title: string; description: string; icon: IconName }> = {
   network: {
     title: 'Unable to connect',
     description: 'Check your internet connection, then try again. Your library will be here when you’re back online.',
-    icon: WifiOff,
+    icon: 'wifi-off',
   },
   server: {
     title: 'Something went wrong',
     description: 'We couldn’t load the library data. Please try again in a moment.',
-    icon: ServerCrash,
+    icon: 'server-crash',
   },
   notFound: {
     title: 'We couldn’t find that item',
     description: 'It may have been removed or the link may be out of date. Return to your dashboard or explore the library from home.',
-    icon: BookOpen,
+    icon: 'book-open',
   },
 };
 
@@ -69,24 +69,24 @@ class QueryBoundary extends React.Component<BoundaryProps, BoundaryState> {
     if (!this.state.hasError) return this.props.children;
 
     const kind = classifyError(this.state.error);
-    const { title, description, icon: Icon } = errorContent[kind];
-    const linkClassName = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-primary-700 hover:bg-primary-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-300 dark:hover:bg-primary-900/30';
+    const { title, description, icon } = errorContent[kind];
+    const linkClassName = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-[var(--radius-sm)] px-4 py-2 text-[15px] font-medium text-[var(--gold-600)] hover:bg-[var(--gold-100)]';
 
     return (
-      <section aria-labelledby="query-error-title" className="flex min-h-[60vh] items-center justify-center bg-slate-50 px-4 py-12 dark:bg-slate-950">
+      <section aria-labelledby="query-error-title" className="flex min-h-[60vh] items-center justify-center bg-[var(--neo-bg)] px-4 py-12">
         <div className="w-full max-w-lg text-center" role="alert">
-          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
-            <Icon className="h-8 w-8" aria-hidden="true" />
+          <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--gold-100)] text-[var(--gold-600)]">
+            <Icon name={icon} className="h-8 w-8" aria-hidden="true" />
           </div>
-          <h1 id="query-error-title" className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{title}</h1>
-          <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">{description}</p>
+          <h1 id="query-error-title" className="text-[28px] font-bold tracking-tight text-[var(--ink-900)]">{title}</h1>
+          <p className="mt-4 leading-relaxed text-[var(--ink-500)]">{description}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button type="button" onClick={this.reset} leftIcon={<RotateCcw className="h-4 w-4" aria-hidden="true" />}>
+            <Button type="button" onClick={this.reset} leftIcon={<Icon name="refresh" className="h-4 w-4" aria-hidden="true" />}>
               Try again
             </Button>
             <Link href="/dashboard" className={linkClassName}>Go to dashboard</Link>
             <Link href="/" className={linkClassName}>
-              <Home className="h-4 w-4" aria-hidden="true" /> Go home
+              <Icon name="home" className="h-4 w-4" aria-hidden="true" /> Go home
             </Link>
           </div>
         </div>
