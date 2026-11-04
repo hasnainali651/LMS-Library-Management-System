@@ -550,6 +550,64 @@ body:has(.global-offline-banner) .sticky.top-0 {
     white-space: normal;
     overflow: visible;
   }
+  .book-card-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+  .book-card-action:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .book-card-action:active {
+    transform: scale(0.97);
+  }
+  .book-card-action:focus-visible,
+  .wishlist:focus-visible,
+  .book-title-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--gold-500), 0 0 0 4px rgba(28, 25, 18, 0.55);
+  }
+
+  /* Keep long catalogue rails cheap to paint without changing the card's
+     measured geometry or delaying the first visible covers. */
+  .book-card {
+    contain: layout paint;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-cover,
+    .rating-default,
+    .rating-hover,
+    .tag-single,
+    .tag-group,
+    .wishlist,
+    .title-zone,
+    .hover-title,
+    .book-card-action {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    .tag-group,
+    .wishlist,
+    .hover-title,
+    .book-card-action:active {
+      transform: none;
+    }
+  }
   /* The title is the card's primary action. Rendering it as a real `<button>`
    keeps it keyboard reachable; these rules make the button disappear into the
    heading it wraps. */

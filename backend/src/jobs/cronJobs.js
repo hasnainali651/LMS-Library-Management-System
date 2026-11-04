@@ -409,18 +409,28 @@ const stopCronJobs = async () => {
   await Promise.allSettled(active);
   return getCronStatus();
 };
+// Startup reconciliation is for missed operational state transitions. The
+// weekly report is an outbound side effect and must only run on its schedule;
+// running it on every restart can duplicate email and make mail availability
+// a server-startup dependency.
+const startupReconciliationJobs = [
+  "reservationExpiry",
+  "overdueTransactions",
+  "overdueEscalations",
+  "dueReminders",
+  "membershipExpirations",
+];
 const reconcileStartup = async () => {
-  for (const name of [
-    "reservationExpiry",
-    "overdueTransactions",
-    "overdueEscalations",
-    "dueReminders",
-    "membershipExpirations",
-    "weeklyLibraryReport",
-  ]) {
-    await runCronJob(name);
+  const failures = [];
+  for (const name of startupReconciliationJobs) {
+    try {
+      await runCronJob(name);
+    } catch (error) {
+      failures.push({ name, message: error.message });
+      console.error(`[Cron:${name}] Startup reconciliation failed; scheduled retry remains available`);
+    }
   }
-  return { reconciled: true };
+  return { reconciled: true, failures };
 };
 module.exports = {
   initCronJobs,
@@ -435,4 +445,5 @@ module.exports = {
   processOverdueEscalations,
   processMembershipExpirations,
   generateWeeklyLibraryReport,
+  startupReconciliationJobs,
 };

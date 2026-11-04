@@ -1,15 +1,15 @@
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-import axios from 'axios';
-import { UserRole, MembershipType } from '@/lib/tokens';
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import axios from "axios";
+import { UserRole, MembershipType } from "@/lib/tokens";
 
 export interface User {
   _id: string;
   name: string;
   email: string;
   role: UserRole;
-  source?: 'LOCAL' | 'GOOGLE' | 'FACEBOOK';
-  SOURCE?: 'LOCAL' | 'GOOGLE' | 'FACEBOOK';
+  source?: "LOCAL" | "GOOGLE" | "FACEBOOK";
+  SOURCE?: "LOCAL" | "GOOGLE" | "FACEBOOK";
   membershipType?: MembershipType;
   institution?: string;
   department?: string;
@@ -40,7 +40,7 @@ interface AuthState {
     refreshToken?: string;
   }) => Promise<{ success: boolean; user?: User; error?: string }>;
   oauthLogin: (data: {
-    provider: 'GOOGLE' | 'FACEBOOK';
+    provider: "GOOGLE" | "FACEBOOK";
     email: string;
     name?: string;
     avatar?: string;
@@ -61,21 +61,23 @@ interface AuthState {
   setLoading: (loading: boolean) => void;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api/v1';
+const API_BASE =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
 
-const isProduction = typeof window !== 'undefined' && window.location.protocol === 'https:';
-const secureSuffix = isProduction ? '; Secure' : '';
+const isProduction =
+  typeof window !== "undefined" && window.location.protocol === "https:";
+const secureSuffix = isProduction ? "; Secure" : "";
 
 /** Access token cookie: 15-minute expiry matches JWT access token lifetime */
 const setAuthCookies = (token: string, role: string) => {
-  if (typeof document !== 'undefined') {
+  if (typeof document !== "undefined") {
     document.cookie = `auth_token=${token}; path=/; max-age=900; SameSite=Strict${secureSuffix}`;
     document.cookie = `auth_role=${role}; path=/; max-age=2592000; SameSite=Strict${secureSuffix}`;
   }
 };
 
 const clearAuthCookies = () => {
-  if (typeof document !== 'undefined') {
+  if (typeof document !== "undefined") {
     document.cookie = `auth_token=; path=/; max-age=0; SameSite=Strict${secureSuffix}`;
     document.cookie = `auth_role=; path=/; max-age=0; SameSite=Strict${secureSuffix}`;
   }
@@ -133,7 +135,8 @@ export const useAuthStore = create<AuthState>()(
           const data = response.data?.data || response.data;
           const user = data.user;
           const accessToken = data.accessToken || data.tokens?.accessToken;
-          const refreshTokenString = data.refreshToken || data.tokens?.refreshToken;
+          const refreshTokenString =
+            data.refreshToken || data.tokens?.refreshToken;
 
           if (accessToken && user) {
             setAuthCookies(accessToken, user.role);
@@ -150,7 +153,8 @@ export const useAuthStore = create<AuthState>()(
           return { success: true, user };
         } catch (error: any) {
           set({ isLoading: false });
-          const message = error.response?.data?.message || error.message || 'Login failed';
+          const message =
+            error.response?.data?.message || error.message || "Login failed";
           return { success: false, error: message };
         }
       },
@@ -172,8 +176,10 @@ export const useAuthStore = create<AuthState>()(
           }
 
           const user = resData.user;
-          const accessToken = resData.accessToken || resData.tokens?.accessToken;
-          const refreshTokenString = resData.refreshToken || resData.tokens?.refreshToken;
+          const accessToken =
+            resData.accessToken || resData.tokens?.accessToken;
+          const refreshTokenString =
+            resData.refreshToken || resData.tokens?.refreshToken;
 
           if (accessToken && user) {
             setAuthCookies(accessToken, user.role);
@@ -190,7 +196,10 @@ export const useAuthStore = create<AuthState>()(
           return { success: true, requiresOnboarding: false, user };
         } catch (error: any) {
           set({ isLoading: false });
-          const message = error.response?.data?.message || error.message || 'Third-party sign-in failed.';
+          const message =
+            error.response?.data?.message ||
+            error.message ||
+            "Third-party sign-in failed.";
           return { success: false, error: message };
         }
       },
@@ -207,7 +216,7 @@ export const useAuthStore = create<AuthState>()(
                   headers: {
                     Authorization: `Bearer ${accessToken}`,
                   },
-                }
+                },
               )
               .catch(() => {});
           }
@@ -220,8 +229,8 @@ export const useAuthStore = create<AuthState>()(
             isAuthenticated: false,
             isLoading: false,
           });
-          if (typeof window !== 'undefined') {
-            localStorage.removeItem('auth-storage');
+          if (typeof window !== "undefined") {
+            localStorage.removeItem("auth-storage");
           }
         }
       },
@@ -232,12 +241,15 @@ export const useAuthStore = create<AuthState>()(
           const response = await axios.post(
             `${API_BASE}/auth/refresh-token`,
             { refreshToken: refreshTokenString },
-            { withCredentials: true }
+            { withCredentials: true },
           );
 
           const data = response.data?.data || response.data;
           const newAccessToken = data.accessToken || data.tokens?.accessToken;
-          const newRefreshToken = data.refreshToken || data.tokens?.refreshToken || refreshTokenString;
+          const newRefreshToken =
+            data.refreshToken ||
+            data.tokens?.refreshToken ||
+            refreshTokenString;
 
           if (newAccessToken) {
             const currentUser = get().user;
@@ -279,15 +291,15 @@ export const useAuthStore = create<AuthState>()(
       },
     }),
     {
-      name: 'lms-auth-storage',
+      name: "lms-auth-storage",
       storage: createJSONStorage(() =>
-        typeof window !== 'undefined'
+        typeof window !== "undefined"
           ? localStorage
           : {
               getItem: () => null,
               setItem: () => {},
               removeItem: () => {},
-            }
+            },
       ),
       partialize: (state) => ({
         user: state.user,
@@ -295,6 +307,6 @@ export const useAuthStore = create<AuthState>()(
         refreshTokenString: state.refreshTokenString,
         isAuthenticated: state.isAuthenticated,
       }),
-    }
-  )
+    },
+  ),
 );

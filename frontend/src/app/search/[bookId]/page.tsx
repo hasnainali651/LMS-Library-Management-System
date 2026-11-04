@@ -37,6 +37,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Modal } from '@/components/ui/Modal';
+import { BookCard } from '@/components/ui/BookCard';
 import { useAuthStore } from '@/store/authStore';
 import { cn } from '@/lib/utils';
 import { useStateDraft } from '@/hooks/useFormDraft';
@@ -731,43 +732,19 @@ function BookDetailContent({ bookId }: { bookId: string }) {
                       <Skeleton className="h-4 w-3/4 rounded mt-2 mx-auto" />
                     </div>
                   ))
-                : similar.map((sb, i) => {
-                    const pal = getGradient(sb.title);
-                    const authStr = Array.isArray(sb.authors) ? sb.authors[0] : sb.authors;
-                    return (
-                      <motion.div
-                        key={sb._id}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: i * 0.06 }}
-                      >
-                        <Link href={`/search/${sb._id}`} className="group block">
-                          <div
-                            className="aspect-[3/4] rounded-xl overflow-hidden shadow-sm group-hover:shadow-md transition-all group-hover:-translate-y-1"
-                            style={{ background: `linear-gradient(135deg, ${pal[0]}, ${pal[1]})` }}
-                          >
-                            {sb.coverImage ? (
-                              <Image src={sb.coverImage} alt={sb.title} width={120} height={160} className="w-full h-full object-cover" unoptimized />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center">
-                                <BookOpen className="w-6 h-6 text-white/60" />
-                              </div>
-                            )}
-                          </div>
-                          <p className="mt-2 text-xs font-semibold text-slate-800 dark:text-slate-200 line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                            {sb.title}
-                          </p>
-                          <p className="text-[11px] text-slate-400 truncate mt-0.5">{authStr}</p>
-                          {sb.rating && (
-                            <div className="flex items-center gap-1 mt-1">
-                              <Star className="w-3 h-3 fill-amber-400 stroke-amber-400" />
-                              <span className="text-[11px] text-amber-500 font-medium">{sb.rating.toFixed(1)}</span>
-                            </div>
-                          )}
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
+                : similar.map((sb, i) => (
+                    <BookCard
+                      key={sb._id}
+                      book={{
+                        ...sb,
+                        genres: sb.category ? [sb.category] : [],
+                        status: (sb.availableCopies ?? 0) > 0 ? 'available' : 'issued',
+                      }}
+                      index={i}
+                      priority={false}
+                      onSelect={() => router.push(`/search/${sb._id}`)}
+                    />
+                  ))}
             </div>
           </section>
         )}

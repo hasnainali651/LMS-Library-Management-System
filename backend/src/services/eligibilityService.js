@@ -66,7 +66,18 @@ const checkEligibility = async (
       reason:
         "Borrowing privileges suspended due to prolonged overdue book (>14 days).",
     };
-  const policy = await getPolicy(member, session);
+  let policy;
+  try {
+    policy = await getPolicy(member, session);
+  } catch (error) {
+    if (error instanceof ApiError && error.statusCode === 400) {
+      return {
+        eligible: false,
+        reason: "Member has no active membership policy.",
+      };
+    }
+    throw error;
+  }
   if (book?.categories?.includes("Reference") && !policy.canBorrowReference)
     return {
       eligible: false,

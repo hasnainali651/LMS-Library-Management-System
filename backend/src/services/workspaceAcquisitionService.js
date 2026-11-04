@@ -36,6 +36,7 @@ const detail = async (id, session = null) => {
     .populate('requestedBy approvedBy orderedBy cancelledBy', 'name email')
     .populate('receipts.receivedBy history.actor', 'name email').lean();
   if (!acquisition) throw new ApiError(404, 'Acquisition not found.');
+  if (acquisition.status === 'partially_received') acquisition.status = 'partial';
   acquisition.copies = await Copy.find({ acquisition: id }).session(session).sort({ createdAt: 1, _id: 1 }).lean();
   // The fingerprint is an internal retry guard, not part of the public receipt.
   for (const receipt of acquisition.receipts) delete receipt.fingerprint;
@@ -46,8 +47,9 @@ const list = async (query) => {
   const { page, limit, skip } = validate.pagination(query);
   const filter = {};
   if (query.status !== undefined && query.status !== '') {
-    if (!Acquisition.STATUSES.includes(query.status)) throw new ApiError(400, 'Invalid acquisition status.');
-    filter.status = query.status;
+    const status = query.status === 'partial' ? 'partially_received' : query.status;
+    if (!Acquisition.STATUSES.includes(status)) throw new ApiError(400, 'Invalid acquisition status.');
+    filter.status = status;
   }
   if (query.search !== undefined) {
     const search = validate.text(query.search, 'search', { max: 200 });
@@ -61,6 +63,9 @@ const list = async (query) => {
       .populate('requestedBy', 'name email').sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).lean(),
     Acquisition.countDocuments(filter),
   ]);
+  for (const acquisition of docs) {
+    if (acquisition.status === 'partially_received') acquisition.status = 'partial';
+  }
   return { docs, totalDocs, totalPages: Math.ceil(totalDocs / limit), page };
 };
 

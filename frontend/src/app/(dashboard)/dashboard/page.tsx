@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import { useAuthStore } from '@/store/authStore';
+import { MyLoansWorkspace } from '@/components/workspace/PersonalWorkspace';
 import Link from 'next/link';
 import { PageHeader, Panel, MetricStrip, QueryState, Status, TextLink, ActionLink, date, number, RecordIdentity, list, useWorkspaceQuery } from '@/components/workspace/shared';
 import type { Hold, Loan } from '@/components/workspace/types';
@@ -8,8 +10,10 @@ import type { Hold, Loan } from '@/components/workspace/types';
 interface TodayData { asOf: string; timezone: string; issuedToday: number; returnedToday: number; overdueCount: number; readyHolds: number; pendingHolds: number; recentTransactions: Loan[]; overdue: Loan[]; holds: Hold[]; }
 
 export default function StaffTodayPage() {
-  const query = useWorkspaceQuery<TodayData>('today', '/workspace/today');
+  const role = useAuthStore(state => state.user?.role);
+  const query = useWorkspaceQuery<TodayData>('today', '/workspace/today', {}, !!role && role !== 'student');
   const data = query.data;
+  if (role === 'student') return <MyLoansWorkspace />;
   return <QueryState query={query} hasData={!!data}><PageHeader title="Today" description={data ? `The service desk at a glance · Updated ${date(data.asOf, true)}` : 'Your library work, ordered by what needs attention first.'} action={<ActionLink href="/dashboard/circulation" icon="arrows-swap" primary>Open service desk</ActionLink>} />
     {data && <><MetricStrip items={[{ label: 'Issued today', value: number(data.issuedToday), href: '/dashboard/circulation' }, { label: 'Returned today', value: number(data.returnedToday), href: '/dashboard/circulation' }, { label: 'Overdue loans', value: number(data.overdueCount), href: '/dashboard/overdue' }, { label: 'Ready for pickup', value: number(data.readyHolds), href: '/dashboard/reservations' }]} />
       <div className="ws-overview-grid"><Panel title="Work requiring attention" description="Start with the cases that can change a patron’s next visit." action={<TextLink href="/dashboard/overdue">View overdue</TextLink>}>

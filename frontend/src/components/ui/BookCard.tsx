@@ -29,6 +29,8 @@ export interface BookCardProps {
   book: BookItem;
   /** Only the leading cards in a grid load their cover eagerly. */
   index?: number;
+  /** Related-title rails and other below-the-fold grids stay lazy. */
+  priority?: boolean;
   /** Actions for the hover bar, revealed with the full title. */
   actionButtons?: React.ReactNode;
   onSelect?: (book: BookItem) => void;
@@ -96,6 +98,7 @@ function starWidths(rating: number): string[] {
 export const BookCard: React.FC<BookCardProps> = ({
   book,
   index = 0,
+  priority,
   actionButtons,
   onSelect,
   onWishlistToggle,
@@ -109,14 +112,12 @@ export const BookCard: React.FC<BookCardProps> = ({
     : book.authors || "Unknown Author";
 
   const rawStatus = book.status as BookStatus | undefined;
-  const isAvailable =
-    rawStatus === "available" ||
-    (typeof book.availableCopies === "number" && book.availableCopies > 0);
-  const status: BookStatus = isAvailable
-    ? "available"
-    : rawStatus && rawStatus in STATUS_LABEL
+  const status: BookStatus =
+    rawStatus && rawStatus in STATUS_LABEL
       ? rawStatus
-      : "issued";
+      : typeof book.availableCopies === "number" && book.availableCopies > 0
+        ? "available"
+        : "issued";
 
   const genres = book.genres?.length
     ? book.genres
@@ -140,8 +141,8 @@ export const BookCard: React.FC<BookCardProps> = ({
             src={book.coverImage}
             alt={book.title}
             fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-            priority={index < 4}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 260px"
+            priority={priority ?? index < 4}
             className="object-cover"
             onError={() => setImageError(true)}
           />

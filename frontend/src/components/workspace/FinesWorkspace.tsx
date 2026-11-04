@@ -22,15 +22,15 @@ const balance = (fine: Fine) => Math.max(0, Math.round((fine.amount - (fine.paid
 const memberId = (fine: Fine) => typeof fine.member === 'string' ? fine.member : fine.member?._id;
 export default function FinesWorkspace() {
   const user = useAuthStore(s => s.user);
-  return <FinesContent key={user?._id} staff={user?.role === 'admin' || user?.role === 'librarian'} admin={user?.role === 'admin'} />;
+  return <FinesContent key={user?._id} staff={user?.role === 'admin' || user?.role === 'librarian'} admin={user?.role === 'admin'} memberId={user?._id || ''} />;
 }
-function FinesContent({ staff, admin }: { staff: boolean; admin: boolean }) {
+function FinesContent({ staff, admin, memberId: personalMemberId }: { staff: boolean; admin: boolean; memberId: string }) {
   const view = useViewState(); const refresh = useWorkspaceRefresh();
   const member = staff ? view.params.get('member') || '' : '';
   const status = view.params.get('status') || '';
   const [patronSearch, setPatronSearch] = useState('');
   const patrons = useWorkspaceQuery<PageData<Patron>>('fine-patron-search', '/members', { search: patronSearch, limit: 10 }, staff && !!patronSearch);
-  const query = useWorkspaceQuery<PageData<Fine> | Fine[]>('charge-ledger', staff ? '/fines' : '/fines/my', staff ? { page: view.page, limit: 20, member: member || undefined, status: status || undefined } : {});
+  const query = useWorkspaceQuery<PageData<Fine> | Fine[]>('charge-ledger', staff ? '/fines' : `/fines/member/${personalMemberId}`, staff ? { page: view.page, limit: 20, member: member || undefined, status: status || undefined } : {}, !!personalMemberId);
   const allRows = list(query.data);
   const filtered = staff ? allRows : allRows.filter(f => !status || f.status === status);
   const rows = staff || !Array.isArray(query.data) ? filtered : filtered.slice((view.page - 1) * 20, view.page * 20);

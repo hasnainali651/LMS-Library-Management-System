@@ -22,35 +22,35 @@
 
 :root {
   /* ── Canonical palette ────────────────────────────────────────────────── */
-  --ink-900: #1C1912;
-  --ink-700: #413A2E;
-  --ink-500: #6B6354;
-  --ink-300: #B4AC9C;
-  --ink-100: #E2DCCB;
+  --ink-900: #1c1912;
+  --ink-700: #413a2e;
+  --ink-500: #6b6354;
+  --ink-300: #b4ac9c;
+  --ink-100: #e2dccb;
 
-  --paper-0: #FFFFFF;
-  --paper-50: #FBF9F4;
-  --paper-100: #F4F1E8;
-  --paper-200: #EAE4D4;
+  --paper-0: #ffffff;
+  --paper-50: #fbf9f4;
+  --paper-100: #f4f1e8;
+  --paper-200: #eae4d4;
 
-  --gold-500: #C9A227;
-  --gold-600: #A9841C;
-  --gold-700: #8C6E14;
-  --gold-100: #F3E6B8;
+  --gold-500: #c9a227;
+  --gold-600: #a9841c;
+  --gold-700: #8c6e14;
+  --gold-100: #f3e6b8;
 
-  --forest-500: #3F6B52;
-  --forest-600: #2F5440;
-  --forest-100: #D9E8DD;
+  --forest-500: #3f6b52;
+  --forest-600: #2f5440;
+  --forest-100: #d9e8dd;
 
-  --rose-500: #B5485A;
-  --rose-100: #F3DADE;
+  --rose-500: #b5485a;
+  --rose-100: #f3dade;
 
-  --amber-500: #D98E2B;
-  --amber-600: #8A5A14;
-  --amber-100: #F6E3C4;
+  --amber-500: #d98e2b;
+  --amber-600: #8a5a14;
+  --amber-100: #f6e3c4;
 
-  --sky-500: #3E6E8E;
-  --sky-100: #DCE9EF;
+  --sky-500: #3e6e8e;
+  --sky-100: #dce9ef;
 
   /* ── Radii — 10 / 16 / 24 / 999 ───────────────────────────────────────── */
   --radius-sm: 10px;
@@ -60,28 +60,36 @@
 
   /* ── Elevation (non-neomorphic, for overlays and photographic surfaces) ── */
   --shadow-sm: 0 1px 2px rgba(28, 25, 18, 0.06);
-  --shadow-md: 0 1px 2px rgba(28, 25, 18, 0.06), 0 8px 16px -6px rgba(28, 25, 18, 0.14);
-  --shadow-lg: 0 1px 2px rgba(28, 25, 18, 0.06), 0 20px 32px -10px rgba(28, 25, 18, 0.22);
+  --shadow-md:
+    0 1px 2px rgba(28, 25, 18, 0.06), 0 8px 16px -6px rgba(28, 25, 18, 0.14);
+  --shadow-lg:
+    0 1px 2px rgba(28, 25, 18, 0.06), 0 20px 32px -10px rgba(28, 25, 18, 0.22);
 
   /* ── Soft-UI surface — ONE tone; depth comes only from this shadow pair ── */
-  --neo-bg: #ECE6D6;
+  --neo-bg: #ece6d6;
   --neo-dark: rgba(166, 153, 120, 0.5);
   --neo-light: rgba(255, 253, 247, 0.95);
   --neo-raised: 6px 6px 14px var(--neo-dark), -6px -6px 14px var(--neo-light);
   --neo-raised-sm: 4px 4px 9px var(--neo-dark), -4px -4px 9px var(--neo-light);
-  --neo-inset: inset 4px 4px 9px var(--neo-dark), inset -4px -4px 9px var(--neo-light);
+  --neo-inset:
+    inset 4px 4px 9px var(--neo-dark), inset -4px -4px 9px var(--neo-light);
   --neo-flat: 2px 2px 6px var(--neo-dark), -2px -2px 6px var(--neo-light);
 
   /* Larger/smaller steps of the same pair, for panels and inline wells. */
-  --neo-raised-lg: 9px 9px 20px var(--neo-dark), -8px -8px 18px var(--neo-light);
-  --neo-inset-sm: inset 3px 3px 6px var(--neo-dark), inset -2px -2px 6px var(--neo-light);
-  --neo-inset-lg: inset 5px 5px 11px var(--neo-dark), inset -4px -4px 11px var(--neo-light);
+  --neo-raised-lg:
+    9px 9px 20px var(--neo-dark), -8px -8px 18px var(--neo-light);
+  --neo-inset-sm:
+    inset 3px 3px 6px var(--neo-dark), inset -2px -2px 6px var(--neo-light);
+  --neo-inset-lg:
+    inset 5px 5px 11px var(--neo-dark), inset -4px -4px 11px var(--neo-light);
 
   /* ── Type ─────────────────────────────────────────────────────────────── */
   /* Fontsource files are bundled and served from the app's own origin. */
-  --font-serif: 'Fraunces Variable', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', Menlo, monospace;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-sans:
+    "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono: "JetBrains Mono", Menlo, monospace;
 
   /* ════════════════════════════════════════════════════════════════════════
      APP COMPATIBILITY ALIASES — legacy names → DS values.
