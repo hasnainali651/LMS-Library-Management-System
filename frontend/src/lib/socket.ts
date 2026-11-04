@@ -18,10 +18,9 @@ export const getSocketUrl = (): string => {
 /**
  * Initialize or retrieve the Socket.io client
  */
-export const initSocketClient = (customToken?: string | null): Socket => {
+export const initSocketClient = (customToken?: string | null): Socket | null => {
   if (typeof window === 'undefined') {
-    // Return empty stub for SSR
-    return {} as Socket;
+    return null;
   }
 
   const token = customToken || useAuthStore.getState().accessToken;

@@ -802,6 +802,25 @@ const updateProfile = asyncHandler(async (req, res) => {
         : [];
   }
 
+  if (req.body.notificationPreferences !== undefined) {
+    const preferences = req.body.notificationPreferences;
+    if (!preferences || typeof preferences !== "object" || Array.isArray(preferences)) {
+      throw new ApiError(400, "Notification preferences must be an object.");
+    }
+
+    const allowed = ["email", "dueReminders", "holdNotifications", "fineNotifications"];
+    const notificationPreferences = {};
+    for (const key of allowed) {
+      if (preferences[key] !== undefined) {
+        if (typeof preferences[key] !== "boolean") {
+          throw new ApiError(400, `Notification preference ${key} must be a boolean.`);
+        }
+        notificationPreferences[key] = preferences[key];
+      }
+    }
+    updates.notificationPreferences = notificationPreferences;
+  }
+
   if (req.file?.processed?.url) {
     updates.avatar = req.file.processed.url;
   } else if (req.body.avatar) {

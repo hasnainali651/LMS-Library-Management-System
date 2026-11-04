@@ -21,6 +21,12 @@ export interface User {
   maxBorrowLimit?: number;
   isEmailVerified?: boolean;
   isStaffApproved?: boolean;
+  notificationPreferences?: {
+    email: boolean;
+    dueReminders: boolean;
+    holdNotifications: boolean;
+    fineNotifications: boolean;
+  };
   createdAt?: string;
   updatedAt?: string;
 }

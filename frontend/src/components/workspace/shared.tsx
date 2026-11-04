@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -530,7 +531,7 @@ export function RecordIdentity({
   return (
     <span className="ws-record-identity">
       {cover ? (
-        <img src={cover} alt="" width="36" height="48" loading="lazy" />
+        <Image src={cover} alt="" width={36} height={48} unoptimized className="ws-book-cover-image" />
       ) : (
         <span className="ws-book-placeholder">
           <Icon name="book" />

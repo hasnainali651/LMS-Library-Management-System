@@ -146,6 +146,24 @@ const userSchema = new mongoose.Schema(
       type: String,
       select: false,
     },
+    notificationPreferences: {
+      email: {
+        type: Boolean,
+        default: true,
+      },
+      dueReminders: {
+        type: Boolean,
+        default: true,
+      },
+      holdNotifications: {
+        type: Boolean,
+        default: true,
+      },
+      fineNotifications: {
+        type: Boolean,
+        default: true,
+      },
+    },
     lastLogin: {
       type: Date,
     },
