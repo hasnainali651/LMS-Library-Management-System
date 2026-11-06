@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { api } from "@/lib/api";
+import { useAuthStore } from "@/store/authStore";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { Icon } from "@/components/ui/Icon";
@@ -30,6 +31,9 @@ import {
 import type { Loan, Patron } from "./types";
 
 export function PatronsWorkspace() {
+  const role = useAuthStore((state) => state.user?.role);
+  const staff = role === "admin" || role === "librarian";
+  const isAdmin = role === "admin";
   const { params, set, page } = useViewState();
   const search = (params.get("q") || "").slice(0, 100);
   const status = params.get("status") || "all";
@@ -39,17 +43,22 @@ export function PatronsWorkspace() {
     totalDocs: number;
     totalPages: number;
     page: number;
-  }>("patrons", "/members", {
-    page,
-    limit: 12,
-    search: search || undefined,
-    isActive: status === "all" ? undefined : status === "active",
-  });
+  }>(
+    "patrons",
+    "/members",
+    {
+      page,
+      limit: 12,
+      search: search || undefined,
+      isActive: status === "all" ? undefined : status === "active",
+    },
+    staff,
+  );
   const detail = useWorkspaceQuery<Patron & { recentTransactions?: Loan[] }>(
     "patron",
     selectedId ? `/members/${selectedId}` : "",
     {},
-    !!selectedId,
+    staff && !!selectedId,
   );
   const refresh = useWorkspaceRefresh();
   const [createOpen, setCreateOpen] = useState(false);
@@ -63,8 +72,50 @@ export function PatronsWorkspace() {
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [suspendOpen, setSuspendOpen] = useState(false);
+  const [suspendReason, setSuspendReason] = useState("");
+  const [statusBusy, setStatusBusy] = useState(false);
+  const [statusError, setStatusError] = useState<string | null>(null);
   const patrons = list(query.data);
   const selected = detail.data;
+  if (!staff) {
+    return (
+      <Empty title="Staff access required">
+        Patron records are available to librarians and administrators.
+      </Empty>
+    );
+  }
+  const activate = async () => {
+    if (!selected) return;
+    setStatusBusy(true);
+    setStatusError(null);
+    try {
+      await api.patch(`/members/${selected._id}/activate`);
+      refresh();
+    } catch (err) {
+      setStatusError(message(err));
+    } finally {
+      setStatusBusy(false);
+    }
+  };
+  const suspend = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!selected || !suspendReason.trim()) return;
+    setStatusBusy(true);
+    setStatusError(null);
+    try {
+      await api.patch(`/members/${selected._id}/suspend`, {
+        reason: suspendReason.trim(),
+      });
+      setSuspendOpen(false);
+      setSuspendReason("");
+      refresh();
+    } catch (err) {
+      setStatusError(message(err));
+    } finally {
+      setStatusBusy(false);
+    }
+  };
   const create = async (event: React.FormEvent) => {
     event.preventDefault();
     setSaving(true);
@@ -240,7 +291,32 @@ export function PatronsWorkspace() {
                     >
                       Start checkout
                     </ActionLink>
+                    {isAdmin && selected.isActive && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={statusBusy}
+                        onClick={() => {
+                          setSuspendReason("");
+                          setStatusError(null);
+                          setSuspendOpen(true);
+                        }}
+                      >
+                        Suspend account
+                      </Button>
+                    )}
+                    {isAdmin && !selected.isActive && (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        isLoading={statusBusy}
+                        onClick={activate}
+                      >
+                        Reactivate account
+                      </Button>
+                    )}
                   </div>
+                  <InlineError error={statusError} />
                   {selected.canBorrow === false && (
                     <p className="ws-note">{selected.eligibilityReason}</p>
                   )}
@@ -369,6 +445,44 @@ export function PatronsWorkspace() {
             </button>
             <Button variant="primary" isLoading={saving}>
               Create patron
+            </Button>
+          </div>
+        </form>
+      </Modal>
+      <Modal
+        open={suspendOpen}
+        onOpenChange={setSuspendOpen}
+        title="Suspend patron account"
+        description={
+          selected
+            ? `${selected.name} will be unable to borrow, renew, or place holds until reactivated.`
+            : undefined
+        }
+      >
+        <form onSubmit={suspend}>
+          <Field
+            className="ws-full"
+            label="Suspension reason"
+            required
+            value={suspendReason}
+            onChange={(event) => setSuspendReason(event.target.value)}
+            placeholder="e.g. Repeated unreturned items"
+          />
+          <InlineError error={statusError} />
+          <div className="ws-form-footer">
+            <button
+              className="ws-action"
+              type="button"
+              onClick={() => setSuspendOpen(false)}
+            >
+              Cancel
+            </button>
+            <Button
+              variant="danger"
+              isLoading={statusBusy}
+              disabled={!suspendReason.trim()}
+            >
+              Suspend account
             </Button>
           </div>
         </form>
