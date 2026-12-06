@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { Icon } from '@/components/ui/Icon';
 import {
+  ActionLink,
   Empty,
   Field,
   InlineError,
@@ -14,8 +15,8 @@ import {
   QueryState,
   RecordIdentity,
   SelectField,
+  TextLink,
   date,
-  downloadCSV,
   message,
   money,
   number,
@@ -53,16 +54,6 @@ export function ReportsWorkspace() {
   const [viewName, setViewName] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [linkCopied, setLinkCopied] = useState(false);
-  const reportLink = () => `${window.location.origin}/dashboard/analytics?metric=${metric}&groupBy=${groupBy}&from=${from}&to=${to}`;
-  const copyLink = async () => {
-    try { await navigator.clipboard.writeText(reportLink()); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2000); }
-    catch { /* clipboard unavailable; link remains shareable by hand */ }
-  };
-  const exportView = () => {
-    if (!data) return;
-    downloadCSV(`${data.metric}-${data.groupBy}-${from}-to-${to}.csv`, ['Record', 'Detail', 'Date', 'Value'], data.records.map(record => [record.label, record.detail, record.date, record.value]));
-  };
   const maxSeries = useMemo(() => Math.max(...(data?.series || []).map(item => item.value), 1), [data?.series]);
   const update = (values: Record<string, string | number | null>) => set({ ...values, page: values.page ?? 1 });
   const formatValue = (value: number) => data?.unit === 'PKR' ? money(value) : number(value);
@@ -101,9 +92,9 @@ export function ReportsWorkspace() {
           <Panel title="Interpretation" description="The definition used for this result.">
             <p className="ws-note">{data.definition}</p>
             {compare && data.previousTotal != null && <dl className="ws-facts"><div><dt>Selected period</dt><dd>{formatValue(data.total)}</dd></div><div><dt>Previous period</dt><dd>{formatValue(data.previousTotal)}</dd></div><div><dt>Change</dt><dd>{data.change && data.change > 0 ? '+' : ''}{data.change ?? 0}%</dd></div></dl>}
-            <button type="button" className="ws-text-link" onClick={copyLink}>{linkCopied ? 'Link copied' : 'Copy report link'}<Icon name={linkCopied ? 'check-circle' : 'arrow-right'} /></button>
+            <TextLink href={`/dashboard/analytics?metric=${data.metric}&groupBy=${data.groupBy}&from=${data.from}&to=${data.to}`}>Copy report link</TextLink>
           </Panel>
-          <Panel className="ws-wide" title="Evidence records" description="Open the records behind the selected result." action={<Button variant="secondary" size="sm" disabled={!data.records.length} onClick={exportView} leftIcon={<Icon name="download" />}>Export this view</Button>}>
+          <Panel className="ws-wide" title="Evidence records" description="Open the records behind the selected result." action={<ActionLink href={`/dashboard/analytics?metric=${data.metric}&groupBy=${data.groupBy}&from=${data.from}&to=${data.to}`} icon="download">Export this view</ActionLink>}>
             {data.records.length ? <div className="ws-table-wrap"><table className="ws-table"><thead><tr><th>Record</th><th>Detail</th><th>Date</th><th className="ws-num">Value</th></tr></thead><tbody>{data.records.map(record => <tr key={record.id}><td><RecordIdentity title={record.label} subtitle={record.id} /></td><td>{record.detail || '—'}</td><td>{date(record.date)}</td><td className="ws-num">{formatValue(record.value)}</td></tr>)}</tbody></table></div> : <Empty title="No evidence records">The aggregate is zero for this period.</Empty>}
             {data.totalPages > 1 && <div className="ws-pagination"><span>Page {data.page} of {data.totalPages}</span><div><button aria-label="Previous page" disabled={data.page <= 1} onClick={() => update({ page: data.page - 1 })}><Icon name="chevron-left" /></button><button aria-label="Next page" disabled={data.page >= data.totalPages} onClick={() => update({ page: data.page + 1 })}><Icon name="chevron-right" /></button></div></div>}
           </Panel>

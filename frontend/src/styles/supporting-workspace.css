@@ -103,6 +103,21 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
+.support-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(720px, calc(100vw - 32px));
+  width: 100%;
+  margin: auto;
+}
+.support-dialog::backdrop {
+  background: rgba(28, 25, 18, 0.35);
+}
+.support-dialog .ws-panel {
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+}
 .support-patron-results {
   display: flex;
   flex-wrap: wrap;
